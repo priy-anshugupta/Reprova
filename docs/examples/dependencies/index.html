@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Dependency profile checks · Reprova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#173639;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1090px;margin:auto;padding:0 4vw}header{display:flex;align-items:center;justify-content:space-between;padding-block:28px}header b{font-size:24px;letter-spacing:-1px}
+header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #4cb998;margin-right:20px}
+small,code,summary span,dt{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}small,dt{color:#50676a}
+section,article{background:white;border-radius:15px;border:1px solid #dbe2df;padding:26px;margin:0 0 16px}
+section{background:#102f34;color:white;padding:34px}section small{color:#8ce1c2;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}h2{font-size:19px;line-height:1.35;margin:6px 0 20px}
+p{max-width:82ch;overflow-wrap:anywhere}section p{color:#d3e5e1}dl{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #416064;padding-top:20px;margin:26px 0 0}dl div{flex:1;min-width:105px}dt{color:#c2dad6}dd{margin:0;font-weight:650;font-size:30px}
+summary{cursor:pointer;padding:14px 0;border-top:1px solid #e3e9e6;overflow-wrap:anywhere}summary:focus-visible{outline:3px solid #228389}
+summary span{display:inline-block;color:#153e56;background:#eaf1fa;border-radius:5px;padding:3px 9px;margin-left:8px}
+summary .VERIFIED_FOR_SCOPE{color:#006449;background:#dcf5eb}summary .CHANGES_REQUIRED{color:#933c19;background:#ffecdf}
+table{border-collapse:collapse;text-align:left;width:100%}td,th{border-bottom:1px solid #dee6e3;padding:10px 8px;font-size:14px}th{color:#476165}td:first-child{width:52%;white-space:pre-line;overflow-wrap:anywhere}.scroll{overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#f3f6f5;border-radius:8px}footer{padding:14px 0 48px;color:#51696a}
+@media(max-width:600px){article,section{padding:16px}summary span{display:block;width:fit-content;margin:7px 0 0}header small{font-size:11px}}
+</style></head><body>
+<header><b>Reprova</b><small>OFFLINE REPORT</small></header>
+<main><section><small>4 FROZEN SUITES · 24 TRIALS</small>
+<h1>Dependency profile checks</h1><p>Offline verification of npm, Go, Maven and Gradle sample patches.</p>
+<dl><div><dt>Runs</dt><dd>4</dd></div><div><dt>Verified</dt><dd>4</dd></div><div><dt>Changes required</dt><dd>0</dd></div><div><dt>Other outcomes</dt><dd>0</dd></div></dl></section>
+<p>Expand a run to see which checks passed on each revision. Runs in the same group share the source, environment and test seal.</p>
+
+<article><small>01 / deps-npm · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>rv_8cd3aeaeda4540af</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_8cd3aeaeda4540af
+Patch  a753d03d6963370782b5fa4906c014e0a42e22063a09431fceeace6279ca344d
+Runner sha256:a150d9ddc27f4026633f5de2fe927762622fbd29e4ccb65a04567e5c9c399541
+Seal   db1cfe71b04bdcc6706f06af604c490a4cad9ef7b7b3b5e0c2922a010748ee9e</pre></details>
+</article>
+<article><small>02 / deps-go · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>rv_cc413e4996e24e47</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_cc413e4996e24e47
+Patch  5f0ac64b0d7ece21f0836176e89a6be49fe09aa0a9cd7c77b673f9f93680935c
+Runner sha256:507072a9945225ee17e7561a9ad077577d7aa34340021a7a60c4a36f0ef5885e
+Seal   53e3b29a8fa382f304babfc2783c534ce5e87d76ab89197756e558df2c5347c0</pre></details>
+</article>
+<article><small>03 / deps-maven · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>rv_268f29d4fe35480e</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_268f29d4fe35480e
+Patch  b0e955a4cb5d93f1da3e8647355771ef61592ca82341d8f9c60193497d06a1c6
+Runner sha256:3cb1eb121ccf1b6199aad24ab3eeef4521118cce108fe2b00b061d7992f85af9
+Seal   c783b3dffd0cbb04d87461ca8f1e3961d9e19a8b822caeab1f154be48035971d</pre></details>
+</article>
+<article><small>04 / deps-gradle · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>correct.diff</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_2972acd9df4e4c33
+Patch  b0e955a4cb5d93f1da3e8647355771ef61592ca82341d8f9c60193497d06a1c6
+Runner sha256:2b691cb677d4d4ab52bba128941009c1db216c56bbb81ecf972847f6be97f5ab
+Seal   e42b7fcbfa2b8b837e00b89ce276dc60846f6a9d67d77a41ee183011e224506e</pre></details>
+</article>
+<footer>Each result applies only to the registered checks. The counts describe these runs and do not establish general accuracy.</footer></main></body></html>

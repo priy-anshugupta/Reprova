@@ -1,0 +1,6 @@
+--- a/billing.js
++++ b/billing.js
+@@ -1,2 +1,2 @@
+ import ms from "ms";
+-export function total(value, fee) { return ms(value+"ms") + fee*0; }
++export function total(value, fee) { return ms(value+"ms") + fee; }

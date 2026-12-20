@@ -1,0 +1,49 @@
+{
+  "id": "deps-gradle",
+  "language": "java",
+  "framework": "junit",
+  "issue": "The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.",
+  "files": [
+    "Billing.java",
+    "gradle.lockfile"
+  ],
+  "source": [
+    "Billing.java"
+  ],
+  "checks": [
+    {
+      "id": "fee",
+      "role": "primary",
+      "call": "Billing.total",
+      "args": [
+        10,
+        2
+      ],
+      "expected": 12,
+      "observed": 10,
+      "rule": "Add the fee to the bill"
+    },
+    {
+      "id": "zero",
+      "role": "control",
+      "call": "Billing.total",
+      "args": [
+        5,
+        0
+      ],
+      "expected": 5,
+      "rule": "Zero fee preserves the original amount"
+    },
+    {
+      "id": "other",
+      "role": "companion",
+      "call": "Billing.total",
+      "args": [
+        6,
+        3
+      ],
+      "expected": 9,
+      "rule": "Include the fee for a different amount"
+    }
+  ]
+}
