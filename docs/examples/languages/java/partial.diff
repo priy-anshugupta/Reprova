@@ -1,0 +1,9 @@
+--- a/Billing.java
++++ b/Billing.java
+@@ -1,5 +1,5 @@
+ public class Billing {
+     public static int total(int value, int fee) {
+-        return value;
++        return value + (fee % 3);
+     }
+ }

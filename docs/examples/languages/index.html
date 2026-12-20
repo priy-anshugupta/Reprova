@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Four languages, one billing bug · Reprova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#173639;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1090px;margin:auto;padding:0 4vw}header{display:flex;align-items:center;justify-content:space-between;padding-block:28px}header b{font-size:24px;letter-spacing:-1px}
+header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #4cb998;margin-right:20px}
+small,code,summary span,dt{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}small,dt{color:#50676a}
+section,article{background:white;border-radius:15px;border:1px solid #dbe2df;padding:26px;margin:0 0 16px}
+section{background:#102f34;color:white;padding:34px}section small{color:#8ce1c2;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}h2{font-size:19px;line-height:1.35;margin:6px 0 20px}
+p{max-width:82ch;overflow-wrap:anywhere}section p{color:#d3e5e1}dl{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #416064;padding-top:20px;margin:26px 0 0}dl div{flex:1;min-width:105px}dt{color:#c2dad6}dd{margin:0;font-weight:650;font-size:30px}
+summary{cursor:pointer;padding:14px 0;border-top:1px solid #e3e9e6;overflow-wrap:anywhere}summary:focus-visible{outline:3px solid #228389}
+summary span{display:inline-block;color:#153e56;background:#eaf1fa;border-radius:5px;padding:3px 9px;margin-left:8px}
+summary .VERIFIED_FOR_SCOPE{color:#006449;background:#dcf5eb}summary .CHANGES_REQUIRED{color:#933c19;background:#ffecdf}
+table{border-collapse:collapse;text-align:left;width:100%}td,th{border-bottom:1px solid #dee6e3;padding:10px 8px;font-size:14px}th{color:#476165}td:first-child{width:52%;white-space:pre-line;overflow-wrap:anywhere}.scroll{overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#f3f6f5;border-radius:8px}footer{padding:14px 0 48px;color:#51696a}
+@media(max-width:600px){article,section{padding:16px}summary span{display:block;width:fit-content;margin:7px 0 0}header small{font-size:11px}}
+</style></head><body>
+<header><b>Reprova</b><small>OFFLINE REPORT</small></header>
+<main><section><small>4 FROZEN SUITES · 48 TRIALS</small>
+<h1>Four languages, one billing bug</h1><p>Each example compares the full correction with a partial fix. JavaScript uses Node Test, TypeScript uses Vitest, Go uses go test, and Java uses JUnit Jupiter. The same three inputs are checked on both revisions.</p>
+<dl><div><dt>Runs</dt><dd>8</dd></div><div><dt>Verified</dt><dd>4</dd></div><div><dt>Changes required</dt><dd>4</dd></div><div><dt>Other outcomes</dt><dd>0</dd></div></dl></section>
+<p>Expand a run to see which checks passed on each revision. Runs in the same group share the source, environment and test seal.</p>
+
+<article><small>01 / fee-javascript · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>rv_d7f97132930e4592</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_d7f97132930e4592
+Patch  1a1907998bc31a16a5c84812ee2b471f6c23323d555402eb7a04507894406b3a
+Runner sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778
+Seal   d10c03643d557ae65234824cff5206ecd623d9f87be16ab67baf9a2b055bb78f</pre></details>
+
+<details><summary><b>rv_1162ffc9165e41f8</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 6</pre>
+<pre>Run    rv_1162ffc9165e41f8
+Patch  1cdf5f0b470639d802fc881a4c498c1652ac518c6481499ffa02150a11ae24e4
+Runner sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778
+Seal   d10c03643d557ae65234824cff5206ecd623d9f87be16ab67baf9a2b055bb78f</pre></details>
+</article>
+<article><small>02 / fee-typescript · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>rv_09ccc0f3bf9c4318</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_09ccc0f3bf9c4318
+Patch  008da34c25a9d86b441f66294c4532ad573d9c69a4c53ee7182e15e2a79bd657
+Runner sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778
+Seal   8867c59627898320c4f09d84ca87cf85d9eee9da8c11ac893a146e69da24709b</pre></details>
+
+<details><summary><b>rv_fce3969166a244c0</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 6</pre>
+<pre>Run    rv_fce3969166a244c0
+Patch  36d9aaca7839204bf8815f5bba38168dac03fc9241b1fe6d759e4d85fad0cd6c
+Runner sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778
+Seal   8867c59627898320c4f09d84ca87cf85d9eee9da8c11ac893a146e69da24709b</pre></details>
+</article>
+<article><small>03 / fee-java · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>rv_a40b046eab924460</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_a40b046eab924460
+Patch  e15d32a24023f10f4bfb7852447bf99e9f0c6a29aef1afbe21dad9adb3a67dad
+Runner sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732
+Seal   a26dff56ffef8baed52941676f183fa7818f815ce05349f0a3530206054697a3</pre></details>
+
+<details><summary><b>rv_7aff57d40a534d3a</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 6</pre>
+<pre>Run    rv_7aff57d40a534d3a
+Patch  7cd8ba33de00759e9d398454d52431be40ff221c7bd46602f8e9fb53f10f218b
+Runner sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732
+Seal   a26dff56ffef8baed52941676f183fa7818f815ce05349f0a3530206054697a3</pre></details>
+</article>
+<article><small>04 / fee-go · 3 checks</small>
+<h2>The billing total should add the fee exactly once. Adding 2 to 10 currently returns 10 instead of 12.</h2>
+
+<details><summary><b>rv_0f4c69fe3679460a</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 9</pre>
+<pre>Run    rv_0f4c69fe3679460a
+Patch  73821b56fa07a3a2565c50fd2cb26feb92bc5d06d7b723ee3dbc1366803e45fb
+Runner sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e
+Seal   aad251e3f31bbaad75bcaace3534a7a9bb6c539f4db1821acbce0fe212e2f3f3</pre></details>
+
+<details><summary><b>rv_afd491395d124a29</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>Add the fee to the bill</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Zero fee preserves the original amount</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Include the fee for a different amount</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr></tbody></table></div>
+
+<pre>fee · base 10
+change 12</pre>
+<pre>other · base 6
+change 6</pre>
+<pre>Run    rv_afd491395d124a29
+Patch  e1a6c210720c29324d4218dcf868aa8417cd1ca760461868c310d8bd36b41f62
+Runner sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e
+Seal   aad251e3f31bbaad75bcaace3534a7a9bb6c539f4db1821acbce0fe212e2f3f3</pre></details>
+</article>
+<footer>Each result applies only to the registered checks. The counts describe these runs and do not establish general accuracy.</footer></main></body></html>

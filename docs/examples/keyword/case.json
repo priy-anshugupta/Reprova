@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "args": [
+        10
+      ],
+      "call": "billing.total",
+      "expected": 12,
+      "id": "primary",
+      "kwargs": {
+        "fee": 2
+      },
+      "observed": 10,
+      "role": "primary",
+      "rule": "billing.total(value, *, fee) should add fee to value. total(10, fee=2) returns 10 but must return 12."
+    },
+    {
+      "args": [
+        5
+      ],
+      "call": "billing.total",
+      "expected": 5,
+      "id": "control",
+      "kwargs": {
+        "fee": 0
+      },
+      "role": "control",
+      "rule": "control total(5, fee=0) should return 5."
+    },
+    {
+      "args": [
+        6
+      ],
+      "call": "billing.total",
+      "expected": 9,
+      "id": "companion",
+      "kwargs": {
+        "fee": 3
+      },
+      "role": "companion",
+      "rule": "companion total(6, fee=3) should return 9."
+    }
+  ],
+  "files": [
+    "billing.py"
+  ],
+  "id": "draft",
+  "issue": "billing.total(value, *, fee) should add fee to value. total(10, fee=2) returns 10 but must return 12. Control total(5, fee=0) should return 5. Companion total(6, fee=3) should return 9.",
+  "repo_path": ".",
+  "source": [
+    "billing.py"
+  ]
+}

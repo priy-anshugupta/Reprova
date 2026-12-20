@@ -1,0 +1,6 @@
+--- a/billing.py
++++ b/billing.py
+@@ -1,2 +1,2 @@
+ def total(value, *, fee):
+-    return value
++    return value + fee

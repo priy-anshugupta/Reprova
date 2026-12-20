@@ -1,0 +1,9 @@
+--- a/billing.go
++++ b/billing.go
+@@ -1,5 +1,5 @@
+ package billing
+ 
+ func Total(value, fee int) int {
+-	return value
++	return value + (fee % 3)
+ }
