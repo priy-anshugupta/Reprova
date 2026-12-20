@@ -1,0 +1,62 @@
+name: Reprova checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  language-runners:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: node
+            tests: javascript or typescript
+            managers: npm
+          - image: go
+            tests: go
+            managers: go
+          - image: java
+            tests: java and not javascript
+            managers: maven gradle
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --user uv==0.13.6
+      - env:
+          REPROVA_TEST_LANGUAGES: "1"
+          IMAGE: ${{ matrix.image }}
+          TESTS: ${{ matrix.tests }}
+          MANAGERS: ${{ matrix.managers }}
+          REPROVA_TEST_DEPENDENCIES: "1"
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          docker build -t reprova-runner:local runner
+          docker build -t "reprova-$IMAGE:local" "runner/$IMAGE"
+          uv run --locked pytest tests/test_languages.py -k "$TESTS"
+          uv run --locked pytest tests/test_phase_one.py -k "mutation_end_to_end and ($TESTS)"
+          if [ "$IMAGE" = node ]; then
+            uv run --locked pytest tests/test_phase_two.py
+          fi
+          for manager in $MANAGERS; do
+            uv run --locked reprova prepare --case "docs/examples/dependencies/$manager/case.json" --build
+            uv run --locked pytest "tests/test_phase_one.py::test_dependency_runtime[$manager]"
+          done
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --user uv==0.13.6
+      - run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          uv sync --locked
+          uv run ruff check src tests benchmarks
+          uv run ruff format --check src tests benchmarks
+          uv run pytest -q
+          docker build -t reprova-runner:local runner
+          REPROVA_TEST_DOCKER=1 REPROVA_TEST_MCP=1 uv run --locked --all-extras pytest -q tests/test_ci.py tests/test_mcp_stdio.py tests/test_local_api.py tests/test_phase_one.py::test_import_preflight
+          uv run reprova demo --change correct
+          uv run reprova demo --change adjacent || test $? -eq 1
