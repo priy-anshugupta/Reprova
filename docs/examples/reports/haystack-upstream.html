@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Reprova · haystack-13507 / VERIFIED_FOR_SCOPE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142e32;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1050px;margin:auto;padding:0 4vw}header{display:flex;justify-content:space-between;align-items:center;padding-block:27px}
+header b{font-size:23px;letter-spacing:-1px}header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #49bc97;margin-right:20px}
+code,small,label{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+section,details{background:white;border:1px solid #dce2df;border-radius:12px;margin-bottom:20px;padding:22px 26px}
+.hero{background:#102e32;color:white;border:0;padding:32px}label{letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.hero label{color:#97e6d0}h1{font-size:clamp(29px,4.3vw,46px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+p{max-width:80ch;overflow-wrap:anywhere}h2{font-size:19px;margin:0 0 16px}.hero p{color:#d3e3e0}.hero small{color:#a7c5c2}
+.issue{border-left:5px solid #dc703f}.issue label{color:#9d3914}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.values div{background:#f6f7f5;padding:12px;min-width:0}.values code{display:block;margin-top:5px;font-size:17px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;text-transform:uppercase;color:#496365;letter-spacing:.4px}
+td,th{padding:12px 5px;border-bottom:1px solid #e6ebe9}td small{color:#5a7074;display:block}td code{font-weight:bold}
+.PASS{color:#006855}.FAIL{color:#ac461e}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:14px;margin:24px 0 48px}
+@media(max-width:640px){.values{grid-template-columns:1fr}section,.hero{padding:17px}th,td{font-size:13px}header small{font-size:11px}}
+@media print{section{break-inside:avoid}.hero,.hero p,.hero label,.hero small{color:#112d30;background:#fff}}
+</style></head>
+<body><header><b>Reprova</b><small>rv_67585985188e4bbc</small></header><main>
+<section class="hero"><label>haystack-13507 / Patch review</label>
+<h1>Verified for scope</h1><p>https://github.com/deepset-ai/haystack/issues/13507 — MetaFieldRanker accepts NaN as a weight. Production module from 30ba18c590a18dcb4f004eaa72c2d6c9626c982c.</p>
+<small>docker · 3 runs per revision · reproduced · supplied contract</small></section>
+
+
+<section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th><th>Proposed</th></tr></thead>
+<tbody><tr><td>Reject a NaN weight at construction<small>primary / constructor</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Reject a NaN run-time override on nonempty input<small>companion / override</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Reject a NaN override under linear scoring<small>companion / linear</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Continue to reject finite weights outside zero to one<small>control / finite_invalid</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Accept zero, one half and one<small>control / boundaries</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr></tbody></table></div></section>
+<section><h2>Changed code</h2><p><code>meta_field.py</code> · MetaFieldRanker</p></section>
+<details><summary>Inputs, observations and test identities</summary><pre>[
+  {
+    "actual": "passed",
+    "base": "FAIL",
+    "before": "constructor accepted NaN",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "constructor",
+    "input": "test_ranker.py::test_constructor",
+    "node": "test_ranker.py::test_constructor",
+    "role": "primary",
+    "rule": "Reject a NaN weight at construction"
+  },
+  {
+    "actual": "passed",
+    "base": "FAIL",
+    "before": "override accepted NaN",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "override",
+    "input": "test_ranker.py::test_override",
+    "node": "test_ranker.py::test_override",
+    "role": "companion",
+    "rule": "Reject a NaN run-time override on nonempty input"
+  },
+  {
+    "actual": "passed",
+    "base": "FAIL",
+    "before": "override accepted NaN",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "linear",
+    "input": "test_ranker.py::test_linear",
+    "node": "test_ranker.py::test_linear",
+    "role": "companion",
+    "rule": "Reject a NaN override under linear scoring"
+  },
+  {
+    "actual": "passed",
+    "base": "PASS",
+    "before": "passed",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "finite_invalid",
+    "input": "test_ranker.py::test_finite_invalid",
+    "node": "test_ranker.py::test_finite_invalid",
+    "role": "control",
+    "rule": "Continue to reject finite weights outside zero to one"
+  },
+  {
+    "actual": "passed",
+    "base": "PASS",
+    "before": "passed",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "boundaries",
+    "input": "test_ranker.py::test_boundaries",
+    "node": "test_ranker.py::test_boundaries",
+    "role": "control",
+    "rule": "Accept zero, one half and one"
+  }
+]</pre></details>
+<details><summary>Reproducibility</summary><pre>2026-12-16T13:07:22.693480+00:00
+Seal   806f54333740b380455718c27f3d5664254f1c1eac27954fc0f5423fedc0a937
+Patch  69660bf1e55186829b6d97088dd7939ca410a3b08b1ecfcaf38f5d1f6ed41f2c
+{
+  "image": "sha256:bbf39dacbf40a40c11377cf965f2d55b08a0a0aec0f6e9268505f2f16efb1b13",
+  "kind": "docker",
+  "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+}</pre></details>
+<footer>Results apply only to the registered snapshot, requirements and environment. Each repeat runs in a fresh process. Review raw phases in runs.json before sharing evidence.</footer>
+</main></body></html>

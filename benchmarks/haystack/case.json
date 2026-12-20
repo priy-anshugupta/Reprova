@@ -1,0 +1,47 @@
+{
+  "id": "haystack-13507",
+  "issue": "https://github.com/deepset-ai/haystack/issues/13507 — MetaFieldRanker accepts NaN as a weight. Production module from 30ba18c590a18dcb4f004eaa72c2d6c9626c982c.",
+  "image": "reprova-haystack:3.4.1",
+  "files": [
+    "meta_field.py",
+    "test_ranker.py"
+  ],
+  "source": [
+    "meta_field.py"
+  ],
+  "checks": [
+    {
+      "id": "constructor",
+      "role": "primary",
+      "rule": "Reject a NaN weight at construction",
+      "node": "test_ranker.py::test_constructor",
+      "failure": "constructor accepted NaN"
+    },
+    {
+      "id": "override",
+      "role": "companion",
+      "rule": "Reject a NaN run-time override on nonempty input",
+      "node": "test_ranker.py::test_override",
+      "failure": "override accepted NaN"
+    },
+    {
+      "id": "linear",
+      "role": "companion",
+      "rule": "Reject a NaN override under linear scoring",
+      "node": "test_ranker.py::test_linear",
+      "failure": "override accepted NaN"
+    },
+    {
+      "id": "finite_invalid",
+      "role": "control",
+      "rule": "Continue to reject finite weights outside zero to one",
+      "node": "test_ranker.py::test_finite_invalid"
+    },
+    {
+      "id": "boundaries",
+      "role": "control",
+      "rule": "Accept zero, one half and one",
+      "node": "test_ranker.py::test_boundaries"
+    }
+  ]
+}

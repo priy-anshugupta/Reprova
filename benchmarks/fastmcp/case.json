@@ -1,0 +1,34 @@
+{
+  "id": "fastmcp-6183",
+  "issue": "https://github.com/PrefectHQ/fastmcp/issues/6183 — Transformed tools may reuse mutable defaults across calls. Production module from 02c121cbeca260f130ba215d49e87b56be88e15f.",
+  "image": "reprova-fastmcp:4.1.7",
+  "files": [
+    "tool_transform.py",
+    "test_transform.py"
+  ],
+  "source": [
+    "tool_transform.py"
+  ],
+  "checks": [
+    {
+      "id": "repeated",
+      "role": "primary",
+      "rule": "Each omitted configuration starts with an empty event list",
+      "node": "test_transform.py::test_repeat",
+      "failure": "default leaked across calls"
+    },
+    {
+      "id": "schema",
+      "role": "companion",
+      "rule": "Preserve the published schema across calls",
+      "node": "test_transform.py::test_schema",
+      "failure": "schema was mutated"
+    },
+    {
+      "id": "explicit",
+      "role": "control",
+      "rule": "Retain events passed explicitly",
+      "node": "test_transform.py::test_explicit"
+    }
+  ]
+}

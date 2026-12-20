@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Reprova · fastmcp-6183 / CHANGES_REQUIRED</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142e32;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1050px;margin:auto;padding:0 4vw}header{display:flex;justify-content:space-between;align-items:center;padding-block:27px}
+header b{font-size:23px;letter-spacing:-1px}header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #49bc97;margin-right:20px}
+code,small,label{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+section,details{background:white;border:1px solid #dce2df;border-radius:12px;margin-bottom:20px;padding:22px 26px}
+.hero{background:#102e32;color:white;border:0;padding:32px}label{letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.hero label{color:#97e6d0}h1{font-size:clamp(29px,4.3vw,46px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+p{max-width:80ch;overflow-wrap:anywhere}h2{font-size:19px;margin:0 0 16px}.hero p{color:#d3e3e0}.hero small{color:#a7c5c2}
+.issue{border-left:5px solid #dc703f}.issue label{color:#9d3914}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.values div{background:#f6f7f5;padding:12px;min-width:0}.values code{display:block;margin-top:5px;font-size:17px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;text-transform:uppercase;color:#496365;letter-spacing:.4px}
+td,th{padding:12px 5px;border-bottom:1px solid #e6ebe9}td small{color:#5a7074;display:block}td code{font-weight:bold}
+.PASS{color:#006855}.FAIL{color:#ac461e}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:14px;margin:24px 0 48px}
+@media(max-width:640px){.values{grid-template-columns:1fr}section,.hero{padding:17px}th,td{font-size:13px}header small{font-size:11px}}
+@media print{section{break-inside:avoid}.hero,.hero p,.hero label,.hero small{color:#112d30;background:#fff}}
+</style></head>
+<body><header><b>Reprova</b><small>rv_c40b969a36d142d2</small></header><main>
+<section class="hero"><label>fastmcp-6183 / Patch review</label>
+<h1>Changes required</h1><p>https://github.com/PrefectHQ/fastmcp/issues/6183 — Transformed tools may reuse mutable defaults across calls. Production module from 02c121cbeca260f130ba215d49e87b56be88e15f.</p>
+<small>docker · 3 runs per revision · reproduced · supplied contract</small></section>
+
+<section class="issue">
+<label>STILL FAILING / repeated</label><h2>Each omitted configuration starts with an empty event list</h2>
+<p>Input <code>"test_transform.py::test_repeat"</code></p>
+<div class="values">
+<div><label>Expected</label><code>"pytest assertion"</code></div>
+<div><label>Original</label><code>"default leaked across calls\nassert [\u00271\u0027, \u00272\u0027] == [\u00271\u0027, \u00271\u0027]\n  \n  At index 1 diff: \u00272\u0027 != \u00271\u0027\n  Use -v to get more diff"</code></div>
+<div><label>Proposed</label><code>"default leaked across calls\nassert [\u00271\u0027, \u00272\u0027] == [\u00271\u0027, \u00271\u0027]\n  \n  At index 1 diff: \u00272\u0027 != \u00271\u0027\n  Use -v to get more diff"</code></div></div></section><section class="issue">
+<label>RULE VIOLATION / schema</label><h2>Preserve the published schema across calls</h2>
+<p>Input <code>"test_transform.py::test_schema"</code></p>
+<div class="values">
+<div><label>Expected</label><code>"pytest assertion"</code></div>
+<div><label>Original</label><code>"schema was mutated\nassert {\u0027type\u0027: \u0027obj...rties\u0027: False} == {\u0027type\u0027: \u0027obj...rties\u0027: False}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: [\u0027visit\u0027, \u0027visit\u0027]}, \u0027type\u0027: \u0027object\u0027}}} != {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: []}, \u0027type\u0027: \u0027object\u0027}}}\n  Use -v to get more diff"</code></div>
+<div><label>Proposed</label><code>"schema was mutated\nassert {\u0027type\u0027: \u0027obj...rties\u0027: False} == {\u0027type\u0027: \u0027obj...rties\u0027: False}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: [\u0027visit\u0027, \u0027visit\u0027]}, \u0027type\u0027: \u0027object\u0027}}} != {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: []}, \u0027type\u0027: \u0027object\u0027}}}\n  Use -v to get more diff"</code></div></div></section>
+<section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th><th>Proposed</th></tr></thead>
+<tbody><tr><td>Each omitted configuration starts with an empty event list<small>primary / repeated</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Preserve the published schema across calls<small>companion / schema</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Retain events passed explicitly<small>control / explicit</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr></tbody></table></div></section>
+<section><h2>Changed code</h2><p><code>tool_transform.py</code> · TransformedTool</p></section>
+<details><summary>Inputs, observations and test identities</summary><pre>[
+  {
+    "actual": "default leaked across calls\nassert [\u00271\u0027, \u00272\u0027] == [\u00271\u0027, \u00271\u0027]\n  \n  At index 1 diff: \u00272\u0027 != \u00271\u0027\n  Use -v to get more diff",
+    "base": "FAIL",
+    "before": "default leaked across calls\nassert [\u00271\u0027, \u00272\u0027] == [\u00271\u0027, \u00271\u0027]\n  \n  At index 1 diff: \u00272\u0027 != \u00271\u0027\n  Use -v to get more diff",
+    "candidate": "FAIL",
+    "expected": "pytest assertion",
+    "finding": "STILL_FAILING",
+    "id": "repeated",
+    "input": "test_transform.py::test_repeat",
+    "node": "test_transform.py::test_repeat",
+    "role": "primary",
+    "rule": "Each omitted configuration starts with an empty event list"
+  },
+  {
+    "actual": "schema was mutated\nassert {\u0027type\u0027: \u0027obj...rties\u0027: False} == {\u0027type\u0027: \u0027obj...rties\u0027: False}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: [\u0027visit\u0027, \u0027visit\u0027]}, \u0027type\u0027: \u0027object\u0027}}} != {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: []}, \u0027type\u0027: \u0027object\u0027}}}\n  Use -v to get more diff",
+    "base": "FAIL",
+    "before": "schema was mutated\nassert {\u0027type\u0027: \u0027obj...rties\u0027: False} == {\u0027type\u0027: \u0027obj...rties\u0027: False}\n  \n  Omitting 3 identical items, use -vv to show\n  Differing items:\n  {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: [\u0027visit\u0027, \u0027visit\u0027]}, \u0027type\u0027: \u0027object\u0027}}} != {\u0027properties\u0027: {\u0027config\u0027: {\u0027additionalProperties\u0027: True, \u0027default\u0027: {\u0027events\u0027: []}, \u0027type\u0027: \u0027object\u0027}}}\n  Use -v to get more diff",
+    "candidate": "FAIL",
+    "expected": "pytest assertion",
+    "finding": "RULE_VIOLATION",
+    "id": "schema",
+    "input": "test_transform.py::test_schema",
+    "node": "test_transform.py::test_schema",
+    "role": "companion",
+    "rule": "Preserve the published schema across calls"
+  },
+  {
+    "actual": "passed",
+    "base": "PASS",
+    "before": "passed",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "explicit",
+    "input": "test_transform.py::test_explicit",
+    "node": "test_transform.py::test_explicit",
+    "role": "control",
+    "rule": "Retain events passed explicitly"
+  }
+]</pre></details>
+<details><summary>Reproducibility</summary><pre>2026-12-16T13:06:54.417480+00:00
+Seal   8687d04dcd3e97c4c925813623fc87b5429f5fe7d3613a31adca287dc294d9cb
+Patch  d7ddafe31d9e640754064b179290663a779d76e46ef9c0b795bd495e47c58d44
+{
+  "image": "sha256:9d50f568cd2c62772c49bd2ca8ff683e6bf76ef8837f6860ef510fdddcc5fbb7",
+  "kind": "docker",
+  "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+}</pre></details>
+<footer>Results apply only to the registered snapshot, requirements and environment. Each repeat runs in a fresh process. Review raw phases in runs.json before sharing evidence.</footer>
+</main></body></html>
