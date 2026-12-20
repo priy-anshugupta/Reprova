@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>{{title}} · Reprova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#173639;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1090px;margin:auto;padding:0 4vw}header{display:flex;align-items:center;justify-content:space-between;padding-block:28px}header b{font-size:24px;letter-spacing:-1px}
+header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #4cb998;margin-right:20px}
+small,code,summary span,dt{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}small,dt{color:#50676a}
+section,article{background:white;border-radius:15px;border:1px solid #dbe2df;padding:26px;margin:0 0 16px}
+section{background:#102f34;color:white;padding:34px}section small{color:#8ce1c2;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}h2{font-size:19px;line-height:1.35;margin:6px 0 20px}
+p{max-width:82ch;overflow-wrap:anywhere}section p{color:#d3e5e1}dl{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #416064;padding-top:20px;margin:26px 0 0}dl div{flex:1;min-width:105px}dt{color:#c2dad6}dd{margin:0;font-weight:650;font-size:30px}
+summary{cursor:pointer;padding:14px 0;border-top:1px solid #e3e9e6;overflow-wrap:anywhere}summary:focus-visible{outline:3px solid #228389}
+summary span{display:inline-block;color:#153e56;background:#eaf1fa;border-radius:5px;padding:3px 9px;margin-left:8px}
+summary .VERIFIED_FOR_SCOPE{color:#006449;background:#dcf5eb}summary .CHANGES_REQUIRED{color:#933c19;background:#ffecdf}
+table{border-collapse:collapse;text-align:left;width:100%}td,th{border-bottom:1px solid #dee6e3;padding:10px 8px;font-size:14px}th{color:#476165}td:first-child{width:52%;white-space:pre-line;overflow-wrap:anywhere}.scroll{overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#f3f6f5;border-radius:8px}footer{padding:14px 0 48px;color:#51696a}
+@media(max-width:600px){article,section{padding:16px}summary span{display:block;width:fit-content;margin:7px 0 0}header small{font-size:11px}}
+</style></head><body>
+<header><b>Reprova</b><small>OFFLINE REPORT</small></header>
+<main><section><small>{{groups|length}} FROZEN SUITES · {{trials}} TRIALS</small>
+<h1>{{title}}</h1>{% if description %}<p>{{description}}</p>{% endif %}
+<dl>{% for name,n in [('Runs',total),('Verified',accepted),('Changes required',rejected),('Other outcomes',other)] %}<div><dt>{{name}}</dt><dd>{{n}}</dd></div>{% endfor %}</dl></section>
+<p>Expand a run to see which checks passed on each revision. Runs in the same group share the source, environment and test seal.</p>
+{% for g in groups %}
+<article><small>{{'%02d'|format(loop.index)}} / {{g.case}} · {{g.checks}} checks</small>
+<h2>{{g.issue}}</h2>
+{% for r in g.runs %}
+<details><summary><b>{{r.label or r.run_id}}</b><span class="{{r.decision}}">{{r.decision.replace('_',' ').capitalize()}}</span>
+{% for row in r.rows if row.finding %}<span>{{row.finding.replace('_',' ').lower()}}</span>{% endfor %}</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody>{% for row in r.rows %}<tr><td>{{row.rule}}</td><td>{{row.base}}</td><td>{{row.candidate or '—'}}</td><td>{{row.finding or '—'}}</td></tr>{% endfor %}</tbody></table></div>
+{% for row in r.rows if row.finding or row.base != 'PASS' %}
+<pre>{{row.id}} · base {{row.before|tojson}}
+change {{row.actual|tojson}}</pre>{% endfor %}
+<pre>Run    {{r.run_id}}
+Patch  {{r.patch or 'none'}}
+Runner {{r.backend.get('image',r.backend.kind)}}
+Seal   {{g.seal}}</pre></details>
+{% endfor %}</article>{% endfor %}
+<footer>Each result applies only to the registered checks. The counts describe these runs and do not establish general accuracy.</footer></main></body></html>
