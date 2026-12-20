@@ -1,0 +1,12 @@
+{
+  "name": "reprova-node-runtime",
+  "private": true,
+  "dependencies": {
+    "jest": "29.7.0",
+    "vitest": "4.0.18",
+    "typescript": "5.9.3",
+    "@types/node": "22.15.30",
+    "@types/jest": "29.5.14"
+  }
+}
+
