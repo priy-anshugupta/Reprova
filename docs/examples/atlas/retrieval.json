@@ -1,0 +1,183 @@
+{
+  "commit": "44b5800b26aba6c2c61c5d5f5c0205f05cffbd00",
+  "sources": {
+    "codeatlas/__init__.py": "a9deee8b600585ce09068694b1b8ac9ec487257cfa7a23ceebd1d9365bf8419c",
+    "codeatlas/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "codeatlas/core/models.py": "c2bf2f1a7721086f5b12a7997936348e980f53af63ce6a3915c5661708dbe935",
+    "codeatlas/core/tokens.py": "e3b7e6c3e6786b9f1e1e31a01af35915533516125b310093256f52653c6a9b01",
+    "codeatlas/core/textio.py": "39f74dfe42cc13a3431b273424502fcd32db1227e49d6c283342d9ffd48b0993",
+    "codeatlas/parsing/__init__.py": "fa49c3ce4ce661e7bef2ae1b93e67391573a5d85082e4b822c3f199e4adb8812",
+    "codeatlas/parsing/modules.py": "15465596c39896ed98183cbfd17a9d3656ea577d31af06632cd075dae3bd3720",
+    "codeatlas/parsing/base_parser.py": "21342ddfd49d554c72dbc4896816fbed0297e9e2b0a23ef1c80737ff2a295bd0",
+    "codeatlas/parsing/braces.py": "2e17e93b4306f98e9fc7ef8234d6877f5ee91f538f347111385baa22d2e56e3f",
+    "codeatlas/parsing/treesitter.py": "9a73cd28b6141add24041ded769b11632b5a201566dbc895b17eedd0dde0adc5",
+    "codeatlas/parsing/smells.py": "383a793841375825de300bb155f90d62a8e7fd3bf54da811822dc2e761be8a9e",
+    "codeatlas/parsing/python_facts.py": "fb7750c36c3445ead9b63e13ed0f8f932192ca72f71b77f5fe53548150eea191",
+    "codeatlas/parsing/python_ast.py": "609282008612e70b20d747ebbbeb5ff57cf90df9e8879696823db1b14fd5462e"
+  },
+  "rows": [
+    {
+      "case": "environment",
+      "strategy": "lexical",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": 2,
+      "files": [
+        "codeatlas/parsing/treesitter.py",
+        "codeatlas/parsing/python_facts.py",
+        "codeatlas/core/textio.py",
+        "codeatlas/core/tokens.py"
+      ],
+      "seconds": 1.17
+    },
+    {
+      "case": "environment",
+      "strategy": "atlas",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": null,
+      "files": [
+        "codeatlas/core/models.py"
+      ],
+      "seconds": 11.39
+    },
+    {
+      "case": "attributes",
+      "strategy": "lexical",
+      "expected_file": "codeatlas/parsing/python_ast.py",
+      "rank": 1,
+      "files": [
+        "codeatlas/parsing/python_ast.py",
+        "codeatlas/core/models.py",
+        "codeatlas/parsing/python_facts.py",
+        "codeatlas/core/textio.py",
+        "codeatlas/core/tokens.py",
+        "codeatlas/parsing/smells.py"
+      ],
+      "seconds": 0.03
+    },
+    {
+      "case": "attributes",
+      "strategy": "atlas",
+      "expected_file": "codeatlas/parsing/python_ast.py",
+      "rank": 2,
+      "files": [
+        "codeatlas/parsing/smells.py",
+        "codeatlas/parsing/python_ast.py"
+      ],
+      "seconds": 11.27
+    },
+    {
+      "case": "exports",
+      "strategy": "lexical",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": null,
+      "files": [
+        "codeatlas/core/models.py",
+        "codeatlas/parsing/braces.py",
+        "codeatlas/parsing/smells.py",
+        "codeatlas/parsing/python_ast.py"
+      ],
+      "seconds": 0.02
+    },
+    {
+      "case": "exports",
+      "strategy": "atlas",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": null,
+      "files": [
+        "codeatlas/parsing/braces.py"
+      ],
+      "seconds": 10.66
+    },
+    {
+      "case": "routes",
+      "strategy": "lexical",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": 1,
+      "files": [
+        "codeatlas/parsing/python_facts.py",
+        "codeatlas/parsing/treesitter.py",
+        "codeatlas/parsing/base_parser.py",
+        "codeatlas/core/models.py"
+      ],
+      "seconds": 0.03
+    },
+    {
+      "case": "routes",
+      "strategy": "atlas",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": 2,
+      "files": [
+        "codeatlas/core/models.py",
+        "codeatlas/parsing/python_facts.py"
+      ],
+      "seconds": 11.05
+    },
+    {
+      "case": "nested",
+      "strategy": "lexical",
+      "expected_file": "codeatlas/parsing/python_ast.py",
+      "rank": 1,
+      "files": [
+        "codeatlas/parsing/python_ast.py",
+        "codeatlas/parsing/treesitter.py"
+      ],
+      "seconds": 0.03
+    },
+    {
+      "case": "nested",
+      "strategy": "atlas",
+      "expected_file": "codeatlas/parsing/python_ast.py",
+      "rank": 1,
+      "files": [
+        "codeatlas/parsing/python_ast.py"
+      ],
+      "seconds": 10.92
+    },
+    {
+      "case": "headers",
+      "strategy": "lexical",
+      "expected_file": "codeatlas/parsing/python_ast.py",
+      "rank": 1,
+      "files": [
+        "codeatlas/parsing/python_ast.py",
+        "codeatlas/parsing/braces.py",
+        "codeatlas/core/models.py",
+        "codeatlas/parsing/treesitter.py"
+      ],
+      "seconds": 0.03
+    },
+    {
+      "case": "headers",
+      "strategy": "atlas",
+      "expected_file": "codeatlas/parsing/python_ast.py",
+      "rank": 1,
+      "files": [
+        "codeatlas/parsing/python_ast.py"
+      ],
+      "seconds": 11.3
+    },
+    {
+      "case": "fields",
+      "strategy": "lexical",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": 2,
+      "files": [
+        "codeatlas/parsing/treesitter.py",
+        "codeatlas/parsing/python_facts.py",
+        "codeatlas/parsing/python_ast.py",
+        "codeatlas/core/models.py"
+      ],
+      "seconds": 0.05
+    },
+    {
+      "case": "fields",
+      "strategy": "atlas",
+      "expected_file": "codeatlas/parsing/python_facts.py",
+      "rank": null,
+      "files": [
+        "codeatlas/parsing/python_ast.py"
+      ],
+      "seconds": 10.83
+    }
+  ]
+}

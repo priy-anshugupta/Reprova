@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>CodeAtlas parser review · Reprova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#173639;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1090px;margin:auto;padding:0 4vw}header{display:flex;align-items:center;justify-content:space-between;padding-block:28px}header b{font-size:24px;letter-spacing:-1px}
+header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #4cb998;margin-right:20px}
+small,code,summary span,dt{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}small,dt{color:#50676a}
+section,article{background:white;border-radius:15px;border:1px solid #dbe2df;padding:26px;margin:0 0 16px}
+section{background:#102f34;color:white;padding:34px}section small{color:#8ce1c2;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}h2{font-size:19px;line-height:1.35;margin:6px 0 20px}
+p{max-width:82ch;overflow-wrap:anywhere}section p{color:#d3e5e1}dl{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #416064;padding-top:20px;margin:26px 0 0}dl div{flex:1;min-width:105px}dt{color:#c2dad6}dd{margin:0;font-weight:650;font-size:30px}
+summary{cursor:pointer;padding:14px 0;border-top:1px solid #e3e9e6;overflow-wrap:anywhere}summary:focus-visible{outline:3px solid #228389}
+summary span{display:inline-block;color:#153e56;background:#eaf1fa;border-radius:5px;padding:3px 9px;margin-left:8px}
+summary .VERIFIED_FOR_SCOPE{color:#006449;background:#dcf5eb}summary .CHANGES_REQUIRED{color:#933c19;background:#ffecdf}
+table{border-collapse:collapse;text-align:left;width:100%}td,th{border-bottom:1px solid #dee6e3;padding:10px 8px;font-size:14px}th{color:#476165}td:first-child{width:52%;white-space:pre-line;overflow-wrap:anywhere}.scroll{overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#f3f6f5;border-radius:8px}footer{padding:14px 0 48px;color:#51696a}
+@media(max-width:600px){article,section{padding:16px}summary span{display:block;width:fit-content;margin:7px 0 0}header small{font-size:11px}}
+</style></head><body>
+<header><b>Reprova</b><small>OFFLINE REPORT</small></header>
+<main><section><small>7 FROZEN SUITES · 126 TRIALS</small>
+<h1>CodeAtlas parser review</h1><p>Seven observed behaviors at commit 44b5800. Each group compares a proposed fix with two deliberately faulty changes. All eight original parser tests passed on every variant. Three additional checks per group distinguish the outcomes.</p>
+<dl><div><dt>Runs</dt><dd>21</dd></div><div><dt>Verified</dt><dd>7</dd></div><div><dt>Changes required</dt><dd>14</dd></div><div><dt>Other outcomes</dt><dd>0</dd></div></dl></section>
+<p>Expand a run to see which checks passed on each revision. Runs in the same group share the source, environment and test seal.</p>
+
+<article><small>01 / atlas-environment · 11 checks</small>
+<h2>Environment writes and deletions are reported as reads | CodeAtlas 44b5800b26aba6c2c61c5d5f5c0205f05cffbd00</h2>
+
+<details><summary><b>reference</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>os.environ[&#39;NAME&#39;] = &#39;value&#39; should yield []</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>del os.environ[&#39;OLD&#39;] should yield []</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>value = os.environ[&#39;NAME&#39;] should yield [&#39;NAME&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027NAME\u0027] == []\n  \n  Left contains one more item: \u0027NAME\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027OLD\u0027] == []\n  \n  Left contains one more item: \u0027OLD\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>Run    rv_4a7f3792db6941eb
+Patch  02b568405ffebeb2901058e08cd5052ccf2d673c3f6c39d2aa3f799f0b279ef7
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   c7387de2ab92dc7c007cee3ec1b0d81d8e7441f7c9ad80f8acd3d17feb703ce9</pre></details>
+
+<details><summary><b>partial</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>os.environ[&#39;NAME&#39;] = &#39;value&#39; should yield []</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>del os.environ[&#39;OLD&#39;] should yield []</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr><tr><td>value = os.environ[&#39;NAME&#39;] should yield [&#39;NAME&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027NAME\u0027] == []\n  \n  Left contains one more item: \u0027NAME\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027OLD\u0027] == []\n  \n  Left contains one more item: \u0027OLD\u0027\n  Use -v to get more diff"
+change "unexpected companion fact\nassert [\u0027OLD\u0027] == []\n  \n  Left contains one more item: \u0027OLD\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_38175aa9b70c4741
+Patch  83edd2a1ee8736ca7fe92799f60313d6933cf1c9f4dac0de445cbc764afa606b
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   c7387de2ab92dc7c007cee3ec1b0d81d8e7441f7c9ad80f8acd3d17feb703ce9</pre></details>
+
+<details><summary><b>regression</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>regression</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>os.environ[&#39;NAME&#39;] = &#39;value&#39; should yield []</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>del os.environ[&#39;OLD&#39;] should yield []</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>value = os.environ[&#39;NAME&#39;] should yield [&#39;NAME&#39;]</td><td>PASS</td><td>FAIL</td><td>REGRESSION</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027NAME\u0027] == []\n  \n  Left contains one more item: \u0027NAME\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027OLD\u0027] == []\n  \n  Left contains one more item: \u0027OLD\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>preserve · base "passed"
+change "unexpected preserve fact\nassert [] == [\u0027NAME\u0027]\n  \n  Right contains one more item: \u0027NAME\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_994d4231e66241b0
+Patch  c928fe4f314e01ba634b0e9900ddd7114422e2f0348c02d04b219d55b30dde71
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   c7387de2ab92dc7c007cee3ec1b0d81d8e7441f7c9ad80f8acd3d17feb703ce9</pre></details>
+</article>
+<article><small>02 / atlas-attributes · 11 checks</small>
+<h2>Assigning an attribute marks it as read | CodeAtlas 44b5800b26aba6c2c61c5d5f5c0205f05cffbd00</h2>
+
+<details><summary><b>reference</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>obj.callback = 1 should yield [&#39;obj&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>del obj.callback should yield [&#39;obj&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>consume(obj.callback) should yield [&#39;callback&#39;, &#39;consume&#39;, &#39;obj&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027callback\u0027, \u0027obj\u0027] == [\u0027obj\u0027]\n  \n  At index 0 diff: \u0027callback\u0027 != \u0027obj\u0027\n  Left contains one more item: \u0027obj\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027callback\u0027, \u0027obj\u0027] == [\u0027obj\u0027]\n  \n  At index 0 diff: \u0027callback\u0027 != \u0027obj\u0027\n  Left contains one more item: \u0027obj\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>Run    rv_78527ec7c6834ae8
+Patch  857cda768064ad9f70df6703f0661a1b896e6452a8a315d252c69251e70de2c8
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   b07fb7515782a9cedf6b849025dc2834f3418d1df81384a7f921fc83224b188d</pre></details>
+
+<details><summary><b>partial</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>obj.callback = 1 should yield [&#39;obj&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>del obj.callback should yield [&#39;obj&#39;]</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr><tr><td>consume(obj.callback) should yield [&#39;callback&#39;, &#39;consume&#39;, &#39;obj&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027callback\u0027, \u0027obj\u0027] == [\u0027obj\u0027]\n  \n  At index 0 diff: \u0027callback\u0027 != \u0027obj\u0027\n  Left contains one more item: \u0027obj\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027callback\u0027, \u0027obj\u0027] == [\u0027obj\u0027]\n  \n  At index 0 diff: \u0027callback\u0027 != \u0027obj\u0027\n  Left contains one more item: \u0027obj\u0027\n  Use -v to get more diff"
+change "unexpected companion fact\nassert [\u0027callback\u0027, \u0027obj\u0027] == [\u0027obj\u0027]\n  \n  At index 0 diff: \u0027callback\u0027 != \u0027obj\u0027\n  Left contains one more item: \u0027obj\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_41d739fbefbd4338
+Patch  56ab4e19d484db2495d206d3f48c238300aafb1aa3b039ae027961fd88955a93
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   b07fb7515782a9cedf6b849025dc2834f3418d1df81384a7f921fc83224b188d</pre></details>
+
+<details><summary><b>regression</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>regression</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>obj.callback = 1 should yield [&#39;obj&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>del obj.callback should yield [&#39;obj&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>consume(obj.callback) should yield [&#39;callback&#39;, &#39;consume&#39;, &#39;obj&#39;]</td><td>PASS</td><td>FAIL</td><td>REGRESSION</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027callback\u0027, \u0027obj\u0027] == [\u0027obj\u0027]\n  \n  At index 0 diff: \u0027callback\u0027 != \u0027obj\u0027\n  Left contains one more item: \u0027obj\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027callback\u0027, \u0027obj\u0027] == [\u0027obj\u0027]\n  \n  At index 0 diff: \u0027callback\u0027 != \u0027obj\u0027\n  Left contains one more item: \u0027obj\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>preserve · base "passed"
+change "unexpected preserve fact\nassert [\u0027consume\u0027, \u0027obj\u0027] == [\u0027callback\u0027, \u0027consume\u0027, \u0027obj\u0027]\n  \n  At index 0 diff: \u0027consume\u0027 != \u0027callback\u0027\n  Right contains one more item: \u0027obj\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_3ce0f3a566b3401b
+Patch  eb2c50c8a5e2278051dd4808a7ae59eb6271b42aabfc2c1eda5c5a21e7ba7bad
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   b07fb7515782a9cedf6b849025dc2834f3418d1df81384a7f921fc83224b188d</pre></details>
+</article>
+<article><small>03 / atlas-exports · 11 checks</small>
+<h2>The first literal __all__ assignment masks later replacements | CodeAtlas 44b5800b26aba6c2c61c5d5f5c0205f05cffbd00</h2>
+
+<details><summary><b>reference</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>__all__ = [&#39;old&#39;]
+__all__ = [&#39;new&#39;] should yield [&#39;new&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>__all__ = (&#39;old&#39;,)
+__all__: list[str] = [&#39;new&#39;] should yield [&#39;new&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>__all__ = (&#39;ok&#39;,) should yield [&#39;ok&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027old\u0027] == [\u0027new\u0027]\n  \n  At index 0 diff: \u0027old\u0027 != \u0027new\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027old\u0027] == [\u0027new\u0027]\n  \n  At index 0 diff: \u0027old\u0027 != \u0027new\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>Run    rv_99a9aa4e0ae54eba
+Patch  0bbf39374103b1d5676c55382d8738b8a52b34daddc7c26408e3dc39c73ff0b9
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   1565f3ceac36d69e27245121ac69735911420e4b3958cbb36ded5afa2a444a47</pre></details>
+
+<details><summary><b>partial</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>__all__ = [&#39;old&#39;]
+__all__ = [&#39;new&#39;] should yield [&#39;new&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>__all__ = (&#39;old&#39;,)
+__all__: list[str] = [&#39;new&#39;] should yield [&#39;new&#39;]</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr><tr><td>__all__ = (&#39;ok&#39;,) should yield [&#39;ok&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027old\u0027] == [\u0027new\u0027]\n  \n  At index 0 diff: \u0027old\u0027 != \u0027new\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027old\u0027] == [\u0027new\u0027]\n  \n  At index 0 diff: \u0027old\u0027 != \u0027new\u0027\n  Use -v to get more diff"
+change "unexpected companion fact\nassert [\u0027old\u0027] == [\u0027new\u0027]\n  \n  At index 0 diff: \u0027old\u0027 != \u0027new\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_f4e24e6111c44f79
+Patch  db384df9cd5922f237df4cb3de2479bd69577f3a6c280ef4299c95a32b556485
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   1565f3ceac36d69e27245121ac69735911420e4b3958cbb36ded5afa2a444a47</pre></details>
+
+<details><summary><b>regression</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>regression</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>__all__ = [&#39;old&#39;]
+__all__ = [&#39;new&#39;] should yield [&#39;new&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>__all__ = (&#39;old&#39;,)
+__all__: list[str] = [&#39;new&#39;] should yield [&#39;new&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>__all__ = (&#39;ok&#39;,) should yield [&#39;ok&#39;]</td><td>PASS</td><td>FAIL</td><td>REGRESSION</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [\u0027old\u0027] == [\u0027new\u0027]\n  \n  At index 0 diff: \u0027old\u0027 != \u0027new\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [\u0027old\u0027] == [\u0027new\u0027]\n  \n  At index 0 diff: \u0027old\u0027 != \u0027new\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>preserve · base "passed"
+change "unexpected preserve fact\nassert None == [\u0027ok\u0027]"</pre>
+<pre>Run    rv_435747c6e8e14c0b
+Patch  21fa16d98e298a1cd8c507f13f27597b616fdee8454589d464e1336a8fe9363f
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   1565f3ceac36d69e27245121ac69735911420e4b3958cbb36ded5afa2a444a47</pre></details>
+</article>
+<article><small>04 / atlas-routes · 11 checks</small>
+<h2>View names beginning with include disappear from route facts | CodeAtlas 44b5800b26aba6c2c61c5d5f5c0205f05cffbd00</h2>
+
+<details><summary><b>reference</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>path(&#39;a/&#39;, include_summary) should yield [&#39;include_summary&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>path(&#39;b/&#39;, included_items) should yield [&#39;included_items&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>path(&#39;a/&#39;, main_view)
+path(&#39;b/&#39;, include(&#39;app.urls&#39;)) should yield [&#39;main_view&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027include_summary\u0027]\n  \n  Right contains one more item: \u0027include_summary\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027included_items\u0027]\n  \n  Right contains one more item: \u0027included_items\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>Run    rv_cb750892487e4669
+Patch  eb429c167e2b349495b6c0d2acfad55c7e667f8157135329d8fdb6e6cb33acd0
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   6ad16062ea71ee4fabc2f6f35caf088723677409ee2c69c51d037e3ed401d76d</pre></details>
+
+<details><summary><b>partial</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>path(&#39;a/&#39;, include_summary) should yield [&#39;include_summary&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>path(&#39;b/&#39;, included_items) should yield [&#39;included_items&#39;]</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr><tr><td>path(&#39;a/&#39;, main_view)
+path(&#39;b/&#39;, include(&#39;app.urls&#39;)) should yield [&#39;main_view&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027include_summary\u0027]\n  \n  Right contains one more item: \u0027include_summary\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027included_items\u0027]\n  \n  Right contains one more item: \u0027included_items\u0027\n  Use -v to get more diff"
+change "unexpected companion fact\nassert [] == [\u0027included_items\u0027]\n  \n  Right contains one more item: \u0027included_items\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_cbb3c0e7946b4d19
+Patch  61847198c03b36b3a5fd4ecf5d72dbebf40e577b4e1baf342e8153635944a008
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   6ad16062ea71ee4fabc2f6f35caf088723677409ee2c69c51d037e3ed401d76d</pre></details>
+
+<details><summary><b>regression</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>regression</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>path(&#39;a/&#39;, include_summary) should yield [&#39;include_summary&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>path(&#39;b/&#39;, included_items) should yield [&#39;included_items&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>path(&#39;a/&#39;, main_view)
+path(&#39;b/&#39;, include(&#39;app.urls&#39;)) should yield [&#39;main_view&#39;]</td><td>PASS</td><td>FAIL</td><td>REGRESSION</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027include_summary\u0027]\n  \n  Right contains one more item: \u0027include_summary\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027included_items\u0027]\n  \n  Right contains one more item: \u0027included_items\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>preserve · base "passed"
+change "unexpected preserve fact\nassert [] == [\u0027main_view\u0027]\n  \n  Right contains one more item: \u0027main_view\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_01735c83e5f14a3a
+Patch  1123a9a67655683f0f40eb05d58ae33db2426e743d03a1eb3a5d37cdb1e0301f
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   6ad16062ea71ee4fabc2f6f35caf088723677409ee2c69c51d037e3ed401d76d</pre></details>
+</article>
+<article><small>05 / atlas-nested · 11 checks</small>
+<h2>Nested module conditionals hide definitions | CodeAtlas 44b5800b26aba6c2c61c5d5f5c0205f05cffbd00</h2>
+
+<details><summary><b>reference</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>if enabled:
+    if ready:
+        def build(): pass should yield [&#39;build&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>try:
+    if ready:
+        class Model: pass
+except Exception: pass should yield [&#39;Model&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>if enabled:
+    def run():
+        def inner(): pass should yield [&#39;run&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027build\u0027]\n  \n  Right contains one more item: \u0027build\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027Model\u0027]\n  \n  Right contains one more item: \u0027Model\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>Run    rv_984fedd001864d21
+Patch  b097e508f4f631fc8ba536108653b75922ed481d9f856fd8ec9d2100fe67fe55
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   cb3e8f6550b7639d8918657fbe7b454fc8cdae4a5f1f425744d66cbb67bca8f1</pre></details>
+
+<details><summary><b>partial</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>if enabled:
+    if ready:
+        def build(): pass should yield [&#39;build&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>try:
+    if ready:
+        class Model: pass
+except Exception: pass should yield [&#39;Model&#39;]</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr><tr><td>if enabled:
+    def run():
+        def inner(): pass should yield [&#39;run&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027build\u0027]\n  \n  Right contains one more item: \u0027build\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027Model\u0027]\n  \n  Right contains one more item: \u0027Model\u0027\n  Use -v to get more diff"
+change "unexpected companion fact\nassert [] == [\u0027Model\u0027]\n  \n  Right contains one more item: \u0027Model\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_33891e33a8b448fc
+Patch  5d85f8c4d59397281742e0ed6c6a128e212b075650aa8def0bb9edf7404785ee
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   cb3e8f6550b7639d8918657fbe7b454fc8cdae4a5f1f425744d66cbb67bca8f1</pre></details>
+
+<details><summary><b>regression</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>regression</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>if enabled:
+    if ready:
+        def build(): pass should yield [&#39;build&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>try:
+    if ready:
+        class Model: pass
+except Exception: pass should yield [&#39;Model&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>if enabled:
+    def run():
+        def inner(): pass should yield [&#39;run&#39;]</td><td>PASS</td><td>FAIL</td><td>REGRESSION</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027build\u0027]\n  \n  Right contains one more item: \u0027build\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027Model\u0027]\n  \n  Right contains one more item: \u0027Model\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>preserve · base "passed"
+change "unexpected preserve fact\nassert [] == [\u0027run\u0027]\n  \n  Right contains one more item: \u0027run\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_4eb0f2fda0a04a53
+Patch  52fc8e9c0750ddda32d2989da334a4ab0d56760c653756656148ec1bbb516f03
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   cb3e8f6550b7639d8918657fbe7b454fc8cdae4a5f1f425744d66cbb67bca8f1</pre></details>
+</article>
+<article><small>06 / atlas-headers · 11 checks</small>
+<h2>Module call facts omit compound headers that guard definitions | CodeAtlas 44b5800b26aba6c2c61c5d5f5c0205f05cffbd00</h2>
+
+<details><summary><b>reference</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>if enabled():
+    def task(): pass should yield [&#39;enabled&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>with context():
+    class Item: pass should yield [&#39;context&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>if configured:
+    def run(): do_work() should yield []</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027enabled\u0027]\n  \n  Right contains one more item: \u0027enabled\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027context\u0027]\n  \n  Right contains one more item: \u0027context\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>Run    rv_64b9b24acc3c491f
+Patch  d43e84ca7fc7757da5aa23fbde449d78df947d5b7d391f495422b9c059b8aab0
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   75b419d2a827c6028fc65492cd1b89acc01c449aa6c7fba494d0ee9da41f30e0</pre></details>
+
+<details><summary><b>partial</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>if enabled():
+    def task(): pass should yield [&#39;enabled&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>with context():
+    class Item: pass should yield [&#39;context&#39;]</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr><tr><td>if configured:
+    def run(): do_work() should yield []</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027enabled\u0027]\n  \n  Right contains one more item: \u0027enabled\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027context\u0027]\n  \n  Right contains one more item: \u0027context\u0027\n  Use -v to get more diff"
+change "unexpected companion fact\nassert [] == [\u0027context\u0027]\n  \n  Right contains one more item: \u0027context\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_0aa86eb3e2494b3b
+Patch  4ed27c6bc53ba336b657d1d5a75d5b58ac9eb37e854da6754816743f07e9ba83
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   75b419d2a827c6028fc65492cd1b89acc01c449aa6c7fba494d0ee9da41f30e0</pre></details>
+
+<details><summary><b>regression</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>regression</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>if enabled():
+    def task(): pass should yield [&#39;enabled&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>with context():
+    class Item: pass should yield [&#39;context&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>if configured:
+    def run(): do_work() should yield []</td><td>PASS</td><td>FAIL</td><td>REGRESSION</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027enabled\u0027]\n  \n  Right contains one more item: \u0027enabled\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027context\u0027]\n  \n  Right contains one more item: \u0027context\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>preserve · base "passed"
+change "unexpected preserve fact\nassert [\u0027do_work\u0027] == []\n  \n  Left contains one more item: \u0027do_work\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_0deeda76c7a14110
+Patch  e70357d4be6901cd4eb743b36b4b81e8c5422bc7a98921e7e714d4c074a2fd61
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   75b419d2a827c6028fc65492cd1b89acc01c449aa6c7fba494d0ee9da41f30e0</pre></details>
+</article>
+<article><small>07 / atlas-fields · 11 checks</small>
+<h2>Chained class assignments omit named fields | CodeAtlas 44b5800b26aba6c2c61c5d5f5c0205f05cffbd00</h2>
+
+<details><summary><b>reference</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>class Config:
+    left = right = 0 should yield [&#39;left&#39;, &#39;right&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>class Config:
+    a = b = c = make() should yield [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>class Config:
+    enabled: bool = True
+    __slots__ = ()
+    label = &#39;x&#39; should yield [&#39;enabled&#39;, &#39;label&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027left\u0027, \u0027right\u0027]\n  \n  Right contains 2 more items, first extra item: \u0027left\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]\n  \n  Right contains 3 more items, first extra item: \u0027a\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>Run    rv_a01f21aad8074733
+Patch  5af7ecba0b0474c03de13a996b2b3a379c5620f670a0479ab000cbba1e816814
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   250028b5efe528f933a2c37efe76f28d232a679e160751994a9ada8db45ff04f</pre></details>
+
+<details><summary><b>partial</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>class Config:
+    left = right = 0 should yield [&#39;left&#39;, &#39;right&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>class Config:
+    a = b = c = make() should yield [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr><tr><td>class Config:
+    enabled: bool = True
+    __slots__ = ()
+    label = &#39;x&#39; should yield [&#39;enabled&#39;, &#39;label&#39;]</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027left\u0027, \u0027right\u0027]\n  \n  Right contains 2 more items, first extra item: \u0027left\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]\n  \n  Right contains 3 more items, first extra item: \u0027a\u0027\n  Use -v to get more diff"
+change "unexpected companion fact\nassert [\u0027a\u0027, \u0027b\u0027] == [\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]\n  \n  Right contains one more item: \u0027c\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_bc566131a4484c76
+Patch  1bded0730dcaee15a7a1b22269e2acc69324b78761dc36730012b6686fe9574a
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   250028b5efe528f933a2c37efe76f28d232a679e160751994a9ada8db45ff04f</pre></details>
+
+<details><summary><b>regression</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>regression</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>class Config:
+    left = right = 0 should yield [&#39;left&#39;, &#39;right&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>class Config:
+    a = b = c = make() should yield [&#39;a&#39;, &#39;b&#39;, &#39;c&#39;]</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>class Config:
+    enabled: bool = True
+    __slots__ = ()
+    label = &#39;x&#39; should yield [&#39;enabled&#39;, &#39;label&#39;]</td><td>PASS</td><td>FAIL</td><td>REGRESSION</td></tr><tr><td>test module name mapping</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test symbols lines signatures and docs</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test calls are attributed to the innermost symbol</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test imports</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test main guard and conditional definitions</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test local types from annotations and constructors</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test syntax error is recorded not raised</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>test non utf8 and bom sources</td><td>PASS</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>primary · base "unexpected primary fact\nassert [] == [\u0027left\u0027, \u0027right\u0027]\n  \n  Right contains 2 more items, first extra item: \u0027left\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>companion · base "unexpected companion fact\nassert [] == [\u0027a\u0027, \u0027b\u0027, \u0027c\u0027]\n  \n  Right contains 3 more items, first extra item: \u0027a\u0027\n  Use -v to get more diff"
+change "passed"</pre>
+<pre>preserve · base "passed"
+change "unexpected preserve fact\nassert [\u0027enabled\u0027, \u0027...s__\u0027, \u0027label\u0027] == [\u0027enabled\u0027, \u0027label\u0027]\n  \n  At index 1 diff: \u0027__slots__\u0027 != \u0027label\u0027\n  Left contains one more item: \u0027label\u0027\n  Use -v to get more diff"</pre>
+<pre>Run    rv_427d8f35a2784511
+Patch  f7b67fcbd73453bfe3bcd2e94d2df67c552e63743e933c62284086ba49a6807f
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   250028b5efe528f933a2c37efe76f28d232a679e160751994a9ada8db45ff04f</pre></details>
+</article>
+<footer>Each result applies only to the registered checks. The counts describe these runs and do not establish general accuracy.</footer></main></body></html>

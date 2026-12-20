@@ -1,0 +1,543 @@
+{
+  "schema": "reprova.research.codeatlas-probe.v1",
+  "date": "2026-12-16",
+  "purpose": "Manual retrieval diagnostics on known development cases. No generation, execution of historical code or measured accuracy.",
+  "codeatlas": "44b5800b26aba6c2c61c5d5f5c0205f05cffbd00",
+  "platform": "Windows, CPython 3.13.7, python -m codeatlas (checkout on PYTHONPATH)",
+  "files": "From GitHub codeload zip per base, include .py files smaller than 1000000 bytes under the listed prefixes. No git directory. Inventory SHA-256 over sorted UTF-8 path, tab, lowercase raw SHA-256, LF per file.",
+  "session": "Fresh root and CODEATLAS_CONFIG_HOME per case, no inherited CODEATLAS_* settings, CODEATLAS_DAEMON, CODEATLAS_WORKLOG, CODEATLAS_FEEDBACK, CODEATLAS_SEMANTIC all 0.",
+  "commands": [
+    "init --agent none --no-hooks --no-mcp --no-git-hooks --yes --scan",
+    "status --json",
+    "task QUERY --mode code --detail full --budget 2000 --json",
+    "locate SYMBOL --limit 5 --json",
+    "impact SYMBOL --depth 1 --json",
+    "task TEST_QUERY --mode code --budget 900 --json",
+    "task PATH:START-END --mode code --budget 900 --json"
+  ],
+  "notes": "Append --root SNAPSHOT to each command. Last step uses manually selected spans after inspecting the source. One measurement, no performance inference. No source contents or personal paths included.",
+  "cases": [
+    {
+      "repo": "PrefectHQ/fastmcp",
+      "base": "02c121cbeca260f130ba215d49e87b56be88e15f",
+      "roots": [
+        "fastmcp_slim",
+        "tests"
+      ],
+      "inventory_sha256": "42114e47682d36e94628b5df241c29bb91a9398a55fe0ac1935199f1ff261694",
+      "stats": {
+        "call_edges": 23216,
+        "config_keys": 38,
+        "dead_code_candidates": 25,
+        "files": 815,
+        "git": false,
+        "import_edges": 2933,
+        "languages": {
+          "python": 815
+        },
+        "models": 113,
+        "modules": 815,
+        "parse_errors": 0,
+        "routes": 0,
+        "smells": 456,
+        "symbols": 13498,
+        "test_files": 542
+      },
+      "fresh": true,
+      "scan_seconds": 66.37,
+      "task_seconds": 2.79,
+      "query": "ArgTransform omitted config events mutate across transformed tool calls",
+      "test_query": "tests for ArgTransform default arguments",
+      "locate": {
+        "candidates": [
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "id": "fastmcp_slim.fastmcp.tools.tool_transform.ArgTransform",
+            "kind": "class",
+            "lines": [
+              188,
+              300
+            ],
+            "match": "suffix",
+            "signature": "class ArgTransform"
+          }
+        ],
+        "query": "ArgTransform"
+      },
+      "impact_tests": [
+        "tests/server/auth/test_authorization.py",
+        "tests/server/mount/test_mount.py",
+        "tests/server/providers/proxy/test_proxy_server.py",
+        "tests/server/providers/test_local_provider.py",
+        "tests/server/providers/test_prefab_roundtrip.py",
+        "tests/server/providers/test_prefab_sharing.py",
+        "tests/server/providers/test_transforming_provider.py",
+        "tests/server/test_hashed_tool_dispatch.py",
+        "tests/server/test_input_validation.py",
+        "tests/server/test_mrtr_guards.py",
+        "tests/server/test_tool_transformation.py",
+        "tests/test_json_schema_generation.py",
+        "tests/tools/tool_transform/test_args.py",
+        "tests/tools/tool_transform/test_metadata.py",
+        "tests/tools/tool_transform/test_schema_compatibility.py",
+        "tests/tools/tool_transform/test_schemas.py",
+        "tests/tools/tool_transform/test_tool_transform.py"
+      ],
+      "task": {
+        "confidence": "high",
+        "sufficient": true,
+        "budget": {
+          "estimator": "ceil(chars/4)",
+          "requested": 2000,
+          "used_est": 1964
+        },
+        "stale_sources": 0,
+        "test_links": [
+          "tests/tools/tool_transform/test_args.py",
+          "tests/tools/tool_transform/test_schema_compatibility.py"
+        ],
+        "blocks": [
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              188,
+              300
+            ],
+            "role": "candidate",
+            "symbol": "fastmcp_slim.fastmcp.tools.tool_transform.ArgTransform",
+            "truncated": false
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              4,
+              4
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              7,
+              7
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              8,
+              8
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              32,
+              38
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              321,
+              324
+            ],
+            "role": "candidate",
+            "symbol": "fastmcp_slim.fastmcp.tools.tool_transform.ArgTransformConfig.to_arg_transform",
+            "truncated": true,
+            "source_ranges": [
+              [
+                321,
+                321
+              ],
+              [
+                323,
+                324
+              ]
+            ]
+          }
+        ]
+      },
+      "test": {
+        "confidence": "high",
+        "sufficient": false,
+        "budget": {
+          "estimator": "ceil(chars/4)",
+          "requested": 900,
+          "used_est": 857
+        },
+        "stale_sources": 0,
+        "test_links": [
+          "tests/tools/tool_transform/test_args.py",
+          "tests/tools/tool_transform/test_tool_transform.py"
+        ],
+        "blocks": [
+          {
+            "file": "tests/tools/tool_transform/test_args.py",
+            "lines": [
+              239,
+              263
+            ],
+            "role": "candidate",
+            "symbol": "tests.tools.tool_transform.test_args.test_arg_transform_default_factory",
+            "truncated": true
+          },
+          {
+            "file": "tests/tools/tool_transform/test_tool_transform.py",
+            "lines": [
+              427,
+              450
+            ],
+            "role": "candidate",
+            "symbol": "tests.tools.tool_transform.test_tool_transform.test_arg_transform_type_keeps_transform_fn_default",
+            "truncated": true,
+            "source_ranges": [
+              [
+                427,
+                427
+              ],
+              [
+                429,
+                450
+              ]
+            ]
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              321,
+              324
+            ],
+            "role": "candidate",
+            "symbol": "fastmcp_slim.fastmcp.tools.tool_transform.ArgTransformConfig.to_arg_transform",
+            "truncated": true,
+            "source_ranges": [
+              [
+                321,
+                321
+              ],
+              [
+                323,
+                324
+              ]
+            ]
+          }
+        ]
+      },
+      "range0": {
+        "confidence": "high",
+        "sufficient": false,
+        "budget": {
+          "estimator": "ceil(chars/4)",
+          "requested": 900,
+          "used_est": 660
+        },
+        "stale_sources": 0,
+        "test_links": [],
+        "blocks": [
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              428,
+              450
+            ],
+            "role": "requested range",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              32,
+              38
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "fastmcp_slim/fastmcp/tools/tool_transform.py",
+            "lines": [
+              127,
+              129
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          }
+        ]
+      }
+    },
+    {
+      "repo": "deepset-ai/haystack",
+      "base": "30ba18c590a18dcb4f004eaa72c2d6c9626c982c",
+      "roots": [
+        "haystack",
+        "test"
+      ],
+      "inventory_sha256": "3b182e83ffdbdcfa958fa5a39df78c3b5eaf08a35b0a07e79e9a9f68a7b0363e",
+      "stats": {
+        "call_edges": 16603,
+        "config_keys": 10,
+        "dead_code_candidates": 3,
+        "files": 568,
+        "git": false,
+        "import_edges": 2252,
+        "languages": {
+          "python": 568
+        },
+        "models": 13,
+        "modules": 568,
+        "parse_errors": 0,
+        "routes": 0,
+        "smells": 240,
+        "symbols": 8490,
+        "test_files": 273
+      },
+      "fresh": true,
+      "scan_seconds": 41.57,
+      "task_seconds": 2.48,
+      "query": "MetaFieldRanker accepts NaN weight at construction and run",
+      "test_query": "tests for MetaFieldRanker weight validation",
+      "locate": {
+        "candidates": [
+          {
+            "file": "haystack/components/rankers/meta_field.py",
+            "id": "haystack.components.rankers.meta_field.MetaFieldRanker",
+            "kind": "class",
+            "lines": [
+              18,
+              437
+            ],
+            "match": "suffix",
+            "signature": "class MetaFieldRanker"
+          }
+        ],
+        "query": "MetaFieldRanker"
+      },
+      "impact_tests": [
+        "test/components/rankers/test_metafield.py"
+      ],
+      "task": {
+        "confidence": "medium",
+        "sufficient": false,
+        "budget": {
+          "estimator": "ceil(chars/4)",
+          "requested": 2000,
+          "used_est": 1032
+        },
+        "stale_sources": 0,
+        "test_links": [
+          "test/components/rankers/test_metafield.py"
+        ],
+        "blocks": [
+          {
+            "file": "haystack/components/rankers/meta_field.py",
+            "lines": [
+              16,
+              34
+            ],
+            "role": "candidate",
+            "symbol": "haystack.components.rankers.meta_field.MetaFieldRanker",
+            "truncated": true
+          },
+          {
+            "file": "haystack/components/rankers/meta_field.py",
+            "lines": [
+              12,
+              12
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "haystack/components/rankers/meta_field.py",
+            "lines": [
+              380,
+              415
+            ],
+            "role": "candidate",
+            "symbol": "haystack.components.rankers.meta_field.MetaFieldRanker._merge_rankings",
+            "truncated": true,
+            "source_ranges": [
+              [
+                380,
+                386
+              ],
+              [
+                390,
+                415
+              ]
+            ]
+          }
+        ]
+      },
+      "test": {
+        "confidence": "high",
+        "sufficient": false,
+        "budget": {
+          "estimator": "ceil(chars/4)",
+          "requested": 900,
+          "used_est": 797
+        },
+        "stale_sources": 0,
+        "test_links": [
+          "test/components/rankers/test_metafield.py",
+          "test/components/rankers/test_meta_field_grouping_ranker.py"
+        ],
+        "blocks": [
+          {
+            "file": "haystack/components/rankers/meta_field.py",
+            "lines": [
+              16,
+              34
+            ],
+            "role": "candidate",
+            "symbol": "haystack.components.rankers.meta_field.MetaFieldRanker",
+            "truncated": true
+          },
+          {
+            "file": "test/components/rankers/test_meta_field_grouping_ranker.py",
+            "lines": [
+              29,
+              35
+            ],
+            "role": "candidate",
+            "symbol": "test.components.rankers.test_meta_field_grouping_ranker.TestMetaFieldGroupingRanker",
+            "truncated": true,
+            "source_ranges": [
+              [
+                29,
+                33
+              ]
+            ]
+          },
+          {
+            "file": "haystack/components/rankers/meta_field_grouping_ranker.py",
+            "lines": [
+              39,
+              45
+            ],
+            "role": "candidate",
+            "symbol": "haystack.components.rankers.meta_field_grouping_ranker.MetaFieldGroupingRanker",
+            "truncated": true
+          },
+          {
+            "file": "haystack/components/rankers/meta_field_grouping_ranker.py",
+            "lines": [
+              11,
+              21
+            ],
+            "role": "candidate",
+            "symbol": "haystack.components.rankers.meta_field_grouping_ranker.MetaFieldGroupingRanker",
+            "truncated": true,
+            "source_ranges": [
+              [
+                11,
+                14
+              ]
+            ]
+          },
+          {
+            "file": "test/utils/test_misc.py",
+            "lines": [
+              92,
+              97
+            ],
+            "role": "candidate",
+            "symbol": "test.utils.test_misc.TestReciprocalRankFusion.test_equal_weights_by_default",
+            "truncated": false
+          }
+        ]
+      },
+      "range0": {
+        "confidence": "high",
+        "sufficient": true,
+        "budget": {
+          "estimator": "ceil(chars/4)",
+          "requested": 900,
+          "used_est": 397
+        },
+        "stale_sources": 0,
+        "test_links": [],
+        "blocks": [
+          {
+            "file": "haystack/components/rankers/meta_field.py",
+            "lines": [
+              110,
+              127
+            ],
+            "role": "requested range",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "haystack/components/rankers/meta_field.py",
+            "lines": [
+              8,
+              8
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          }
+        ]
+      },
+      "range1": {
+        "confidence": "high",
+        "sufficient": false,
+        "budget": {
+          "estimator": "ceil(chars/4)",
+          "requested": 900,
+          "used_est": 344
+        },
+        "stale_sources": 0,
+        "test_links": [],
+        "blocks": [
+          {
+            "file": "test/components/rankers/test_metafield.py",
+            "lines": [
+              219,
+              229
+            ],
+            "role": "requested range",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "test/components/rankers/test_metafield.py",
+            "lines": [
+              7,
+              7
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          },
+          {
+            "file": "test/components/rankers/test_metafield.py",
+            "lines": [
+              10,
+              10
+            ],
+            "role": "definition",
+            "symbol": null,
+            "truncated": false
+          }
+        ]
+      }
+    }
+  ]
+}
