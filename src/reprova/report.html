@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Reprova · {{ r.case }} / {{ r.decision }}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142e32;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1050px;margin:auto;padding:0 4vw}header{display:flex;justify-content:space-between;align-items:center;padding-block:27px}
+header b{font-size:23px;letter-spacing:-1px}header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #49bc97;margin-right:20px}
+code,small,label{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+section,details{background:white;border:1px solid #dce2df;border-radius:12px;margin-bottom:20px;padding:22px 26px}
+.hero{background:#102e32;color:white;border:0;padding:32px}label{letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.hero label{color:#97e6d0}h1{font-size:clamp(29px,4.3vw,46px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+p{max-width:80ch;overflow-wrap:anywhere}h2{font-size:19px;margin:0 0 16px}.hero p{color:#d3e3e0}.hero small{color:#a7c5c2}
+.issue{border-left:5px solid #dc703f}.issue label{color:#9d3914}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.values div{background:#f6f7f5;padding:12px;min-width:0}.values code{display:block;margin-top:5px;font-size:17px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;text-transform:uppercase;color:#496365;letter-spacing:.4px}
+td,th{padding:12px 5px;border-bottom:1px solid #e6ebe9}td small{color:#5a7074;display:block}td code{font-weight:bold}
+.PASS{color:#006855}.FAIL{color:#ac461e}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:14px;margin:24px 0 48px}
+@media(max-width:640px){.values{grid-template-columns:1fr}section,.hero{padding:17px}th,td{font-size:13px}header small{font-size:11px}}
+@media print{section{break-inside:avoid}.hero,.hero p,.hero label,.hero small{color:#112d30;background:#fff}}
+</style></head>
+<body><header><b>Reprova</b><small>{{r.run_id}}</small></header><main>
+<section class="hero"><label>{{r.case}} / {{'Patch review' if r.patch else 'Bug reproduction'}}</label>
+<h1>{{ r.decision.replace('_',' ').capitalize() }}</h1>
+{% if r.get('followup') %}<p>Follow-up review · separate from the original comparison · parent {{r.parent}}</p>{% endif %}<p>{{r.issue}}</p>
+<small>{{r.backend.kind}} · {{r.backend.get("language", "python")}} / {{r.backend.get("framework", "pytest")}} · {{r.attempts}} runs per revision · {{r.reproduction.replace('_',' ').lower()}} · {{r.origin}}</small></section>
+{% for item in r.get('reductions',[]) %}<section>
+<label>{{item.finding.replace('_',' ')}} / Smallest tested subsequence of {{item.original}}</label>
+<h2><code>{{item.input|tojson}}</code></h2>
+<p>Check {{item.smallest}}. {% if item.all_shorter_passed %}All shorter subsequences passed on the candidate.{% else %}Shorter subsequences may be failing or untested.{% endif %}</p></section>{% endfor %}
+{% for row in r.rows if row.finding %}<section class="issue">
+<label>{{ row.finding.replace('_',' ') }} / {{row.id}}</label><h2>{{row.rule}}</h2>
+<p>Input <code>{{row.input|tojson}}</code></p>
+<div class="values">{% for name,value in [('Expected',row.expected),('Original',row.before),('Proposed',row.actual)] %}
+<div><label>{{name}}</label><code>{{value|tojson}}</code></div>{% endfor %}</div></section>{% endfor %}
+<section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th>{% if r.patch %}<th>Proposed</th>{% endif %}</tr></thead>
+<tbody>{% for row in r.rows %}<tr><td>{{row.rule}}<small>{{row.role}} / {{row.id}}</small></td><td><code class="{{row.base}}">{{row.base}}</code></td>
+{% if r.patch %}<td><code class="{{row.candidate}}">{{row.candidate}}</code></td>{% endif %}</tr>{% endfor %}</tbody></table></div></section>
+{% if r.changes %}<section><h2>Changed code</h2>{% for item in r.changes %}<p><code>{{item.file}}</code> · {{item.get('symbols',[])|join(', ') or 'module or unparsed change'}}</p>{% endfor %}</section>{% endif %}
+{% if r.changes %}<details><summary>Symbol ranges, possible renames and references</summary><pre>{{r.changes|tojson(indent=2)}}</pre></details>{% endif %}
+<details><summary>Inputs, observations and test identities</summary><pre>{{r.rows|tojson(indent=2)}}</pre></details>
+<details><summary>Reproducibility</summary><pre>{{r.created}}
+Seal   {{r.seal}}
+Patch  {{r.patch or 'none'}}
+{{r.backend|tojson(indent=2)}}</pre></details>
+<footer>Results apply only to the registered snapshot, requirements and environment. Each repeat runs in a fresh process. Review raw phases in runs.json before sharing evidence.</footer>
+</main></body></html>

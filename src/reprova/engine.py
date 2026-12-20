@@ -1,0 +1,332 @@
+"""Reproduction, verification and replay share a single comparison protocol."""
+
+import difflib
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import tempfile
+import time
+import uuid
+from contextlib import closing
+from datetime import UTC, datetime
+from pathlib import Path
+
+from jinja2 import Environment, StrictUndefined
+
+from .domain import GENERATED, Blocked, Case, canonical, compile_checks, digest
+from .properties import reductions
+from .runner import runtime, summarize, trial
+from .scoring import score
+from .trees import apply, hashes, impact, snapshot
+
+
+def home():
+    return Path(os.environ.get("REPROVA_HOME", ".reprova")).resolve()
+
+
+def db():
+    home().mkdir(exist_ok=True, parents=True)
+    conn = sqlite3.connect(home() / "journal.sqlite")
+    conn.row_factory = sqlite3.Row
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS runs (id TEXT PRIMARY KEY, created TEXT, name TEXT, decision TEXT, seal TEXT, manifest TEXT)"
+    )
+    return conn
+
+
+def history(name=None):
+    with closing(db()) as conn:
+        rows = conn.execute(
+            "SELECT * FROM runs WHERE ? IS NULL OR name=? ORDER BY created DESC LIMIT 100",
+            (name, name),
+        )
+        return [dict(r) for r in rows]
+
+
+def stored(run_id):
+    if not re.fullmatch(r"rv_[0-9a-f]{16}", run_id):
+        raise ValueError("Invalid run ID")
+    with closing(db()) as conn:
+        row = conn.execute("SELECT manifest FROM runs WHERE id=?", (run_id,)).fetchone()
+    if row is None:
+        raise ValueError("Unknown run")
+    root = home() / run_id
+    verify_manifest(root, row["manifest"])
+    return root
+
+
+def purge(run_id, confirm=False):
+    """Delete one verified, operator-selected evidence directory."""
+    root = stored(run_id)
+    if root.is_symlink() or root.resolve() != home() / run_id:
+        raise Blocked("Unexpected evidence location")
+    files = list(root.iterdir())
+    if any(not f.is_file() or f.is_symlink() for f in files):
+        raise Blocked("Unexpected bundle member")
+    if confirm:
+        with closing(db()) as conn, conn:
+            conn.execute("BEGIN IMMEDIATE")
+            row = conn.execute("SELECT manifest FROM runs WHERE id=?", (run_id,)).fetchone()
+            if not row:
+                raise ValueError("Unknown run")
+            verify_manifest(root, row["manifest"])
+            for f in files:
+                f.unlink()
+            root.rmdir()
+            conn.execute("DELETE FROM runs WHERE id=?", (run_id,))
+    return dict(run_id=run_id, deleted=confirm, files=sorted(f.name for f in files))
+
+
+def verify_manifest(folder, expected=None):
+    raw = (folder / "manifest.json").read_bytes()
+    if expected and digest(raw) != expected:
+        raise Blocked("Untrusted manifest")
+    doc = json.loads(raw)
+    if doc["schema"] != "reprova.bundle.v1":
+        raise Blocked("Unsupported evidence format")
+    files = {p.name for p in folder.iterdir()} - {"manifest.json"}
+    if files != set(doc["hashes"]):
+        raise Blocked("Bundle inventory mismatch")
+    for name in files:
+        p = folder / name
+        if p.is_symlink() or not p.is_file() or digest(p.read_bytes()) != doc["hashes"][name]:
+            raise Blocked(f"Evidence changed: {name}")
+
+
+def render(result):
+    tpl = Path(__file__).with_name("report.html").read_text(encoding="utf8")
+    env = Environment(autoescape=True, undefined=StrictUndefined)
+    return env.from_string(tpl).render(r=result)
+
+
+def witness(check, status, attempts):
+    if not attempts:
+        return None
+    if status == "PASS":
+        return check.expected if check.call else "passed"
+    if status == "FLAKY":
+        values = [a[check.id] for a in attempts]
+        outcomes = [v["status"] for v in values]
+        if len(set(outcomes)) > 1:
+            return outcomes
+        # Equal verdicts can conceal unstable evidence, including randomized
+        # hashes and memory addresses in assertion text. Keep the strict gate.
+        phases = [v["phases"] for v in values]
+        fields = sorted(
+            {key for trial in phases for phase in trial for key in phase} - {"duration"}
+        )
+        varying = [
+            key
+            for key in fields
+            if len(
+                {canonical([(key in phase, phase.get(key)) for phase in trial]) for trial in phases}
+            )
+            > 1
+        ]
+        return {
+            "outcomes": outcomes,
+            "varying_phase_fields": varying,
+            "detail": "Compare runs.json for changing assertion text or values.",
+        }
+    sample = attempts[0][check.id]["phases"]
+    failure = next((p for p in sample if p["outcome"] != "passed"), {})
+    return failure.get("actual", failure.get("error", status))
+
+
+def export_test(body, name=GENERATED):
+    return "".join(
+        difflib.unified_diff(
+            [], body.decode().splitlines(True), fromfile="/dev/null", tofile="b/" + name
+        )
+    ).encode()
+
+
+def prepare(case, files, local=False):
+    if case.proposal:
+        if not case.approved:
+            raise Blocked(
+                "Review the drafted rules, correct them, then set approved to true in the case."
+            )
+        if digest(canonical(hashes(files))) != case.proposal:
+            raise Blocked(
+                "Draft source changed. Generate a fresh draft against the original source."
+            )
+    if set(files) != set(case.files):
+        raise Blocked("Snapshot inventory mismatch")
+    from .dependencies import check_profile
+
+    backend = runtime(case, local)
+    check_profile(case, files, backend)
+    generated, nodes = compile_checks(case)
+    contract = case.model_dump(exclude_unset=True)
+    contract["repo_path"] = "."
+    seal = dict(
+        case=contract,
+        source=hashes(files),
+        backend=backend,
+        nodes=nodes,
+        test_hash=digest(generated),
+        repeats=3,
+    )
+    return seal, generated
+
+
+def run(
+    case,
+    files,
+    *,
+    local=False,
+    patch=None,
+    prior=None,
+    label=None,
+    progress=None,
+    required_seal=None,
+    followup_of=None,
+):
+    run_id = "rv_" + uuid.uuid4().hex[:16]
+    started = time.monotonic()
+    seal, generated = prepare(case, files, local)
+    backend, nodes = seal["backend"], seal["nodes"]
+    identity = digest(canonical(seal))
+    if required_seal and required_seal != identity:
+        raise Blocked("Registered inputs changed")
+    if prior and prior["seal"] != identity:
+        raise Blocked("Base, environment, contract or test digest mismatch")
+    base = dict(files)
+    if generated:
+        base[case.adapter.generated] = generated
+
+    def repeat(tree, offset):
+        attempts = []
+        for index in range(3):
+            if progress:
+                progress(offset + index)
+            attempts.append(trial(case, tree, nodes, backend))
+        return attempts
+
+    original = repeat(base, 0)
+    base_seconds = time.monotonic() - started
+    status = summarize(original)
+    # No candidate bytes are opened until test construction and base executions finish.
+    changes = []
+    updated = []
+    change_hash = None
+    if patch is not None:
+        if progress:
+            progress(3)
+        try:
+            raw = patch() if callable(patch) else patch
+            change_hash = digest(raw)
+            candidate = apply(base, raw, case.source)
+            changes = impact(base, candidate)
+            updated = repeat(candidate, 3)
+        except (Blocked, OSError, ValueError, subprocess.SubprocessError) as exc:
+            home().mkdir(parents=True, exist_ok=True)
+            with (home() / (run_id + ".blocked.json")).open("xb") as stream:
+                stream.write(
+                    canonical(
+                        dict(
+                            run_id=run_id,
+                            stage="comparison",
+                            seal=identity,
+                            patch=change_hash,
+                            base=status,
+                            attempts=original,
+                            error=type(exc).__name__,
+                        )
+                    )
+                )
+            raise
+    after = summarize(updated) if updated else {}
+    reproduction, decision, exit_code, issues = score(case, status, after, original, updated)
+    rows = []
+    for check in case.checks:
+        key = check.id
+        rows.append(
+            dict(
+                id=key,
+                rule=check.rule,
+                role=check.role,
+                node=nodes[key],
+                base=status[key],
+                candidate=after.get(key),
+                finding=issues.get(key),
+                input=dict(args=check.args, kwargs=check.kwargs) if check.call else check.node,
+                expected=check.expected if check.call else case.test_framework + " assertion",
+                before=witness(check, status[key], original),
+                actual=witness(check, after.get(key), updated),
+            )
+        )
+    result = dict(
+        schema="reprova.result.v1",
+        run_id=run_id,
+        case=case.id,
+        issue=case.issue,
+        created=datetime.now(UTC).isoformat(),
+        seal=identity,
+        base=case.base_sha,
+        backend=backend,
+        patch=change_hash,
+        label=label,
+        reproduction=reproduction,
+        decision=decision,
+        exit_code=exit_code,
+        rows=rows,
+        changes=changes,
+        reductions=reductions(case, rows) if updated else [],
+        attempts=3,
+        timing=dict(
+            base_seconds=round(base_seconds, 3),
+            comparison_seconds=round(time.monotonic() - started - base_seconds, 3),
+        ),
+        origin="reviewed model proposal" if case.proposal else "supplied contract",
+        parent=prior["run_id"] if prior else followup_of,
+        followup=bool(followup_of or (prior and prior.get("followup"))),
+    )
+    artifacts = {
+        "seal.json": canonical(seal),
+        "result.json": canonical(result),
+        "runs.json": canonical(dict(base=original, candidate=updated)),
+        "report.html": render(result).encode(),
+    }
+    if generated:
+        artifacts[case.adapter.generated] = generated
+        artifacts["test.patch"] = export_test(generated, case.adapter.generated)
+    manifest = canonical(dict(schema="reprova.bundle.v1", hashes=hashes(artifacts)))
+    folder = home() / run_id
+    home().mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=home()) as staging:
+        temp = Path(staging) / run_id
+        temp.mkdir()
+        for name, content in artifacts.items():
+            (temp / name).write_bytes(content)
+        (temp / "manifest.json").write_bytes(manifest)
+        verify_manifest(temp, digest(manifest))
+        temp.rename(folder)
+    with closing(db()) as conn, conn:
+        conn.execute(
+            "INSERT INTO runs VALUES(?,?,?,?,?,?)",
+            (run_id, result["created"], case.id, decision, identity, digest(manifest)),
+        )
+    return result
+
+
+def rerun(folder, repo, patch, local, compare=False, label=None):
+    verify_manifest(folder)
+    prior = json.loads((folder / "result.json").read_bytes())
+    seal = json.loads((folder / "seal.json").read_bytes())
+    if digest(canonical(seal)) != prior["seal"]:
+        raise Blocked("Test seal mismatch")
+    case = Case.model_validate(seal["case"])
+    files = snapshot(case, repo)
+    if not compare:
+        if (digest(patch) if patch is not None else None) != prior["patch"]:
+            raise Blocked("Provide the exact original patch, if applicable")
+    elif not patch:
+        raise ValueError("Supply a patch")
+    result = run(case, files, local=local, patch=patch, prior=prior, label=label or prior["label"])
+    if not compare and any(result[k] != prior[k] for k in ("decision", "reproduction", "rows")):
+        raise Blocked(f"Replay disagrees with prior evidence. Inspect {result['run_id']}.")
+    return result
