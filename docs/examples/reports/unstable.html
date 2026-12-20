@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Reprova · unstable / INCONCLUSIVE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142e32;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1050px;margin:auto;padding:0 4vw}header{display:flex;justify-content:space-between;align-items:center;padding-block:27px}
+header b{font-size:23px;letter-spacing:-1px}header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #49bc97;margin-right:20px}
+code,small,label{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+section,details{background:white;border:1px solid #dce2df;border-radius:12px;margin-bottom:20px;padding:22px 26px}
+.hero{background:#102e32;color:white;border:0;padding:32px}label{letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.hero label{color:#97e6d0}h1{font-size:clamp(29px,4.3vw,46px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+p{max-width:80ch;overflow-wrap:anywhere}h2{font-size:19px;margin:0 0 16px}.hero p{color:#d3e3e0}.hero small{color:#a7c5c2}
+.issue{border-left:5px solid #dc703f}.issue label{color:#9d3914}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.values div{background:#f6f7f5;padding:12px;min-width:0}.values code{display:block;margin-top:5px;font-size:17px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;text-transform:uppercase;color:#496365;letter-spacing:.4px}
+td,th{padding:12px 5px;border-bottom:1px solid #e6ebe9}td small{color:#5a7074;display:block}td code{font-weight:bold}
+.PASS{color:#006855}.FAIL{color:#ac461e}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:14px;margin:24px 0 48px}
+@media(max-width:640px){.values{grid-template-columns:1fr}section,.hero{padding:17px}th,td{font-size:13px}header small{font-size:11px}}
+@media print{section{break-inside:avoid}.hero,.hero p,.hero label,.hero small{color:#112d30;background:#fff}}
+</style></head>
+<body><header><b>Reprova</b><small>rv_3de598cb555c40a8</small></header><main>
+<section class="hero"><label>unstable / Bug reproduction</label>
+<h1>Inconclusive</h1>
+<p>Synthetic check for an unstable result. The runtime hostname changes between fresh containers.</p>
+<small>docker · 3 runs per revision · inconclusive · supplied contract</small></section>
+
+
+<section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th></tr></thead>
+<tbody><tr><td>Return a stable worker name<small>primary / host</small></td><td><code class="FLAKY">FLAKY</code></td>
+</tr><tr><td>Return the same control on every run<small>control / control</small></td><td><code class="PASS">PASS</code></td>
+</tr></tbody></table></div></section>
+
+
+<details><summary>Inputs, observations and test identities</summary><pre>[
+  {
+    "actual": null,
+    "base": "FLAKY",
+    "before": [
+      "FAIL",
+      "FAIL",
+      "FAIL"
+    ],
+    "candidate": null,
+    "expected": "constant",
+    "finding": null,
+    "id": "host",
+    "input": {
+      "args": [],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_host",
+    "role": "primary",
+    "rule": "Return a stable worker name"
+  },
+  {
+    "actual": null,
+    "base": "PASS",
+    "before": 1,
+    "candidate": null,
+    "expected": 1,
+    "finding": null,
+    "id": "control",
+    "input": {
+      "args": [],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_control",
+    "role": "control",
+    "rule": "Return the same control on every run"
+  }
+]</pre></details>
+<details><summary>Reproducibility</summary><pre>2026-12-16T16:09:21.166052+00:00
+Seal   3f38a98eca6885fcb22737eb607db47a47c8b545b67201ac4921f160ac216835
+Patch  none
+{
+  "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+  "kind": "docker",
+  "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+}</pre></details>
+<footer>Results apply only to the registered snapshot, requirements and environment. Each repeat runs in a fresh process. Review raw phases in runs.json before sharing evidence.</footer>
+</main></body></html>

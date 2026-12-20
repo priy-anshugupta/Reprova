@@ -1,0 +1,15 @@
+{
+  "seed": "duplicate",
+  "rule": "Each distinct coupon discounts the cart exactly once.",
+  "alphabet": [
+    "A",
+    "B"
+  ],
+  "max_length": 4,
+  "expected": {
+    "": 1000,
+    "A": 900,
+    "B": 950,
+    "AB": 850
+  }
+}

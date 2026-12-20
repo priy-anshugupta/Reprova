@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Reprova · coupons / CHANGES_REQUIRED</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142e32;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1050px;margin:auto;padding:0 4vw}header{display:flex;justify-content:space-between;align-items:center;padding-block:27px}
+header b{font-size:23px;letter-spacing:-1px}header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #49bc97;margin-right:20px}
+code,small,label{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+section,details{background:white;border:1px solid #dce2df;border-radius:12px;margin-bottom:20px;padding:22px 26px}
+.hero{background:#102e32;color:white;border:0;padding:32px}label{letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.hero label{color:#97e6d0}h1{font-size:clamp(29px,4.3vw,46px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+p{max-width:80ch;overflow-wrap:anywhere}h2{font-size:19px;margin:0 0 16px}.hero p{color:#d3e3e0}.hero small{color:#a7c5c2}
+.issue{border-left:5px solid #dc703f}.issue label{color:#9d3914}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.values div{background:#f6f7f5;padding:12px;min-width:0}.values code{display:block;margin-top:5px;font-size:17px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;text-transform:uppercase;color:#496365;letter-spacing:.4px}
+td,th{padding:12px 5px;border-bottom:1px solid #e6ebe9}td small{color:#5a7074;display:block}td code{font-weight:bold}
+.PASS{color:#006855}.FAIL{color:#ac461e}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:14px;margin:24px 0 48px}
+@media(max-width:640px){.values{grid-template-columns:1fr}section,.hero{padding:17px}th,td{font-size:13px}header small{font-size:11px}}
+@media print{section{break-inside:avoid}.hero,.hero p,.hero label,.hero small{color:#112d30;background:#fff}}
+</style></head>
+<body><header><b>Reprova</b><small>rv_143ed29906b1445c</small></header><main>
+<section class="hero"><label>coupons / Patch review</label>
+<h1>Changes required</h1>
+<p>Follow-up review · separate from the original comparison · parent rv_3ca09516cd354bbd</p><p>Cart.total applies code A twice. total([&#39;A&#39;,&#39;A&#39;]) returns 800 instead of 900. A saves 100 and B saves 50. Both codes may be used together, each exactly once, on a 1000 cart.</p>
+<small>docker · 3 runs per revision · reproduced · supplied contract</small></section>
+<section>
+<label>PARTIAL FIX / Smallest tested subsequence of sequence_14</label>
+<h2><code>["A", "B", "A"]</code></h2>
+<p>Check separated. All shorter subsequences passed on the candidate.</p></section>
+<section class="issue">
+<label>PARTIAL FIX / separated</label><h2>Ignore nonadjacent repeats</h2>
+<p>Input <code>{"args": [["A", "B", "A"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>750</code></div>
+<div><label>Proposed</label><code>750</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_9</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["B", "A", "B"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>800</code></div>
+<div><label>Proposed</label><code>800</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_14</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["A", "A", "B", "A"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>650</code></div>
+<div><label>Proposed</label><code>750</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_16</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["A", "B", "A", "A"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>650</code></div>
+<div><label>Proposed</label><code>750</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_17</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["A", "B", "A", "B"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>700</code></div>
+<div><label>Proposed</label><code>700</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_18</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["A", "B", "B", "A"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>700</code></div>
+<div><label>Proposed</label><code>750</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_21</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["B", "A", "A", "B"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>700</code></div>
+<div><label>Proposed</label><code>800</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_22</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["B", "A", "B", "A"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>700</code></div>
+<div><label>Proposed</label><code>700</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_23</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["B", "A", "B", "B"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>750</code></div>
+<div><label>Proposed</label><code>800</code></div></div></section><section class="issue">
+<label>PARTIAL FIX / sequence_25</label><h2>Each distinct coupon discounts the cart exactly once.</h2>
+<p>Input <code>{"args": [["B", "B", "A", "B"]], "kwargs": {}}</code></p>
+<div class="values">
+<div><label>Expected</label><code>850</code></div>
+<div><label>Original</label><code>750</code></div>
+<div><label>Proposed</label><code>800</code></div></div></section>
+<section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th><th>Proposed</th></tr></thead>
+<tbody><tr><td>No discount on an empty list<small>control / empty</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Ignore a repeated code<small>primary / duplicate</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Allow two different coupons<small>preserve / distinct</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Ignore nonadjacent repeats<small>companion / separated</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Single B remains valid<small>preserve / single</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_1</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_2</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_3</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_4</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_5</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_6</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_7</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_8</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_9</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_10</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_11</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_12</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_13</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_14</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_15</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_16</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_17</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_18</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_19</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_20</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_21</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_22</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_23</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_24</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_25</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="FAIL">FAIL</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_26</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Each distinct coupon discounts the cart exactly once.<small>companion / sequence_27</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr></tbody></table></div></section>
+<section><h2>Changed code</h2><p><code>cart.py</code> · total</p></section>
+<details><summary>Symbol ranges, possible renames and references</summary><pre>[
+  {
+    "added": [],
+    "file": "cart.py",
+    "possible_renames": {},
+    "ranges": {
+      "total": {
+        "base": [
+          4,
+          6
+        ],
+        "candidate": [
+          4,
+          6
+        ]
+      }
+    },
+    "references": [
+      "test_existing.py",
+      "test_reprova_generated.py"
+    ],
+    "removed": [],
+    "symbols": [
+      "total"
+    ]
+  }
+]</pre></details>
+<details><summary>Inputs, observations and test identities</summary><pre>[
+  {
+    "actual": 1000,
+    "base": "PASS",
+    "before": 1000,
+    "candidate": "PASS",
+    "expected": 1000,
+    "finding": null,
+    "id": "empty",
+    "input": {
+      "args": [
+        []
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_empty",
+    "role": "control",
+    "rule": "No discount on an empty list"
+  },
+  {
+    "actual": 900,
+    "base": "FAIL",
+    "before": 800,
+    "candidate": "PASS",
+    "expected": 900,
+    "finding": null,
+    "id": "duplicate",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_duplicate",
+    "role": "primary",
+    "rule": "Ignore a repeated code"
+  },
+  {
+    "actual": 850,
+    "base": "PASS",
+    "before": 850,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "distinct",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_distinct",
+    "role": "preserve",
+    "rule": "Allow two different coupons"
+  },
+  {
+    "actual": 750,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "separated",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_separated",
+    "role": "companion",
+    "rule": "Ignore nonadjacent repeats"
+  },
+  {
+    "actual": "passed",
+    "base": "PASS",
+    "before": "passed",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "single",
+    "input": "test_existing.py::test_single",
+    "node": "test_existing.py::test_single",
+    "role": "preserve",
+    "rule": "Single B remains valid"
+  },
+  {
+    "actual": 900,
+    "base": "PASS",
+    "before": 900,
+    "candidate": "PASS",
+    "expected": 900,
+    "finding": null,
+    "id": "sequence_1",
+    "input": {
+      "args": [
+        [
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_1",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 950,
+    "base": "PASS",
+    "before": 950,
+    "candidate": "PASS",
+    "expected": 950,
+    "finding": null,
+    "id": "sequence_2",
+    "input": {
+      "args": [
+        [
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_2",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "PASS",
+    "before": 850,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_3",
+    "input": {
+      "args": [
+        [
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_3",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 950,
+    "base": "FAIL",
+    "before": 900,
+    "candidate": "PASS",
+    "expected": 950,
+    "finding": null,
+    "id": "sequence_4",
+    "input": {
+      "args": [
+        [
+          "B",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_4",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 900,
+    "base": "FAIL",
+    "before": 700,
+    "candidate": "PASS",
+    "expected": 900,
+    "finding": null,
+    "id": "sequence_5",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_5",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_6",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_6",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 800,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_7",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_7",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_8",
+    "input": {
+      "args": [
+        [
+          "B",
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_8",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 800,
+    "base": "FAIL",
+    "before": 800,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_9",
+    "input": {
+      "args": [
+        [
+          "B",
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_9",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 800,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_10",
+    "input": {
+      "args": [
+        [
+          "B",
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_10",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 950,
+    "base": "FAIL",
+    "before": 850,
+    "candidate": "PASS",
+    "expected": 950,
+    "finding": null,
+    "id": "sequence_11",
+    "input": {
+      "args": [
+        [
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_11",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 900,
+    "base": "FAIL",
+    "before": 600,
+    "candidate": "PASS",
+    "expected": 900,
+    "finding": null,
+    "id": "sequence_12",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_12",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 650,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_13",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A",
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_13",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 750,
+    "base": "FAIL",
+    "before": 650,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_14",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_14",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 700,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_15",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A",
+          "B",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_15",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 750,
+    "base": "FAIL",
+    "before": 650,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_16",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B",
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_16",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 700,
+    "base": "FAIL",
+    "before": 700,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_17",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B",
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_17",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 750,
+    "base": "FAIL",
+    "before": 700,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_18",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B",
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_18",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_19",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_19",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 650,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_20",
+    "input": {
+      "args": [
+        [
+          "B",
+          "A",
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_20",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 800,
+    "base": "FAIL",
+    "before": 700,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_21",
+    "input": {
+      "args": [
+        [
+          "B",
+          "A",
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_21",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 700,
+    "base": "FAIL",
+    "before": 700,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_22",
+    "input": {
+      "args": [
+        [
+          "B",
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_22",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 800,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_23",
+    "input": {
+      "args": [
+        [
+          "B",
+          "A",
+          "B",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_23",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 700,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_24",
+    "input": {
+      "args": [
+        [
+          "B",
+          "B",
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_24",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 800,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "FAIL",
+    "expected": 850,
+    "finding": "PARTIAL_FIX",
+    "id": "sequence_25",
+    "input": {
+      "args": [
+        [
+          "B",
+          "B",
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_25",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "sequence_26",
+    "input": {
+      "args": [
+        [
+          "B",
+          "B",
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_26",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  },
+  {
+    "actual": 950,
+    "base": "FAIL",
+    "before": 800,
+    "candidate": "PASS",
+    "expected": 950,
+    "finding": null,
+    "id": "sequence_27",
+    "input": {
+      "args": [
+        [
+          "B",
+          "B",
+          "B",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_sequence_27",
+    "role": "companion",
+    "rule": "Each distinct coupon discounts the cart exactly once."
+  }
+]</pre></details>
+<details><summary>Reproducibility</summary><pre>2026-12-16T13:23:09.219849+00:00
+Seal   714677a14d74796ebf5f397f16c79f92e75fc466690e5bdb27f577d295045020
+Patch  6cf24cb47d627efb5c62c66ae12e9d500cdfc4d2ac1b748f840eed7eb2595a6b
+{
+  "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+  "kind": "docker",
+  "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+}</pre></details>
+<footer>Results apply only to the registered snapshot, requirements and environment. Each repeat runs in a fresh process. Review raw phases in runs.json before sharing evidence.</footer>
+</main></body></html>

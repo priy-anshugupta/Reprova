@@ -1,0 +1,13 @@
+issue,topic,eligibility,missing_evidence
+https://github.com/python-attrs/attrs/issues/1664,star import metadata,screening,package import baseline and independently reviewed paired changes
+https://github.com/pytest-dev/pytest/issues/15605,approx with large integers,screening,isolated pytest-under-test profile and independently reviewed paired changes
+https://github.com/psf/requests/issues/7655,link parsing with equals signs,screening,baseline revision and independently reviewed paired changes
+https://github.com/pallets/werkzeug/issues/3342,watchdog compatibility,screening,watchdog profile and independently reviewed paired changes
+https://github.com/pallets/werkzeug/issues/3328,response iterator cleanup,screening,offline disconnect fixture and independently reviewed paired changes
+https://github.com/encode/httpx/issues/3782,double cancellation,screening,deterministic async fixture and independently reviewed paired changes
+https://github.com/python-poetry/poetry/issues/11262,overlapping markers,screening,offline resolver fixture and independently reviewed paired changes
+https://github.com/pallets/click/issues/3886,interrupting the pager,screening,terminal fixture and independently reviewed paired changes
+https://github.com/pydantic/pydantic/issues/14527,dataclass annotation calls,screening,observable requirement and independently reviewed paired changes
+https://github.com/python-poetry/poetry/issues/11300,locking extras,screening,offline dependency data and independently reviewed paired changes
+https://github.com/deepset-ai/haystack/issues/13507,ranker validation,excluded,known development example
+https://github.com/PrefectHQ/fastmcp/issues/6183,shared mutable defaults,excluded,known development example

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Reprova · coupons / VERIFIED_FOR_SCOPE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142e32;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1050px;margin:auto;padding:0 4vw}header{display:flex;justify-content:space-between;align-items:center;padding-block:27px}
+header b{font-size:23px;letter-spacing:-1px}header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #49bc97;margin-right:20px}
+code,small,label{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+section,details{background:white;border:1px solid #dce2df;border-radius:12px;margin-bottom:20px;padding:22px 26px}
+.hero{background:#102e32;color:white;border:0;padding:32px}label{letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.hero label{color:#97e6d0}h1{font-size:clamp(29px,4.3vw,46px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+p{max-width:80ch;overflow-wrap:anywhere}h2{font-size:19px;margin:0 0 16px}.hero p{color:#d3e3e0}.hero small{color:#a7c5c2}
+.issue{border-left:5px solid #dc703f}.issue label{color:#9d3914}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.values div{background:#f6f7f5;padding:12px;min-width:0}.values code{display:block;margin-top:5px;font-size:17px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;text-transform:uppercase;color:#496365;letter-spacing:.4px}
+td,th{padding:12px 5px;border-bottom:1px solid #e6ebe9}td small{color:#5a7074;display:block}td code{font-weight:bold}
+.PASS{color:#006855}.FAIL{color:#ac461e}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:14px;margin:24px 0 48px}
+@media(max-width:640px){.values{grid-template-columns:1fr}section,.hero{padding:17px}th,td{font-size:13px}header small{font-size:11px}}
+@media print{section{break-inside:avoid}.hero,.hero p,.hero label,.hero small{color:#112d30;background:#fff}}
+</style></head>
+<body><header><b>Reprova</b><small>rv_5e71a065c94641a3</small></header><main>
+<section class="hero"><label>coupons / Patch review</label>
+<h1>Verified for scope</h1><p>Cart.total applies code A twice. total([&#39;A&#39;,&#39;A&#39;]) returns 800 instead of 900. A saves 100 and B saves 50. Both codes may be used together, each exactly once, on a 1000 cart.</p>
+<small>docker · 3 runs per revision · reproduced · supplied contract</small></section>
+
+<section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th><th>Proposed</th></tr></thead>
+<tbody><tr><td>No discount on an empty list<small>control / empty</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Ignore a repeated code<small>primary / duplicate</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Allow two different coupons<small>preserve / distinct</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Ignore nonadjacent repeats<small>companion / separated</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Single B remains valid<small>preserve / single</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr></tbody></table></div></section>
+<section><h2>Changed code</h2><p><code>cart.py</code> · total</p></section>
+<details><summary>Inputs, observations and test identities</summary><pre>[
+  {
+    "actual": 1000,
+    "base": "PASS",
+    "before": 1000,
+    "candidate": "PASS",
+    "expected": 1000,
+    "finding": null,
+    "id": "empty",
+    "input": {
+      "args": [
+        []
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_empty",
+    "role": "control",
+    "rule": "No discount on an empty list"
+  },
+  {
+    "actual": 900,
+    "base": "FAIL",
+    "before": 800,
+    "candidate": "PASS",
+    "expected": 900,
+    "finding": null,
+    "id": "duplicate",
+    "input": {
+      "args": [
+        [
+          "A",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_duplicate",
+    "role": "primary",
+    "rule": "Ignore a repeated code"
+  },
+  {
+    "actual": 850,
+    "base": "PASS",
+    "before": 850,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "distinct",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_distinct",
+    "role": "preserve",
+    "rule": "Allow two different coupons"
+  },
+  {
+    "actual": 850,
+    "base": "FAIL",
+    "before": 750,
+    "candidate": "PASS",
+    "expected": 850,
+    "finding": null,
+    "id": "separated",
+    "input": {
+      "args": [
+        [
+          "A",
+          "B",
+          "A"
+        ]
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_separated",
+    "role": "companion",
+    "rule": "Ignore nonadjacent repeats"
+  },
+  {
+    "actual": "passed",
+    "base": "PASS",
+    "before": "passed",
+    "candidate": "PASS",
+    "expected": "pytest assertion",
+    "finding": null,
+    "id": "single",
+    "input": "test_existing.py::test_single",
+    "node": "test_existing.py::test_single",
+    "role": "preserve",
+    "rule": "Single B remains valid"
+  }
+]</pre></details>
+<details><summary>Reproducibility</summary><pre>2026-12-16T12:41:59.049883+00:00
+Seal   d81a3e0907ab80432d2ed68d3ab111ebb73b457cbabdaac4de8c5880030c8669
+Patch  ad1fef1c6df28328c0af4a4ff21561643c64ee979aac732d471e14b86253a6d6
+{
+  "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+  "kind": "docker",
+  "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+}</pre></details>
+<footer>Results apply only to the registered snapshot, requirements and environment. Each repeat runs in a fresh process. Review raw phases in runs.json before sharing evidence.</footer>
+</main></body></html>
