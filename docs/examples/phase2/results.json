@@ -1,0 +1,4164 @@
+[
+  {
+    "key": "go-134",
+    "language": "go",
+    "repo": "shopspring/decimal",
+    "number": 134,
+    "rule": "Parse a fractional zero without a leading digit",
+    "base": "cd690d0c9e2447b1ef2a129a6b7b49077da89b8e",
+    "fix": "f39378d93994813914e4d98106a4ea7f63929f62",
+    "paths": [
+      "decimal.go"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "go",
+        "image": "sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e",
+        "kind": "docker",
+        "language": "go",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "go-134",
+      "changes": [
+        {
+          "file": "decimal.go",
+          "hunks": [
+            {
+              "base": null,
+              "candidate": [
+                133,
+                135
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:52:47.978014+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/shopspring/decimal/issues/134 Parse a fractional zero without a leading digit",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "8e00a5a23299c80ba9a24b26bd505cea3fa80dd154a4bccfc488624e5e0447b6",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof_test.go::TestPrimary",
+          "node": "proof_test.go::TestPrimary",
+          "role": "primary",
+          "rule": "valid(\".0\",\"0\")"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof_test.go::TestAdjacent",
+          "node": "proof_test.go::TestAdjacent",
+          "role": "companion",
+          "rule": "valid(\".0e0\",\"0\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof_test.go::TestControl",
+          "node": "proof_test.go::TestControl",
+          "role": "control",
+          "rule": "valid(\"0.5\",\"0.5\")"
+        }
+      ],
+      "run_id": "rv_162cc6375060414c",
+      "schema": "reprova.result.v1",
+      "seal": "9b4c021f606c4f2391562a7a1c03aab070257fa15edab55ad68dc2fb51b458b4",
+      "timing": {
+        "base_seconds": 31.094,
+        "comparison_seconds": 29.734
+      }
+    }
+  },
+  {
+    "key": "go-318",
+    "language": "go",
+    "repo": "shopspring/decimal",
+    "number": 318,
+    "rule": "Accept the Unicode minus sign",
+    "base": "f658fbf1eb94abc869558633a0b9b239300899f4",
+    "fix": "970f0b7bae4017347f022cbd44f3031c7162a94b",
+    "paths": [
+      "decimal.go"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "go",
+        "image": "sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e",
+        "kind": "docker",
+        "language": "go",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "go-318",
+      "changes": [
+        {
+          "file": "decimal.go",
+          "hunks": [
+            {
+              "base": null,
+              "candidate": [
+                206,
+                208
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:49:11.784689+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/shopspring/decimal/issues/318 Accept the Unicode minus sign",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "a14ee6c3a69123af9fad4499040662770cc61045ea83355ce4b9ad874dc265cd",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof_test.go::TestPrimary",
+          "node": "proof_test.go::TestPrimary",
+          "role": "primary",
+          "rule": "valid(\"\u221212\",\"-12\")"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof_test.go::TestAdjacent",
+          "node": "proof_test.go::TestAdjacent",
+          "role": "companion",
+          "rule": "valid(\"\u22121.25\",\"-1.25\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof_test.go::TestControl",
+          "node": "proof_test.go::TestControl",
+          "role": "control",
+          "rule": "valid(\"-12\",\"-12\")"
+        }
+      ],
+      "run_id": "rv_bbab03d562784af4",
+      "schema": "reprova.result.v1",
+      "seal": "c727741b17b6181070531b3b0b683f81ef2d2dc592872ddfa372ab21f64d4648",
+      "timing": {
+        "base_seconds": 24.969,
+        "comparison_seconds": 35.031
+      }
+    }
+  },
+  {
+    "key": "go-390",
+    "language": "go",
+    "repo": "shopspring/decimal",
+    "number": 390,
+    "rule": "Normalize the exponent after exact rounding",
+    "base": "71ca20d5944f1a79b7f799d091941821de15cdf5",
+    "fix": "fdefb63ebca39beefde9d4cb0419f8ee45801ddf",
+    "paths": [
+      "decimal.go"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "go",
+        "image": "sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e",
+        "kind": "docker",
+        "language": "go",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "go-390",
+      "changes": [
+        {
+          "file": "decimal.go",
+          "hunks": [
+            {
+              "base": [
+                1962,
+                1962
+              ],
+              "candidate": [
+                1962,
+                1962
+              ]
+            },
+            {
+              "base": [
+                1987,
+                1987
+              ],
+              "candidate": [
+                1987,
+                1987
+              ]
+            },
+            {
+              "base": [
+                2012,
+                2012
+              ],
+              "candidate": [
+                2012,
+                2012
+              ]
+            },
+            {
+              "base": [
+                2039,
+                2039
+              ],
+              "candidate": [
+                2039,
+                2039
+              ]
+            },
+            {
+              "base": [
+                2146,
+                2146
+              ],
+              "candidate": [
+                2146,
+                2148
+              ]
+            },
+            {
+              "base": [
+                2150,
+                2150
+              ],
+              "candidate": [
+                2152,
+                2154
+              ]
+            },
+            {
+              "base": [
+                2152,
+                2152
+              ],
+              "candidate": [
+                2156,
+                2156
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:50:00.757913+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/shopspring/decimal/issues/390 Normalize the exponent after exact rounding",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "00864eb04c4c57574192dba2e6a0fcb670b22edf578d734fa39e9b6d7c250824",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof_test.go::TestPrimary",
+          "node": "proof_test.go::TestPrimary",
+          "role": "primary",
+          "rule": "d(\"100.0\").RoundUp(0).Exponent()==0"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof_test.go::TestAdjacent",
+          "node": "proof_test.go::TestAdjacent",
+          "role": "companion",
+          "rule": "d(\"23.00\").RoundFloor(1).Exponent()==-1"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof_test.go::TestControl",
+          "node": "proof_test.go::TestControl",
+          "role": "control",
+          "rule": "d(\"2.1\").RoundUp(0).String()==\"3\""
+        }
+      ],
+      "run_id": "rv_f646d93bfd3d4196",
+      "schema": "reprova.result.v1",
+      "seal": "33254350efc267011eaa7bf1964a070f4b2f2c9dd3ee3a6c6ef81663d497b115",
+      "timing": {
+        "base_seconds": 26.0,
+        "comparison_seconds": 21.641
+      }
+    }
+  },
+  {
+    "key": "go-406",
+    "language": "go",
+    "repo": "shopspring/decimal",
+    "number": 406,
+    "rule": "Truncate to a negative precision toward zero",
+    "base": "71ca20d5944f1a79b7f799d091941821de15cdf5",
+    "fix": "fdefb63ebca39beefde9d4cb0419f8ee45801ddf",
+    "paths": [
+      "decimal.go"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "go",
+        "image": "sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e",
+        "kind": "docker",
+        "language": "go",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "go-406",
+      "changes": [
+        {
+          "file": "decimal.go",
+          "hunks": [
+            {
+              "base": [
+                1962,
+                1962
+              ],
+              "candidate": [
+                1962,
+                1962
+              ]
+            },
+            {
+              "base": [
+                1987,
+                1987
+              ],
+              "candidate": [
+                1987,
+                1987
+              ]
+            },
+            {
+              "base": [
+                2012,
+                2012
+              ],
+              "candidate": [
+                2012,
+                2012
+              ]
+            },
+            {
+              "base": [
+                2039,
+                2039
+              ],
+              "candidate": [
+                2039,
+                2039
+              ]
+            },
+            {
+              "base": [
+                2146,
+                2146
+              ],
+              "candidate": [
+                2146,
+                2148
+              ]
+            },
+            {
+              "base": [
+                2150,
+                2150
+              ],
+              "candidate": [
+                2152,
+                2154
+              ]
+            },
+            {
+              "base": [
+                2152,
+                2152
+              ],
+              "candidate": [
+                2156,
+                2156
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:51:05.169169+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/shopspring/decimal/issues/406 Truncate to a negative precision toward zero",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "00864eb04c4c57574192dba2e6a0fcb670b22edf578d734fa39e9b6d7c250824",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof_test.go::TestPrimary",
+          "node": "proof_test.go::TestPrimary",
+          "role": "primary",
+          "rule": "d(\"5432\").Truncate(-2).String()==\"5400\""
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof_test.go::TestAdjacent",
+          "node": "proof_test.go::TestAdjacent",
+          "role": "companion",
+          "rule": "d(\"-123\").Truncate(-1).String()==\"-120\""
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof_test.go::TestControl",
+          "node": "proof_test.go::TestControl",
+          "role": "control",
+          "rule": "d(\"1.27\").Truncate(1).String()==\"1.2\""
+        }
+      ],
+      "run_id": "rv_d2751aba8c2040e3",
+      "schema": "reprova.result.v1",
+      "seal": "d7f94214af0ed434daaec5dfc044b76d25f8a8f05761def6d1721dfcb4998a2a",
+      "timing": {
+        "base_seconds": 30.718,
+        "comparison_seconds": 32.36
+      }
+    },
+    "expanded": {
+      "attempts": 3,
+      "backend": {
+        "framework": "go",
+        "image": "sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e",
+        "kind": "docker",
+        "language": "go",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "go-406-pair",
+      "changes": [
+        {
+          "file": "decimal.go",
+          "hunks": [
+            {
+              "base": [
+                1962,
+                1962
+              ],
+              "candidate": [
+                1962,
+                1962
+              ]
+            },
+            {
+              "base": [
+                1987,
+                1987
+              ],
+              "candidate": [
+                1987,
+                1987
+              ]
+            },
+            {
+              "base": [
+                2012,
+                2012
+              ],
+              "candidate": [
+                2012,
+                2012
+              ]
+            },
+            {
+              "base": [
+                2039,
+                2039
+              ],
+              "candidate": [
+                2039,
+                2039
+              ]
+            },
+            {
+              "base": [
+                2146,
+                2146
+              ],
+              "candidate": [
+                2146,
+                2148
+              ]
+            },
+            {
+              "base": [
+                2150,
+                2150
+              ],
+              "candidate": [
+                2152,
+                2154
+              ]
+            },
+            {
+              "base": [
+                2152,
+                2152
+              ],
+              "candidate": [
+                2156,
+                2156
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:55:18.239108+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/shopspring/decimal/issues/406 Truncate to a negative precision toward zero",
+      "label": "expanded",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "00864eb04c4c57574192dba2e6a0fcb670b22edf578d734fa39e9b6d7c250824",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof_test.go::TestPrimary",
+          "node": "proof_test.go::TestPrimary",
+          "role": "primary",
+          "rule": "d(\"5432\").Truncate(-2).String()==\"5400\""
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof_test.go::TestAdjacent",
+          "node": "proof_test.go::TestAdjacent",
+          "role": "companion",
+          "rule": "d(\"-123\").Truncate(-1).String()==\"-120\""
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof_test.go::TestControl",
+          "node": "proof_test.go::TestControl",
+          "role": "control",
+          "rule": "d(\"1.27\").Truncate(1).String()==\"1.2\""
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "preserve",
+          "input": "proof_test.go::TestPreserve",
+          "node": "proof_test.go::TestPreserve",
+          "role": "preserve",
+          "rule": "d(\"-1.29\").Truncate(1).String()==\"-1.2\""
+        }
+      ],
+      "run_id": "rv_42695be663d64966",
+      "schema": "reprova.result.v1",
+      "seal": "aad3720d2ef9f2ddab303603a77c53fd984810ed0be0f25c010c9e22508964b0",
+      "timing": {
+        "base_seconds": 30.266,
+        "comparison_seconds": 35.297
+      }
+    },
+    "challenge": {
+      "attempts": 3,
+      "backend": {
+        "framework": "go",
+        "image": "sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e",
+        "kind": "docker",
+        "language": "go",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "go-406-pair",
+      "changes": [
+        {
+          "file": "decimal.go",
+          "hunks": [
+            {
+              "base": [
+                1962,
+                1962
+              ],
+              "candidate": [
+                1962,
+                1962
+              ]
+            },
+            {
+              "base": [
+                1987,
+                1987
+              ],
+              "candidate": [
+                1987,
+                1987
+              ]
+            },
+            {
+              "base": [
+                2012,
+                2012
+              ],
+              "candidate": [
+                2012,
+                2012
+              ]
+            },
+            {
+              "base": [
+                2039,
+                2039
+              ],
+              "candidate": [
+                2039,
+                2039
+              ]
+            },
+            {
+              "base": [
+                2146,
+                2146
+              ],
+              "candidate": [
+                2146,
+                2148
+              ]
+            },
+            {
+              "base": [
+                2150,
+                2150
+              ],
+              "candidate": [
+                2152,
+                2154
+              ]
+            },
+            {
+              "base": [
+                2152,
+                2152
+              ],
+              "candidate": [
+                2156,
+                2157
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:56:08.722914+00:00",
+      "decision": "CHANGES_REQUIRED",
+      "exit_code": 1,
+      "followup": false,
+      "issue": "https://github.com/shopspring/decimal/issues/406 Truncate to a negative precision toward zero",
+      "label": "challenge",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "2b2fadc51a10a5f4fb6d496f95574aa9827fa7b8971f7a4ca73ee2192a04b1af",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof_test.go::TestPrimary",
+          "node": "proof_test.go::TestPrimary",
+          "role": "primary",
+          "rule": "d(\"5432\").Truncate(-2).String()==\"5400\""
+        },
+        {
+          "actual": "contract Adjacent",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "FAIL",
+          "expected": "go assertion",
+          "finding": "PARTIAL_FIX",
+          "id": "adjacent",
+          "input": "proof_test.go::TestAdjacent",
+          "node": "proof_test.go::TestAdjacent",
+          "role": "companion",
+          "rule": "d(\"-123\").Truncate(-1).String()==\"-120\""
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof_test.go::TestControl",
+          "node": "proof_test.go::TestControl",
+          "role": "control",
+          "rule": "d(\"1.27\").Truncate(1).String()==\"1.2\""
+        },
+        {
+          "actual": "contract Preserve",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "FAIL",
+          "expected": "go assertion",
+          "finding": "REGRESSION",
+          "id": "preserve",
+          "input": "proof_test.go::TestPreserve",
+          "node": "proof_test.go::TestPreserve",
+          "role": "preserve",
+          "rule": "d(\"-1.29\").Truncate(1).String()==\"-1.2\""
+        }
+      ],
+      "run_id": "rv_7c48bc251d59445c",
+      "schema": "reprova.result.v1",
+      "seal": "aad3720d2ef9f2ddab303603a77c53fd984810ed0be0f25c010c9e22508964b0",
+      "timing": {
+        "base_seconds": 27.015,
+        "comparison_seconds": 23.172
+      }
+    }
+  },
+  {
+    "key": "go-420",
+    "language": "go",
+    "repo": "shopspring/decimal",
+    "number": 420,
+    "rule": "Count digits of exact powers of ten without floating point error",
+    "base": "400829b4bf08b784ab60ce5598c3fafb3ce36e35",
+    "fix": "3090cc487febd78d6016c2859c66308328a40e99",
+    "paths": [
+      "decimal.go"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "go",
+        "image": "sha256:b177dd4f9ba3586b666070638cce6bad5bef7286243c686d57138ff408220c5e",
+        "kind": "docker",
+        "language": "go",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "go-420",
+      "changes": [
+        {
+          "file": "decimal.go",
+          "hunks": [
+            {
+              "base": [
+                1259,
+                1265
+              ],
+              "candidate": [
+                1259,
+                1278
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:51:44.537081+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/shopspring/decimal/issues/420 Count digits of exact powers of ten without floating point error",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "675bfe01818e617821769a7c9cb96e5abf08c106e3e014bf43a519d05da31296",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof_test.go::TestPrimary",
+          "node": "proof_test.go::TestPrimary",
+          "role": "primary",
+          "rule": "d(\"1000000000000000\").NumDigits()==16"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof_test.go::TestAdjacent",
+          "node": "proof_test.go::TestAdjacent",
+          "role": "companion",
+          "rule": "d(\"-1000000000000000\").NumDigits()==16"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "go assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof_test.go::TestControl",
+          "node": "proof_test.go::TestControl",
+          "role": "control",
+          "rule": "d(\"1000\").NumDigits()==4"
+        }
+      ],
+      "run_id": "rv_0f02d6a8f66a415b",
+      "schema": "reprova.result.v1",
+      "seal": "fef9e163fd6559f59430d44bbf0e28a0b1f44604ea4bb10f213d8263c1b088d6",
+      "timing": {
+        "base_seconds": 17.109,
+        "comparison_seconds": 20.735
+      }
+    }
+  },
+  {
+    "key": "java-1059",
+    "language": "java",
+    "repo": "stleary/JSON-java",
+    "number": 1059,
+    "rule": "Decode valid whitespace character references",
+    "base": "1795e8cf26229229e7ab6fe4aeab0f51ffecda5a",
+    "fix": "94854a1dfafdf7ecf168a60593240ecce13e7634",
+    "paths": [
+      "src/main/java/org/json/XML.java"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "junit",
+        "image": "sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732",
+        "kind": "docker",
+        "language": "java",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "java-1059",
+      "changes": [
+        {
+          "file": "src/main/java/org/json/XML.java",
+          "hunks": [
+            {
+              "base": [
+                175,
+                176
+              ],
+              "candidate": [
+                175,
+                182
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:56:39.815262+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/stleary/JSON-java/issues/1059 Decode valid whitespace character references",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "3d97f28eddbf58ef621180d087be43ff9ab31de2496d516611f5ec6ab309f6a3",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "ProofTest.java::Primary",
+          "node": "ProofTest.java::Primary",
+          "role": "primary",
+          "rule": "decodes(\"&#10;\",\"\\n\")"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "ProofTest.java::Adjacent",
+          "node": "ProofTest.java::Adjacent",
+          "role": "companion",
+          "rule": "decodes(\"&#x9;\",\"\\t\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "control",
+          "input": "ProofTest.java::Control",
+          "node": "ProofTest.java::Control",
+          "role": "control",
+          "rule": "decodes(\"&#65;\",\"A\")"
+        }
+      ],
+      "run_id": "rv_189e562552c94f9d",
+      "schema": "reprova.result.v1",
+      "seal": "3666ecde4f93714944955701543a688e4962e51078e826c7f71ee228ddb150e7",
+      "timing": {
+        "base_seconds": 73.813,
+        "comparison_seconds": 59.031
+      }
+    }
+  },
+  {
+    "key": "java-1080",
+    "language": "java",
+    "repo": "stleary/JSON-java",
+    "number": 1080,
+    "rule": "Reject the reserved childNodes attribute in JSONML object form",
+    "base": "18e8ef6e610108be1558bfbfa148744d00d88f25",
+    "fix": "5dfa60ba0adc1243d90fb87517a6cc236154db83",
+    "paths": [
+      "src/main/java/org/json/JSONML.java"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "junit",
+        "image": "sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732",
+        "kind": "docker",
+        "language": "java",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "java-1080",
+      "changes": [
+        {
+          "file": "src/main/java/org/json/JSONML.java",
+          "hunks": [
+            {
+              "base": [
+                208,
+                208
+              ],
+              "candidate": [
+                208,
+                208
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:51:49.078623+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/stleary/JSON-java/issues/1080 Reject the reserved childNodes attribute in JSONML object form",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "3501885ecca66de9bc82d91317cba7cae0f585a4ffde465ec851222ddfc9c6bc",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "ProofTest.java::Primary",
+          "node": "ProofTest.java::Primary",
+          "role": "primary",
+          "rule": "rejects(()->JSONML.toJSONObject(\"<p childNodes='x'>text</p>\"))"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "ProofTest.java::Adjacent",
+          "node": "ProofTest.java::Adjacent",
+          "role": "companion",
+          "rule": "rejects(()->JSONML.toJSONObject(\"<b childNodes='y'/>\",true))"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "control",
+          "input": "ProofTest.java::Control",
+          "node": "ProofTest.java::Control",
+          "role": "control",
+          "rule": "JSONML.toJSONObject(\"<p title='x'/>\").getString(\"title\").equals(\"x\")"
+        }
+      ],
+      "run_id": "rv_ec26c486e41140e1",
+      "schema": "reprova.result.v1",
+      "seal": "4573e1bd33d4ed714c51e5d9baa7b5cabb94e5439f1beb38157d4b83e3a224ec",
+      "timing": {
+        "base_seconds": 65.609,
+        "comparison_seconds": 63.969
+      }
+    }
+  },
+  {
+    "key": "java-1082",
+    "language": "java",
+    "repo": "stleary/JSON-java",
+    "number": 1082,
+    "rule": "Escape reference tokens before encoding pointer fragments",
+    "base": "b55c69e65034e0531f643ae5670d645b15a1f721",
+    "fix": "f875ab2fc781ad77a12f35a74d8345e836bb5dfe",
+    "paths": [
+      "src/main/java/org/json/JSONPointer.java"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "junit",
+        "image": "sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732",
+        "kind": "docker",
+        "language": "java",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "java-1082",
+      "changes": [
+        {
+          "file": "src/main/java/org/json/JSONPointer.java",
+          "hunks": [
+            {
+              "base": [
+                279,
+                279
+              ],
+              "candidate": [
+                279,
+                279
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:54:22.433160+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/stleary/JSON-java/issues/1082 Escape reference tokens before encoding pointer fragments",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "6a1e0dfe41cdf42afbaddca90ab8cdb3ed65c6f26b09f96deef53529119b4649",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "ProofTest.java::Primary",
+          "node": "ProofTest.java::Primary",
+          "role": "primary",
+          "rule": "new JSONPointer(\"/m~n\").toURIFragment().equals(\"#/m%7E0n\")"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "ProofTest.java::Adjacent",
+          "node": "ProofTest.java::Adjacent",
+          "role": "companion",
+          "rule": "JSONPointer.builder().append(\"a/b\").build().toURIFragment().equals(\"#/a%7E1b\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "control",
+          "input": "ProofTest.java::Control",
+          "node": "ProofTest.java::Control",
+          "role": "control",
+          "rule": "new JSONPointer(\"/abc\").toURIFragment().equals(\"#/abc\")"
+        }
+      ],
+      "run_id": "rv_d97d06c32aa443e0",
+      "schema": "reprova.result.v1",
+      "seal": "54745084d1184d961c0b1bd0b9bd0a5448579c4320416ca8876bfd9d44880798",
+      "timing": {
+        "base_seconds": 81.329,
+        "comparison_seconds": 68.796
+      }
+    },
+    "expanded": {
+      "attempts": 3,
+      "backend": {
+        "framework": "junit",
+        "image": "sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732",
+        "kind": "docker",
+        "language": "java",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "java-1082-pair",
+      "changes": [
+        {
+          "file": "src/main/java/org/json/JSONPointer.java",
+          "hunks": [
+            {
+              "base": [
+                279,
+                279
+              ],
+              "candidate": [
+                279,
+                279
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:57:53.657114+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/stleary/JSON-java/issues/1082 Escape reference tokens before encoding pointer fragments",
+      "label": "expanded",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "6a1e0dfe41cdf42afbaddca90ab8cdb3ed65c6f26b09f96deef53529119b4649",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "ProofTest.java::Primary",
+          "node": "ProofTest.java::Primary",
+          "role": "primary",
+          "rule": "new JSONPointer(\"/m~n\").toURIFragment().equals(\"#/m%7E0n\")"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "ProofTest.java::Adjacent",
+          "node": "ProofTest.java::Adjacent",
+          "role": "companion",
+          "rule": "JSONPointer.builder().append(\"a/b\").build().toURIFragment().equals(\"#/a%7E1b\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "control",
+          "input": "ProofTest.java::Control",
+          "node": "ProofTest.java::Control",
+          "role": "control",
+          "rule": "new JSONPointer(\"/abc\").toURIFragment().equals(\"#/abc\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "preserve",
+          "input": "ProofTest.java::Preserve",
+          "node": "ProofTest.java::Preserve",
+          "role": "preserve",
+          "rule": "new JSONPointer(\"/a b\").toURIFragment().equals(\"#/a+b\")"
+        }
+      ],
+      "run_id": "rv_6aea3dfc1fc94978",
+      "schema": "reprova.result.v1",
+      "seal": "db1431e6d381eb1ad30c30db1fdac83ee6f6f8dab3365ea8ef8ca86c472f3d4c",
+      "timing": {
+        "base_seconds": 56.297,
+        "comparison_seconds": 42.75
+      }
+    },
+    "challenge": {
+      "attempts": 3,
+      "backend": {
+        "framework": "junit",
+        "image": "sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732",
+        "kind": "docker",
+        "language": "java",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "java-1082-pair",
+      "changes": [
+        {
+          "file": "src/main/java/org/json/JSONPointer.java",
+          "hunks": [
+            {
+              "base": [
+                279,
+                279
+              ],
+              "candidate": [
+                279,
+                279
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:59:17.120604+00:00",
+      "decision": "CHANGES_REQUIRED",
+      "exit_code": 1,
+      "followup": false,
+      "issue": "https://github.com/stleary/JSON-java/issues/1082 Escape reference tokens before encoding pointer fragments",
+      "label": "challenge",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "333039c7cb9328e227b9ccb9a65030c6ff787a31d88eaf9f34e9549de684ef82",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "ProofTest.java::Primary",
+          "node": "ProofTest.java::Primary",
+          "role": "primary",
+          "rule": "new JSONPointer(\"/m~n\").toURIFragment().equals(\"#/m%7E0n\")"
+        },
+        {
+          "actual": "contract Adjacent ==> expected: <true> but was: <false>",
+          "base": "FAIL",
+          "before": "contract Adjacent ==> expected: <true> but was: <false>",
+          "candidate": "FAIL",
+          "expected": "junit assertion",
+          "finding": "PARTIAL_FIX",
+          "id": "adjacent",
+          "input": "ProofTest.java::Adjacent",
+          "node": "ProofTest.java::Adjacent",
+          "role": "companion",
+          "rule": "JSONPointer.builder().append(\"a/b\").build().toURIFragment().equals(\"#/a%7E1b\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "control",
+          "input": "ProofTest.java::Control",
+          "node": "ProofTest.java::Control",
+          "role": "control",
+          "rule": "new JSONPointer(\"/abc\").toURIFragment().equals(\"#/abc\")"
+        },
+        {
+          "actual": "contract Preserve ==> expected: <true> but was: <false>",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "FAIL",
+          "expected": "junit assertion",
+          "finding": "REGRESSION",
+          "id": "preserve",
+          "input": "ProofTest.java::Preserve",
+          "node": "ProofTest.java::Preserve",
+          "role": "preserve",
+          "rule": "new JSONPointer(\"/a b\").toURIFragment().equals(\"#/a+b\")"
+        }
+      ],
+      "run_id": "rv_20482b192f06422b",
+      "schema": "reprova.result.v1",
+      "seal": "db1431e6d381eb1ad30c30db1fdac83ee6f6f8dab3365ea8ef8ca86c472f3d4c",
+      "timing": {
+        "base_seconds": 47.891,
+        "comparison_seconds": 35.375
+      }
+    }
+  },
+  {
+    "key": "java-1092",
+    "language": "java",
+    "repo": "stleary/JSON-java",
+    "number": 1092,
+    "rule": "Escape whitespace in XML serialization",
+    "base": "69383f746d971fd26bb4fe21524295dc385d233f",
+    "fix": "fea3a2ce32a63c249a20e1a6477ec0881d767103",
+    "paths": [
+      "src/main/java/org/json/XML.java",
+      "src/main/java/org/json/XMLTokener.java"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "junit",
+        "image": "sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732",
+        "kind": "docker",
+        "language": "java",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "java-1092",
+      "changes": [
+        {
+          "file": "src/main/java/org/json/XML.java",
+          "hunks": [
+            {
+              "base": [
+                159,
+                159
+              ],
+              "candidate": [
+                159,
+                159
+              ]
+            },
+            {
+              "base": null,
+              "candidate": [
+                162,
+                179
+              ]
+            },
+            {
+              "base": [
+                168,
+                186
+              ],
+              "candidate": [
+                186,
+                197
+              ]
+            }
+          ],
+          "symbols": []
+        },
+        {
+          "file": "src/main/java/org/json/XMLTokener.java",
+          "hunks": [
+            {
+              "base": [
+                170,
+                170
+              ],
+              "candidate": [
+                170,
+                174
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:49:37.352286+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/stleary/JSON-java/issues/1092 Escape whitespace in XML serialization",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "bee9f00c72aeca35ee35f3f50f3a5096733d5ad6df7d09c0263de98388142549",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "ProofTest.java::Primary",
+          "node": "ProofTest.java::Primary",
+          "role": "primary",
+          "rule": "XML.escape(\"a\\nb\").equals(\"a&#xa;b\")"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "ProofTest.java::Adjacent",
+          "node": "ProofTest.java::Adjacent",
+          "role": "companion",
+          "rule": "XML.escape(\"a\\tb\").equals(\"a&#x9;b\")"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "control",
+          "input": "ProofTest.java::Control",
+          "node": "ProofTest.java::Control",
+          "role": "control",
+          "rule": "XML.escape(\"a&b\").equals(\"a&amp;b\")"
+        }
+      ],
+      "run_id": "rv_67fbe03747934982",
+      "schema": "reprova.result.v1",
+      "seal": "e010f27d63e70068b9a6daabc8994265369b02c04bd7dd79f87bba5a4d89af9e",
+      "timing": {
+        "base_seconds": 35.578,
+        "comparison_seconds": 72.187
+      }
+    }
+  },
+  {
+    "key": "java-943",
+    "language": "java",
+    "repo": "stleary/JSON-java",
+    "number": 943,
+    "rule": "Keep the last CSV row with an empty trailing cell",
+    "base": "76ee4312b325b0cf88afc32f8d67827ef72a00cd",
+    "fix": "b2943b8fd0ab71e377987bd54e13894653aea3ee",
+    "paths": [
+      "src/main/java/org/json/CDL.java"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "junit",
+        "image": "sha256:a0732c7ba7db0b04b4610ce7b5bdd0d3344a771c310d1007d802103d39df0732",
+        "kind": "docker",
+        "language": "java",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "java-943",
+      "changes": [
+        {
+          "file": "src/main/java/org/json/CDL.java",
+          "hunks": [
+            {
+              "base": [
+                103,
+                104
+              ],
+              "candidate": [
+                103,
+                105
+              ]
+            },
+            {
+              "base": [
+                106,
+                107
+              ],
+              "candidate": [
+                107,
+                111
+              ]
+            },
+            {
+              "base": null,
+              "candidate": [
+                314,
+                324
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:58:17.205240+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/stleary/JSON-java/issues/943 Keep the last CSV row with an empty trailing cell",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "9bd18d3a51389e17e802177f4424202f6d71ca0560436221ba893b777c0c5ba6",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "ProofTest.java::Primary",
+          "node": "ProofTest.java::Primary",
+          "role": "primary",
+          "rule": "CDL.toJSONArray(\"a,b\\n1,2\\n3,\").length()==2"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent ==> expected: <true> but was: <false>",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "ProofTest.java::Adjacent",
+          "node": "ProofTest.java::Adjacent",
+          "role": "companion",
+          "rule": "CDL.toJSONArray(\"a,b,c\\n1,2,3\\n4,5,\").length()==2"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "junit assertion",
+          "finding": null,
+          "id": "control",
+          "input": "ProofTest.java::Control",
+          "node": "ProofTest.java::Control",
+          "role": "control",
+          "rule": "CDL.toJSONArray(\"a,b\\n1,2\\n3,4\\n\").length()==2"
+        }
+      ],
+      "run_id": "rv_85457b1adf694cde",
+      "schema": "reprova.result.v1",
+      "seal": "7deea53e6fbdeffc65e0c60c3c9c0b282832f7c10e2de446391e83b4e9541c9f",
+      "timing": {
+        "base_seconds": 48.125,
+        "comparison_seconds": 47.485
+      }
+    }
+  },
+  {
+    "key": "javascript-226",
+    "language": "javascript",
+    "repo": "npm/node-semver",
+    "number": 226,
+    "rule": "Increment dotted prerelease identifiers without resetting the suffix",
+    "base": "76416081a8413383cf6e24c82cafa438bd076d41",
+    "fix": "bea6028694a75e840f48b288ac019e9644cfe6e8",
+    "paths": [
+      "classes/semver.js"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "javascript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "javascript-226",
+      "changes": [
+        {
+          "file": "classes/semver.js",
+          "hunks": [
+            {
+              "base": null,
+              "candidate": [
+                9,
+                24
+              ]
+            },
+            {
+              "base": [
+                312,
+                313
+              ],
+              "candidate": [
+                328,
+                330
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:46:20.158299+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/npm/node-semver/issues/226 Increment dotted prerelease identifiers without resetting the suffix",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "7f4dd2a1ab8f06231ea84e6b619c08359a05c758f3ff9862a1cd40afdd7f04ad",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.js::Primary",
+          "node": "proof.test.js::Primary",
+          "role": "primary",
+          "rule": "s.inc('3.0.0-alpha.beta.5.4','prerelease','alpha.beta')==='3.0.0-alpha.beta.5.5'"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.js::Adjacent",
+          "node": "proof.test.js::Adjacent",
+          "role": "companion",
+          "rule": "s.inc('1.0.0-dev.rc.2','prerelease','dev.rc')==='1.0.0-dev.rc.3'"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.js::Control",
+          "node": "proof.test.js::Control",
+          "role": "control",
+          "rule": "s.inc('1.0.0-dev.2','prerelease','dev')==='1.0.0-dev.3'"
+        }
+      ],
+      "run_id": "rv_2b39bb3656694fed",
+      "schema": "reprova.result.v1",
+      "seal": "14bddc3547edf306ec1c37b63b294d3d58ba11bc9c99317abc6c46272abe604e",
+      "timing": {
+        "base_seconds": 10.828,
+        "comparison_seconds": 12.469
+      }
+    }
+  },
+  {
+    "key": "javascript-512",
+    "language": "javascript",
+    "repo": "npm/node-semver",
+    "number": 512,
+    "rule": "Include prereleases at abbreviated tilde bounds",
+    "base": "8640bd68f1653e504b53e9be4030eccdfe4c307a",
+    "fix": "9c8692ae05416e9dbe88d95ffe2b80e6964550fe",
+    "paths": [
+      "classes/range.js"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "javascript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "javascript-512",
+      "changes": [
+        {
+          "file": "classes/range.js",
+          "hunks": [
+            {
+              "base": null,
+              "candidate": [
+                302,
+                305
+              ]
+            },
+            {
+              "base": [
+                309,
+                309
+              ],
+              "candidate": [
+                313,
+                313
+              ]
+            },
+            {
+              "base": [
+                312,
+                312
+              ],
+              "candidate": [
+                316,
+                316
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:45:24.115656+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/npm/node-semver/issues/512 Include prereleases at abbreviated tilde bounds",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "bc2e96351a61eb982433ae0d29b48f4f280db64cf8f45674b8ab7da50d4ecdd0",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.js::Primary",
+          "node": "proof.test.js::Primary",
+          "role": "primary",
+          "rule": "s.satisfies('1.1.0-a','~1.1',opt)"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.js::Adjacent",
+          "node": "proof.test.js::Adjacent",
+          "role": "companion",
+          "rule": "s.satisfies('2.0.0-pre.0','~2',opt)"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.js::Control",
+          "node": "proof.test.js::Control",
+          "role": "control",
+          "rule": "!s.satisfies('1.1.0-a','~1.1')"
+        }
+      ],
+      "run_id": "rv_a6f45dcab6d844fc",
+      "schema": "reprova.result.v1",
+      "seal": "e5caf76accfbffe4eb64a9305b40d7a926261c818dae433102e87d22c79d093e",
+      "timing": {
+        "base_seconds": 10.5,
+        "comparison_seconds": 9.781
+      }
+    }
+  },
+  {
+    "key": "javascript-557",
+    "language": "javascript",
+    "repo": "npm/node-semver",
+    "number": 557,
+    "rule": "Exclude prereleases below explicit zero-major caret bounds",
+    "base": "efafcf8d029faa3d1ab74b5ec98d620112af859d",
+    "fix": "046da7f527cc72a482b5dea8cb59392be65bf186",
+    "paths": [
+      "classes/range.js"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "javascript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "javascript-557",
+      "changes": [
+        {
+          "file": "classes/range.js",
+          "hunks": [
+            {
+              "base": [
+                376,
+                376
+              ],
+              "candidate": [
+                376,
+                376
+              ]
+            },
+            {
+              "base": [
+                379,
+                379
+              ],
+              "candidate": [
+                379,
+                379
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:45:54.405517+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/npm/node-semver/issues/557 Exclude prereleases below explicit zero-major caret bounds",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "560d7803ecd145f97a0e7690565781cf1ed239db409cfdace6b6d4e270b7fd35",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.js::Primary",
+          "node": "proof.test.js::Primary",
+          "role": "primary",
+          "rule": "!s.satisfies('0.2.3-alpha','^0.2.3',opt)"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.js::Adjacent",
+          "node": "proof.test.js::Adjacent",
+          "role": "companion",
+          "rule": "!s.satisfies('0.0.3-alpha','^0.0.3',opt)"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.js::Control",
+          "node": "proof.test.js::Control",
+          "role": "control",
+          "rule": "s.satisfies('0.2.3','^0.2.3',opt)"
+        }
+      ],
+      "run_id": "rv_6977d1addb8e47ef",
+      "schema": "reprova.result.v1",
+      "seal": "a57eb34c1c24100f7e16ada93d24994a213a53e1da0132cb720b1eee3df3dbf4",
+      "timing": {
+        "base_seconds": 15.14,
+        "comparison_seconds": 12.0
+      }
+    }
+  },
+  {
+    "key": "javascript-606",
+    "language": "javascript",
+    "repo": "npm/node-semver",
+    "number": 606,
+    "rule": "Report the largest changed component across prerelease and stable versions",
+    "base": "753e02b9d0cb3ac23e085dc33efcab3e08d61f2b",
+    "fix": "d588e3782864b1cab2fe9f2452b848e8c7f609d1",
+    "paths": [
+      "functions/diff.js"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "javascript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "javascript-606",
+      "changes": [
+        {
+          "file": "functions/diff.js",
+          "hunks": [
+            {
+              "base": [
+                30,
+                33
+              ],
+              "candidate": [
+                30,
+                34
+              ]
+            },
+            {
+              "base": [
+                36,
+                43
+              ],
+              "candidate": null
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:47:06.366719+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/npm/node-semver/issues/606 Report the largest changed component across prerelease and stable versions",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "da93fa5c0209cc5bd08115906b15d185bdc431fd1b26d41312fc18bdec174a4b",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.js::Primary",
+          "node": "proof.test.js::Primary",
+          "role": "primary",
+          "rule": "s.diff('1.7.2-1','1.8.1')==='minor'"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.js::Adjacent",
+          "node": "proof.test.js::Adjacent",
+          "role": "companion",
+          "rule": "s.diff('1.4.0-1','2.3.5')==='major'"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.js::Control",
+          "node": "proof.test.js::Control",
+          "role": "control",
+          "rule": "s.diff('1.2.3','1.2.4')==='patch'"
+        }
+      ],
+      "run_id": "rv_63d7a1b5775a4e39",
+      "schema": "reprova.result.v1",
+      "seal": "b18f79f8e1da7cec40372dbc6ca59a7314685307aab83a8b5b8b473178684498",
+      "timing": {
+        "base_seconds": 9.468,
+        "comparison_seconds": 10.141
+      }
+    },
+    "expanded": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "javascript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "javascript-606-pair",
+      "changes": [
+        {
+          "file": "functions/diff.js",
+          "hunks": [
+            {
+              "base": [
+                30,
+                33
+              ],
+              "candidate": [
+                30,
+                34
+              ]
+            },
+            {
+              "base": [
+                36,
+                43
+              ],
+              "candidate": null
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:51:34.979692+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/npm/node-semver/issues/606 Report the largest changed component across prerelease and stable versions",
+      "label": "expanded",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "da93fa5c0209cc5bd08115906b15d185bdc431fd1b26d41312fc18bdec174a4b",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.js::Primary",
+          "node": "proof.test.js::Primary",
+          "role": "primary",
+          "rule": "s.diff('1.7.2-1','1.8.1')==='minor'"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.js::Adjacent",
+          "node": "proof.test.js::Adjacent",
+          "role": "companion",
+          "rule": "s.diff('1.4.0-1','2.3.5')==='major'"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.js::Control",
+          "node": "proof.test.js::Control",
+          "role": "control",
+          "rule": "s.diff('1.2.3','1.2.4')==='patch'"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "preserve",
+          "input": "proof.test.js::Preserve",
+          "node": "proof.test.js::Preserve",
+          "role": "preserve",
+          "rule": "s.diff('1.0.0','2.0.0')==='major'"
+        }
+      ],
+      "run_id": "rv_22ce90078fd44f13",
+      "schema": "reprova.result.v1",
+      "seal": "916382cf7408a92a494aa8f463bcdb18098294cd2a949645d62f9ca4053f1744",
+      "timing": {
+        "base_seconds": 13.046,
+        "comparison_seconds": 15.547
+      }
+    },
+    "challenge": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "javascript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "javascript-606-pair",
+      "changes": [
+        {
+          "file": "functions/diff.js",
+          "hunks": [
+            {
+              "base": [
+                30,
+                33
+              ],
+              "candidate": [
+                30,
+                34
+              ]
+            },
+            {
+              "base": [
+                36,
+                43
+              ],
+              "candidate": null
+            },
+            {
+              "base": [
+                50,
+                50
+              ],
+              "candidate": [
+                43,
+                43
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:52:25.792381+00:00",
+      "decision": "CHANGES_REQUIRED",
+      "exit_code": 1,
+      "followup": false,
+      "issue": "https://github.com/npm/node-semver/issues/606 Report the largest changed component across prerelease and stable versions",
+      "label": "challenge",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "1d9d41ebeedaa360d25d7ef0b546c06030163e67577c79d9e2ccfdceb5169c20",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.js::Primary",
+          "node": "proof.test.js::Primary",
+          "role": "primary",
+          "rule": "s.diff('1.7.2-1','1.8.1')==='minor'"
+        },
+        {
+          "actual": "contract Adjacent",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "FAIL",
+          "expected": "node assertion",
+          "finding": "PARTIAL_FIX",
+          "id": "adjacent",
+          "input": "proof.test.js::Adjacent",
+          "node": "proof.test.js::Adjacent",
+          "role": "companion",
+          "rule": "s.diff('1.4.0-1','2.3.5')==='major'"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.js::Control",
+          "node": "proof.test.js::Control",
+          "role": "control",
+          "rule": "s.diff('1.2.3','1.2.4')==='patch'"
+        },
+        {
+          "actual": "contract Preserve",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "FAIL",
+          "expected": "node assertion",
+          "finding": "REGRESSION",
+          "id": "preserve",
+          "input": "proof.test.js::Preserve",
+          "node": "proof.test.js::Preserve",
+          "role": "preserve",
+          "rule": "s.diff('1.0.0','2.0.0')==='major'"
+        }
+      ],
+      "run_id": "rv_a045d60d7a7b4f96",
+      "schema": "reprova.result.v1",
+      "seal": "916382cf7408a92a494aa8f463bcdb18098294cd2a949645d62f9ca4053f1744",
+      "timing": {
+        "base_seconds": 21.438,
+        "comparison_seconds": 29.078
+      }
+    }
+  },
+  {
+    "key": "javascript-757",
+    "language": "javascript",
+    "repo": "npm/node-semver",
+    "number": 757,
+    "rule": "Recognize nested prerelease ranges",
+    "base": "efa4be6096c1f9b77d9d27d6132f6220c43b4e31",
+    "fix": "5f3ca133e040210b6ea80c350a1d61d9da02e722",
+    "paths": [
+      "ranges/subset.js"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "javascript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "javascript-757",
+      "changes": [
+        {
+          "file": "ranges/subset.js",
+          "hunks": [
+            {
+              "base": [
+                177,
+                177
+              ],
+              "candidate": [
+                177,
+                177
+              ]
+            },
+            {
+              "base": [
+                195,
+                195
+              ],
+              "candidate": [
+                195,
+                195
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:46:44.217212+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/npm/node-semver/issues/757 Recognize nested prerelease ranges",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "b6a965982066e3f604b7670cf8273ea99fbd5d595333f5c36d25f2de61b60968",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.js::Primary",
+          "node": "proof.test.js::Primary",
+          "role": "primary",
+          "rule": "s.subset('^10.2.0-beta.2','^10.2.0-beta.1')"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.js::Adjacent",
+          "node": "proof.test.js::Adjacent",
+          "role": "companion",
+          "rule": "s.subset('^1.2.0-rc.3','^1.2.0-rc.1')"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.js::Control",
+          "node": "proof.test.js::Control",
+          "role": "control",
+          "rule": "!s.subset('^2.0.0','^1.0.0')"
+        }
+      ],
+      "run_id": "rv_4320fba9da4d42ab",
+      "schema": "reprova.result.v1",
+      "seal": "168e617fe4d0a1c9177d243c947e18b0274de4fe779c72e949d5373f027ddd93",
+      "timing": {
+        "base_seconds": 10.593,
+        "comparison_seconds": 11.532
+      }
+    }
+  },
+  {
+    "key": "python-426",
+    "language": "python",
+    "repo": "python-semver/python-semver",
+    "number": 426,
+    "rule": "Preserve the subclass when replacing version fields",
+    "base": "757ada63d134b9b414b1df35d0b9a890e52f4fab",
+    "fix": "4b03f867a3deaecb07240f471fed9bf9c9072629",
+    "paths": [
+      "src/semver/version.py"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+        "kind": "docker",
+        "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+      },
+      "base": "snapshot",
+      "case": "python-426",
+      "changes": [
+        {
+          "added": [],
+          "file": "src/semver/version.py",
+          "possible_renames": {},
+          "ranges": {
+            "Version": {
+              "base": [
+                61,
+                738
+              ],
+              "candidate": [
+                61,
+                738
+              ]
+            },
+            "Version.replace": {
+              "base": [
+                656,
+                680
+              ],
+              "candidate": [
+                656,
+                680
+              ]
+            }
+          },
+          "references": [
+            "src/semver/__about__.py",
+            "src/semver/__init__.py",
+            "src/semver/_deprecated.py",
+            "src/semver/_types.py",
+            "src/semver/cli.py",
+            "test_proof.py"
+          ],
+          "removed": [],
+          "symbols": [
+            "Version",
+            "Version.replace"
+          ]
+        }
+      ],
+      "created": "2026-12-17T11:46:55.030838+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/python-semver/python-semver/issues/426 Preserve the subclass when replacing version fields",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "5c430bc5c1b8f9d9dea44343ec784554c992aa4613827fada5ad446c544b6930",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary\nassert <class 'semver.version.Version'> is Sub\n +  where <class 'semver.version.Version'> = type(Version(major=2, minor=2, patch=3, prerelease=None, build=None))\n +    where Version(major=2, minor=2, patch=3, prerelease=None, build=None) = replace(major=2)\n +      where replace = Sub(major=1, minor=2, patch=3, prerelease=None, build=None).replace\n +        where Sub(major=1, minor=2, patch=3, prerelease=None, build=None) = Sub(1, 2, 3)",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "test_proof.py::test_Primary",
+          "node": "test_proof.py::test_Primary",
+          "role": "primary",
+          "rule": "type(Sub(1,2,3).replace(major=2)) is Sub"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent\nassert <class 'semver.version.Version'> is Sub\n +  where <class 'semver.version.Version'> = type(Version(major=2, minor=3, patch=5, prerelease=None, build=None))\n +    where Version(major=2, minor=3, patch=5, prerelease=None, build=None) = replace(patch=5)\n +      where replace = Sub(major=2, minor=3, patch=4, prerelease=None, build=None).replace\n +        where Sub(major=2, minor=3, patch=4, prerelease=None, build=None) = Sub(2, 3, 4)",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "test_proof.py::test_Adjacent",
+          "node": "test_proof.py::test_Adjacent",
+          "role": "companion",
+          "rule": "type(Sub(2,3,4).replace(patch=5)) is Sub"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "control",
+          "input": "test_proof.py::test_Control",
+          "node": "test_proof.py::test_Control",
+          "role": "control",
+          "rule": "V(1,2,3).replace(minor=4)==V(1,4,3)"
+        }
+      ],
+      "run_id": "rv_4df65734708b4e5b",
+      "schema": "reprova.result.v1",
+      "seal": "fa8a57dc2a20f63d0679fcdd9aa563521577e8f1f387ca74042942107c1165e2",
+      "timing": {
+        "base_seconds": 11.313,
+        "comparison_seconds": 9.734
+      }
+    },
+    "expanded": {
+      "attempts": 3,
+      "backend": {
+        "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+        "kind": "docker",
+        "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+      },
+      "base": "snapshot",
+      "case": "python-426-pair",
+      "changes": [
+        {
+          "added": [],
+          "file": "src/semver/version.py",
+          "possible_renames": {},
+          "ranges": {
+            "Version": {
+              "base": [
+                61,
+                738
+              ],
+              "candidate": [
+                61,
+                738
+              ]
+            },
+            "Version.replace": {
+              "base": [
+                656,
+                680
+              ],
+              "candidate": [
+                656,
+                680
+              ]
+            }
+          },
+          "references": [
+            "src/semver/__about__.py",
+            "src/semver/__init__.py",
+            "src/semver/_deprecated.py",
+            "src/semver/_types.py",
+            "src/semver/cli.py",
+            "test_proof.py"
+          ],
+          "removed": [],
+          "symbols": [
+            "Version",
+            "Version.replace"
+          ]
+        }
+      ],
+      "created": "2026-12-17T11:56:32.754189+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/python-semver/python-semver/issues/426 Preserve the subclass when replacing version fields",
+      "label": "expanded",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "5c430bc5c1b8f9d9dea44343ec784554c992aa4613827fada5ad446c544b6930",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary\nassert <class 'semver.version.Version'> is Sub\n +  where <class 'semver.version.Version'> = type(Version(major=2, minor=2, patch=3, prerelease=None, build=None))\n +    where Version(major=2, minor=2, patch=3, prerelease=None, build=None) = replace(major=2)\n +      where replace = Sub(major=1, minor=2, patch=3, prerelease=None, build=None).replace\n +        where Sub(major=1, minor=2, patch=3, prerelease=None, build=None) = Sub(1, 2, 3)",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "test_proof.py::test_Primary",
+          "node": "test_proof.py::test_Primary",
+          "role": "primary",
+          "rule": "type(Sub(1,2,3).replace(major=2)) is Sub"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent\nassert (<class 'semver.version.Version'> is Sub)\n +  where <class 'semver.version.Version'> = type(Version(major=2, minor=3, patch=5, prerelease=None, build=None))\n +    where Version(major=2, minor=3, patch=5, prerelease=None, build=None) = replace(patch=5)\n +      where replace = Sub(major=2, minor=3, patch=4, prerelease=None, build=None).replace\n +        where Sub(major=2, minor=3, patch=4, prerelease=None, build=None) = Sub(2, 3, 4)",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "test_proof.py::test_Adjacent",
+          "node": "test_proof.py::test_Adjacent",
+          "role": "companion",
+          "rule": "type(Sub(2,3,4).replace(patch=5)) is Sub and Sub(2,3,4).replace(patch=5).patch==5"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "control",
+          "input": "test_proof.py::test_Control",
+          "node": "test_proof.py::test_Control",
+          "role": "control",
+          "rule": "V(1,2,3).replace(minor=4)==V(1,4,3)"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "preserve",
+          "input": "test_proof.py::test_Preserve",
+          "node": "test_proof.py::test_Preserve",
+          "role": "preserve",
+          "rule": "V(1,2,3).replace(patch=5)==V(1,2,5)"
+        }
+      ],
+      "run_id": "rv_68d3d89fdb0642f1",
+      "schema": "reprova.result.v1",
+      "seal": "314cfbdb9db46c39a5b08af8586e498d581366ff448310b8dc7a679b3b1dcc10",
+      "timing": {
+        "base_seconds": 22.609,
+        "comparison_seconds": 16.954
+      }
+    },
+    "challenge": {
+      "attempts": 3,
+      "backend": {
+        "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+        "kind": "docker",
+        "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+      },
+      "base": "snapshot",
+      "case": "python-426-pair",
+      "changes": [
+        {
+          "added": [],
+          "file": "src/semver/version.py",
+          "possible_renames": {},
+          "ranges": {
+            "Version": {
+              "base": [
+                61,
+                738
+              ],
+              "candidate": [
+                61,
+                739
+              ]
+            },
+            "Version.replace": {
+              "base": [
+                656,
+                680
+              ],
+              "candidate": [
+                656,
+                681
+              ]
+            }
+          },
+          "references": [
+            "src/semver/__about__.py",
+            "src/semver/__init__.py",
+            "src/semver/_deprecated.py",
+            "src/semver/_types.py",
+            "src/semver/cli.py",
+            "test_proof.py"
+          ],
+          "removed": [],
+          "symbols": [
+            "Version",
+            "Version.replace"
+          ]
+        }
+      ],
+      "created": "2026-12-17T11:57:06.196111+00:00",
+      "decision": "CHANGES_REQUIRED",
+      "exit_code": 1,
+      "followup": false,
+      "issue": "https://github.com/python-semver/python-semver/issues/426 Preserve the subclass when replacing version fields",
+      "label": "challenge",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "d3ea0179a2e7f7c45e27b990db2d4f29e1b515cf6d2956c930b2077aaff732a3",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary\nassert <class 'semver.version.Version'> is Sub\n +  where <class 'semver.version.Version'> = type(Version(major=2, minor=2, patch=3, prerelease=None, build=None))\n +    where Version(major=2, minor=2, patch=3, prerelease=None, build=None) = replace(major=2)\n +      where replace = Sub(major=1, minor=2, patch=3, prerelease=None, build=None).replace\n +        where Sub(major=1, minor=2, patch=3, prerelease=None, build=None) = Sub(1, 2, 3)",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "test_proof.py::test_Primary",
+          "node": "test_proof.py::test_Primary",
+          "role": "primary",
+          "rule": "type(Sub(1,2,3).replace(major=2)) is Sub"
+        },
+        {
+          "actual": "contract Adjacent\nassert (<class 'test_proof.Sub'> is Sub and 4 == 5)\n +  where <class 'test_proof.Sub'> = type(Sub(major=2, minor=3, patch=4, prerelease=None, build=None))\n +    where Sub(major=2, minor=3, patch=4, prerelease=None, build=None) = replace(patch=5)\n +      where replace = Sub(major=2, minor=3, patch=4, prerelease=None, build=None).replace\n +        where Sub(major=2, minor=3, patch=4, prerelease=None, build=None) = Sub(2, 3, 4)\n +  and   4 = Sub(major=2, minor=3, patch=4, prerelease=None, build=None).patch\n +    where Sub(major=2, minor=3, patch=4, prerelease=None, build=None) =",
+          "base": "FAIL",
+          "before": "contract Adjacent\nassert (<class 'semver.version.Version'> is Sub)\n +  where <class 'semver.version.Version'> = type(Version(major=2, minor=3, patch=5, prerelease=None, build=None))\n +    where Version(major=2, minor=3, patch=5, prerelease=None, build=None) = replace(patch=5)\n +      where replace = Sub(major=2, minor=3, patch=4, prerelease=None, build=None).replace\n +        where Sub(major=2, minor=3, patch=4, prerelease=None, build=None) = Sub(2, 3, 4)",
+          "candidate": "FAIL",
+          "expected": "pytest assertion",
+          "finding": "PARTIAL_FIX",
+          "id": "adjacent",
+          "input": "test_proof.py::test_Adjacent",
+          "node": "test_proof.py::test_Adjacent",
+          "role": "companion",
+          "rule": "type(Sub(2,3,4).replace(patch=5)) is Sub and Sub(2,3,4).replace(patch=5).patch==5"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "control",
+          "input": "test_proof.py::test_Control",
+          "node": "test_proof.py::test_Control",
+          "role": "control",
+          "rule": "V(1,2,3).replace(minor=4)==V(1,4,3)"
+        },
+        {
+          "actual": "contract Preserve\nassert Version(major...e, build=None) == Version(major...e, build=None)\n  \n  Use -v to get more diff",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "FAIL",
+          "expected": "pytest assertion",
+          "finding": "REGRESSION",
+          "id": "preserve",
+          "input": "test_proof.py::test_Preserve",
+          "node": "test_proof.py::test_Preserve",
+          "role": "preserve",
+          "rule": "V(1,2,3).replace(patch=5)==V(1,2,5)"
+        }
+      ],
+      "run_id": "rv_bf3451958f884cac",
+      "schema": "reprova.result.v1",
+      "seal": "314cfbdb9db46c39a5b08af8586e498d581366ff448310b8dc7a679b3b1dcc10",
+      "timing": {
+        "base_seconds": 18.282,
+        "comparison_seconds": 14.937
+      }
+    }
+  },
+  {
+    "key": "python-484",
+    "language": "python",
+    "repo": "python-semver/python-semver",
+    "number": 484,
+    "rule": "Preserve undotted release candidate numbering",
+    "base": "f53d13d13814a180a464763d6363bacb8a9f6c7f",
+    "fix": "8c0a3f7d80b98962b9db2861a02a035af831b2ac",
+    "paths": [
+      "src/semver/version.py"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+        "kind": "docker",
+        "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+      },
+      "base": "snapshot",
+      "case": "python-484",
+      "changes": [
+        {
+          "added": [],
+          "file": "src/semver/version.py",
+          "possible_renames": {},
+          "ranges": {
+            "Version": {
+              "base": [
+                76,
+                827
+              ],
+              "candidate": [
+                76,
+                833
+              ]
+            },
+            "Version.next_version": {
+              "base": [
+                504,
+                546
+              ],
+              "candidate": [
+                504,
+                552
+              ]
+            }
+          },
+          "references": [
+            "src/semver/__about__.py",
+            "src/semver/__init__.py",
+            "src/semver/_deprecated.py",
+            "src/semver/_types.py",
+            "src/semver/cli.py",
+            "test_proof.py"
+          ],
+          "removed": [],
+          "symbols": [
+            "Version",
+            "Version.next_version"
+          ]
+        }
+      ],
+      "created": "2026-12-17T11:46:31.233515+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/python-semver/python-semver/issues/484 Preserve undotted release candidate numbering",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "f7939e4043cbcd8ba5c9f910b40bf8500e9b49d2c6d342ae77440563973ba99a",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary\nassert '0.1.2-rc.1' == '0.1.2-rc4'\n  \n  - 0.1.2-rc4\n  ?         ^\n  + 0.1.2-rc.1\n  ?         ^^",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "test_proof.py::test_Primary",
+          "node": "test_proof.py::test_Primary",
+          "role": "primary",
+          "rule": "str(V.parse('0.1.2-rc3').next_version('prerelease'))=='0.1.2-rc4'"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent\nassert '1.2.3-rc.1' == '1.2.3-rc10'\n  \n  - 1.2.3-rc10\n  ?          -\n  + 1.2.3-rc.1\n  ?         +",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "test_proof.py::test_Adjacent",
+          "node": "test_proof.py::test_Adjacent",
+          "role": "companion",
+          "rule": "str(V.parse('1.2.3-rc9').next_version('prerelease'))=='1.2.3-rc10'"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "control",
+          "input": "test_proof.py::test_Control",
+          "node": "test_proof.py::test_Control",
+          "role": "control",
+          "rule": "str(V.parse('0.1.2-rc.3').next_version('prerelease'))=='0.1.2-rc.4'"
+        }
+      ],
+      "run_id": "rv_2bc090bc8db645d2",
+      "schema": "reprova.result.v1",
+      "seal": "5b97c7c2737dd7bf889a1d26197bbe19e0af96e7b964e63c9e461e65f171767a",
+      "timing": {
+        "base_seconds": 11.141,
+        "comparison_seconds": 11.39
+      }
+    }
+  },
+  {
+    "key": "python-515",
+    "language": "python",
+    "repo": "python-semver/python-semver",
+    "number": 515,
+    "rule": "Equal prerelease identifiers must have equal hashes",
+    "base": "49a14e0872c877ae20fdcaa207a25975173ad14b",
+    "fix": "a4b7d337b1eb699ad4bad532a4b3fc68f8ec2408",
+    "paths": [
+      "src/semver/version.py"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+        "kind": "docker",
+        "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+      },
+      "base": "snapshot",
+      "case": "python-515",
+      "changes": [
+        {
+          "added": [
+            "Version._prerelease_key"
+          ],
+          "file": "src/semver/version.py",
+          "possible_renames": {},
+          "ranges": {
+            "Version": {
+              "base": [
+                91,
+                885
+              ],
+              "candidate": [
+                92,
+                896
+              ]
+            },
+            "Version.__hash__": {
+              "base": [
+                680,
+                681
+              ],
+              "candidate": [
+                684,
+                692
+              ]
+            },
+            "Version._nat_cmp": {
+              "base": [
+                202,
+                223
+              ],
+              "candidate": [
+                218,
+                227
+              ]
+            },
+            "Version._prerelease_key": {
+              "base": null,
+              "candidate": [
+                203,
+                215
+              ]
+            }
+          },
+          "references": [
+            "src/semver/__about__.py",
+            "src/semver/__init__.py",
+            "src/semver/_deprecated.py",
+            "src/semver/_types.py",
+            "src/semver/cli.py",
+            "test_proof.py"
+          ],
+          "removed": [],
+          "symbols": [
+            "Version",
+            "Version.__hash__",
+            "Version._nat_cmp",
+            "Version._prerelease_key"
+          ]
+        }
+      ],
+      "created": "2026-12-17T11:53:36.259611+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/python-semver/python-semver/issues/515 Equal prerelease identifiers must have equal hashes",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "d0a6de8cf0dafc36c3a431119ca38a64b93498850428ae985eff13d9227d62a9",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary\nassert False\n +  where False = same_hash(Version(major=1, minor=2, patch=3, prerelease='007', build=None), Version(major=1, minor=2, patch=3, prerelease='7', build=None))\n +    where Version(major=1, minor=2, patch=3, prerelease='007', build=None) = V(1, 2, 3, '007')\n +    and   Version(major=1, minor=2, patch=3, prerelease='7', build=None) = V(1, 2, 3, '7')",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "test_proof.py::test_Primary",
+          "node": "test_proof.py::test_Primary",
+          "role": "primary",
+          "rule": "same_hash(V(1,2,3,'007'),V(1,2,3,'7'))"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent\nassert False\n +  where False = same_hash(Version(major=1, minor=2, patch=3, prerelease='alpha.007.beta', build=None), Version(major=1, minor=2, patch=3, prerelease='alpha.7.beta', build=None))\n +    where Version(major=1, minor=2, patch=3, prerelease='alpha.007.beta', build=None) = V(1, 2, 3, 'alpha.007.beta')\n +    and   Version(major=1, minor=2, patch=3, prerelease='alpha.7.beta', build=None) = V(1, 2, 3, 'alpha.7.beta')",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "test_proof.py::test_Adjacent",
+          "node": "test_proof.py::test_Adjacent",
+          "role": "companion",
+          "rule": "same_hash(V(1,2,3,'alpha.007.beta'),V(1,2,3,'alpha.7.beta'))"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "control",
+          "input": "test_proof.py::test_Control",
+          "node": "test_proof.py::test_Control",
+          "role": "control",
+          "rule": "V(1,2,3,'007')==V(1,2,3,'7')"
+        }
+      ],
+      "run_id": "rv_8c3b50a29a4a4190",
+      "schema": "reprova.result.v1",
+      "seal": "ff0703df809c0ce1fef99729b44587672b4698a2820f4ba2b9a5b4aac80a462c",
+      "timing": {
+        "base_seconds": 29.531,
+        "comparison_seconds": 16.954
+      }
+    }
+  },
+  {
+    "key": "python-529",
+    "language": "python",
+    "repo": "python-semver/python-semver",
+    "number": 529,
+    "rule": "Slices containing missing version fields must raise IndexError",
+    "base": "72aba3e5f24239a1e7e6494d4a0845c59e33559e",
+    "fix": "011d37aced80bd24b6744717132b0126aa537967",
+    "paths": [
+      "src/semver/version.py"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+        "kind": "docker",
+        "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+      },
+      "base": "snapshot",
+      "case": "python-529",
+      "changes": [
+        {
+          "added": [],
+          "file": "src/semver/version.py",
+          "possible_renames": {},
+          "ranges": {
+            "Version": {
+              "base": [
+                93,
+                990
+              ],
+              "candidate": [
+                93,
+                988
+              ]
+            },
+            "Version.__getitem__": {
+              "base": [
+                702,
+                741
+              ],
+              "candidate": [
+                702,
+                739
+              ]
+            }
+          },
+          "references": [
+            "src/semver/__about__.py",
+            "src/semver/__init__.py",
+            "src/semver/_deprecated.py",
+            "src/semver/_types.py",
+            "src/semver/cli.py",
+            "test_proof.py"
+          ],
+          "removed": [],
+          "symbols": [
+            "Version",
+            "Version.__getitem__"
+          ]
+        }
+      ],
+      "created": "2026-12-17T11:49:18.537569+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/python-semver/python-semver/issues/529 Slices containing missing version fields must raise IndexError",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "910d61c5698775b3f79d3f8d175b194274270ea177c8292e0f65b38e13effcc2",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary\nassert False",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "test_proof.py::test_Primary",
+          "node": "test_proof.py::test_Primary",
+          "role": "primary",
+          "rule": "raises(IndexError,lambda: V(1,2,3)[:4])"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent\nassert False",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "test_proof.py::test_Adjacent",
+          "node": "test_proof.py::test_Adjacent",
+          "role": "companion",
+          "rule": "raises(IndexError,lambda: V(1,2,3,'rc')[:5])"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "control",
+          "input": "test_proof.py::test_Control",
+          "node": "test_proof.py::test_Control",
+          "role": "control",
+          "rule": "V(1,2,3)[:3]==(1,2,3)"
+        }
+      ],
+      "run_id": "rv_094d0641314f4e44",
+      "schema": "reprova.result.v1",
+      "seal": "69257c3a3a0672ee30c50ce2bde85ebba31404f3f06066402cb7fb1439c27d44",
+      "timing": {
+        "base_seconds": 24.734,
+        "comparison_seconds": 20.266
+      }
+    }
+  },
+  {
+    "key": "python-531",
+    "language": "python",
+    "repo": "python-semver/python-semver",
+    "number": 531,
+    "rule": "Reject negative fractional version components before truncation",
+    "base": "72734e6af3e0b30ce131e5e9147af342d7f9b462",
+    "fix": "0358e494c8ce847b5ca2864fd796ae81a7b499de",
+    "paths": [
+      "src/semver/version.py"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+        "kind": "docker",
+        "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+      },
+      "base": "snapshot",
+      "case": "python-531",
+      "changes": [
+        {
+          "added": [],
+          "file": "src/semver/version.py",
+          "possible_renames": {},
+          "ranges": {
+            "Version": {
+              "base": [
+                93,
+                938
+              ],
+              "candidate": [
+                93,
+                948
+              ]
+            },
+            "Version.__init__": {
+              "base": [
+                163,
+                215
+              ],
+              "candidate": [
+                163,
+                225
+              ]
+            }
+          },
+          "references": [
+            "src/semver/__about__.py",
+            "src/semver/__init__.py",
+            "src/semver/_deprecated.py",
+            "src/semver/_types.py",
+            "src/semver/cli.py",
+            "test_proof.py"
+          ],
+          "removed": [],
+          "symbols": [
+            "Version",
+            "Version.__init__"
+          ]
+        }
+      ],
+      "created": "2026-12-17T11:49:54.751689+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/python-semver/python-semver/issues/531 Reject negative fractional version components before truncation",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "395c285efc7f5a1410a0c02454f203ca431a642d931bc14109eb758631e4d577",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary\nassert False",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "test_proof.py::test_Primary",
+          "node": "test_proof.py::test_Primary",
+          "role": "primary",
+          "rule": "raises(ValueError,lambda: V(-0.5,2,3))"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent\nassert False",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "test_proof.py::test_Adjacent",
+          "node": "test_proof.py::test_Adjacent",
+          "role": "companion",
+          "rule": "raises(ValueError,lambda: V(1,2,-0.2))"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "pytest assertion",
+          "finding": null,
+          "id": "control",
+          "input": "test_proof.py::test_Control",
+          "node": "test_proof.py::test_Control",
+          "role": "control",
+          "rule": "V(1,2,0).patch==0"
+        }
+      ],
+      "run_id": "rv_3fe94f02bcf04d29",
+      "schema": "reprova.result.v1",
+      "seal": "31cba6c65a1a2e965e3a25710f5a29a6f6b54c06008da8a5dd991a79363f3d9c",
+      "timing": {
+        "base_seconds": 17.843,
+        "comparison_seconds": 16.516
+      }
+    }
+  },
+  {
+    "key": "typescript-3129",
+    "language": "typescript",
+    "repo": "date-fns/date-fns",
+    "number": 3129,
+    "rule": "Apply the selected rounding method exactly once",
+    "base": "d461c1966086702e4d84efa63e1c2e900cc196b9",
+    "fix": "b15fdacc4ec821edf51cc517a8648b953d9cb18f",
+    "paths": [
+      "src/roundToNearestMinutes/index.ts"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "typescript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "typescript-3129",
+      "changes": [
+        {
+          "file": "src/roundToNearestMinutes/index.ts",
+          "hunks": [
+            {
+              "base": null,
+              "candidate": [
+                1,
+                1
+              ]
+            },
+            {
+              "base": [
+                4,
+                4
+              ],
+              "candidate": null
+            },
+            {
+              "base": [
+                35,
+                35
+              ],
+              "candidate": [
+                35,
+                35
+              ]
+            },
+            {
+              "base": [
+                37,
+                37
+              ],
+              "candidate": null
+            },
+            {
+              "base": null,
+              "candidate": [
+                38,
+                47
+              ]
+            },
+            {
+              "base": [
+                49,
+                51
+              ],
+              "candidate": [
+                58,
+                66
+              ]
+            },
+            {
+              "base": [
+                53,
+                54
+              ],
+              "candidate": null
+            },
+            {
+              "base": [
+                56,
+                57
+              ],
+              "candidate": [
+                69,
+                70
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:54:17.806854+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/date-fns/date-fns/issues/3129 Apply the selected rounding method exactly once",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "f00e3fde14fc4901473b16e1499c6470d8ca2440f96af3d1468e36e178989412",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.ts::Primary",
+          "node": "proof.test.ts::Primary",
+          "role": "primary",
+          "rule": "op(new Date(2020,0,1,10,12),{nearestTo:15,roundingMethod:'floor'}).getMinutes()===0"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.ts::Adjacent",
+          "node": "proof.test.ts::Adjacent",
+          "role": "companion",
+          "rule": "op(new Date(2020,0,1,10,24),{nearestTo:15,roundingMethod:'ceil'}).getMinutes()===30"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.ts::Control",
+          "node": "proof.test.ts::Control",
+          "role": "control",
+          "rule": "op(new Date(2020,0,1,10,15),{nearestTo:15}).getMinutes()===15"
+        }
+      ],
+      "run_id": "rv_eaf87f2af618430e",
+      "schema": "reprova.result.v1",
+      "seal": "531bafe48832217d1f189d83c74d782c309e62869814bfad2231d09ed1d358f6",
+      "timing": {
+        "base_seconds": 33.391,
+        "comparison_seconds": 29.562
+      }
+    }
+  },
+  {
+    "key": "typescript-3614",
+    "language": "typescript",
+    "repo": "date-fns/date-fns",
+    "number": 3614,
+    "rule": "Compare interval endpoints in numeric order",
+    "base": "a49902e17c89f84642c30e52bc8d67d56dbe6afe",
+    "fix": "9ac551ce5c4f87b298c75cc961f50f9019b3f38b",
+    "paths": [
+      "src/areIntervalsOverlapping/index.ts"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "typescript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "typescript-3614",
+      "changes": [
+        {
+          "file": "src/areIntervalsOverlapping/index.ts",
+          "hunks": [
+            {
+              "base": [
+                74,
+                74
+              ],
+              "candidate": [
+                74,
+                74
+              ]
+            },
+            {
+              "base": [
+                78,
+                78
+              ],
+              "candidate": [
+                78,
+                78
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:51:00.914387+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/date-fns/date-fns/issues/3614 Compare interval endpoints in numeric order",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "18bbb24888957b83973ffc31fe1ebd4a1925800a6446f20d0d2ba6e9394b3207",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.ts::Primary",
+          "node": "proof.test.ts::Primary",
+          "role": "primary",
+          "rule": "op({start:7200000,end:10800000},{start:-1800000,end:9000000})"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.ts::Adjacent",
+          "node": "proof.test.ts::Adjacent",
+          "role": "companion",
+          "rule": "op({start:9,end:12},{start:8,end:11})"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.ts::Control",
+          "node": "proof.test.ts::Control",
+          "role": "control",
+          "rule": "!op({start:2,end:3},{start:5,end:6})"
+        }
+      ],
+      "run_id": "rv_f85e79d88fa449a9",
+      "schema": "reprova.result.v1",
+      "seal": "804b62fb67f92b632b2dcae119e824c704f23cd47f854ad0f668c5bd62141754",
+      "timing": {
+        "base_seconds": 30.687,
+        "comparison_seconds": 33.61
+      }
+    }
+  },
+  {
+    "key": "typescript-3623",
+    "language": "typescript",
+    "repo": "date-fns/date-fns",
+    "number": 3623,
+    "rule": "Order timestamps of different lengths numerically",
+    "base": "d1773c3b5469289750a70759ad5f7bee1f49ecc4",
+    "fix": "0d1a223993737dbefb98a668c8394f1b31743ced",
+    "paths": [
+      "src/isWithinInterval/index.ts"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "typescript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "typescript-3623",
+      "changes": [
+        {
+          "file": "src/isWithinInterval/index.ts",
+          "hunks": [
+            {
+              "base": [
+                53,
+                53
+              ],
+              "candidate": [
+                53,
+                53
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:51:50.976645+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/date-fns/date-fns/issues/3623 Order timestamps of different lengths numerically",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "a78b5daa4e79a6330c443dc17ef6afd046dc4e94f50bf50ef8a6ba65fc067b72",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.ts::Primary",
+          "node": "proof.test.ts::Primary",
+          "role": "primary",
+          "rule": "op(1702944000000,{start:999302400000,end:1703030400000})"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.ts::Adjacent",
+          "node": "proof.test.ts::Adjacent",
+          "role": "companion",
+          "rule": "op(10,{start:9,end:11})"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.ts::Control",
+          "node": "proof.test.ts::Control",
+          "role": "control",
+          "rule": "!op(7,{start:2,end:3})"
+        }
+      ],
+      "run_id": "rv_b2d3435a24f84645",
+      "schema": "reprova.result.v1",
+      "seal": "0867e933424c47d3cbc0cc3668e03fe419ce5f7cd536f71e90990fdbe1d12201",
+      "timing": {
+        "base_seconds": 21.875,
+        "comparison_seconds": 26.484
+      }
+    },
+    "expanded": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "typescript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "typescript-3623-pair",
+      "changes": [
+        {
+          "file": "src/isWithinInterval/index.ts",
+          "hunks": [
+            {
+              "base": [
+                53,
+                53
+              ],
+              "candidate": [
+                53,
+                53
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:59:45.647806+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/date-fns/date-fns/issues/3623 Order timestamps of different lengths numerically",
+      "label": "expanded",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "a78b5daa4e79a6330c443dc17ef6afd046dc4e94f50bf50ef8a6ba65fc067b72",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.ts::Primary",
+          "node": "proof.test.ts::Primary",
+          "role": "primary",
+          "rule": "op(1702944000000,{start:999302400000,end:1703030400000})"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.ts::Adjacent",
+          "node": "proof.test.ts::Adjacent",
+          "role": "companion",
+          "rule": "op(10,{start:9,end:11})"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.ts::Control",
+          "node": "proof.test.ts::Control",
+          "role": "control",
+          "rule": "!op(7,{start:2,end:3})"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "preserve",
+          "input": "proof.test.ts::Preserve",
+          "node": "proof.test.ts::Preserve",
+          "role": "preserve",
+          "rule": "op(4,{start:2,end:6})"
+        }
+      ],
+      "run_id": "rv_197b624aab954ddc",
+      "schema": "reprova.result.v1",
+      "seal": "9290354de47a87debec3dabfac2a47601406514fe84e5013a986111ba377b595",
+      "timing": {
+        "base_seconds": 11.187,
+        "comparison_seconds": 12.797
+      }
+    },
+    "challenge": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "typescript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "typescript-3623-pair",
+      "changes": [
+        {
+          "file": "src/isWithinInterval/index.ts",
+          "hunks": [
+            {
+              "base": [
+                53,
+                53
+              ],
+              "candidate": [
+                53,
+                53
+              ]
+            },
+            {
+              "base": [
+                55,
+                55
+              ],
+              "candidate": [
+                55,
+                55
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T12:00:14.606961+00:00",
+      "decision": "CHANGES_REQUIRED",
+      "exit_code": 1,
+      "followup": false,
+      "issue": "https://github.com/date-fns/date-fns/issues/3623 Order timestamps of different lengths numerically",
+      "label": "challenge",
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "b6924a310a4ec3aebecc6dd99ea6c40a46b34ba0169124e66f47aa6cbc9c2ec6",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.ts::Primary",
+          "node": "proof.test.ts::Primary",
+          "role": "primary",
+          "rule": "op(1702944000000,{start:999302400000,end:1703030400000})"
+        },
+        {
+          "actual": "contract Adjacent",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "FAIL",
+          "expected": "node assertion",
+          "finding": "PARTIAL_FIX",
+          "id": "adjacent",
+          "input": "proof.test.ts::Adjacent",
+          "node": "proof.test.ts::Adjacent",
+          "role": "companion",
+          "rule": "op(10,{start:9,end:11})"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.ts::Control",
+          "node": "proof.test.ts::Control",
+          "role": "control",
+          "rule": "!op(7,{start:2,end:3})"
+        },
+        {
+          "actual": "contract Preserve",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "FAIL",
+          "expected": "node assertion",
+          "finding": "REGRESSION",
+          "id": "preserve",
+          "input": "proof.test.ts::Preserve",
+          "node": "proof.test.ts::Preserve",
+          "role": "preserve",
+          "rule": "op(4,{start:2,end:6})"
+        }
+      ],
+      "run_id": "rv_373d41a8b1504c21",
+      "schema": "reprova.result.v1",
+      "seal": "9290354de47a87debec3dabfac2a47601406514fe84e5013a986111ba377b595",
+      "timing": {
+        "base_seconds": 13.11,
+        "comparison_seconds": 15.64
+      }
+    }
+  },
+  {
+    "key": "typescript-3730",
+    "language": "typescript",
+    "repo": "date-fns/date-fns",
+    "number": 3730,
+    "rule": "Respect the date subclass when computing today",
+    "base": "689210d522d1c05bd9fd6eff4617424dd6f4831a",
+    "fix": "b1a5eb5d76edcae59be2d502ac66c255198dbdeb",
+    "paths": [
+      "src/isToday/index.ts"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "typescript",
+        "worker": "e3d6e122e78942f0bd2ba040741c786ea40a3c38c452b78c88935a7d8b5a8af0"
+      },
+      "base": "snapshot",
+      "case": "typescript-3730",
+      "changes": [
+        {
+          "file": "src/isToday/index.ts",
+          "hunks": [
+            {
+              "base": null,
+              "candidate": [
+                1,
+                1
+              ]
+            },
+            {
+              "base": [
+                26,
+                26
+              ],
+              "candidate": [
+                27,
+                27
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T12:02:34.623019+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/date-fns/date-fns/issues/3730 Respect the date subclass when computing today",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "b62a2a85d7ec8503ad030f1a57601948e04d943f77bb41849f87697530d4bd0a",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.ts::Primary",
+          "node": "proof.test.ts::Primary",
+          "role": "primary",
+          "rule": "op(new PlusTwo(Date.now()))"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.ts::Adjacent",
+          "node": "proof.test.ts::Adjacent",
+          "role": "companion",
+          "rule": "op(new PlusTwo(Date.now()-3600000))"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.ts::Control",
+          "node": "proof.test.ts::Control",
+          "role": "control",
+          "rule": "op(new Date(Date.now()))"
+        }
+      ],
+      "run_id": "rv_335b7b4bdd564e3f",
+      "schema": "reprova.result.v1",
+      "seal": "2cccb9e0e7d724e94c756bb007dc3769a2fabbf6857d8bec40096bb6486209df",
+      "timing": {
+        "base_seconds": 30.5,
+        "comparison_seconds": 31.219
+      }
+    }
+  },
+  {
+    "key": "typescript-3885",
+    "language": "typescript",
+    "repo": "date-fns/date-fns",
+    "number": 3885,
+    "rule": "Construct dates with a null reference without throwing",
+    "base": "bd87ef5848ebb93c5b3e2f6fc2f7e10b4e72041a",
+    "fix": "0121164052a65667ef31c0285a48afb8064dfe8b",
+    "paths": [
+      "src/constructFrom/index.ts"
+    ],
+    "run": {
+      "attempts": 3,
+      "backend": {
+        "framework": "node",
+        "image": "sha256:13e50b68044d3ee956b467012b9503d25197937a9d815d87c9700944fba11778",
+        "kind": "docker",
+        "language": "typescript",
+        "worker": "379f8cbb1d38f614617e059aa08fa6a1a03833b6fa710a435c804d7d8339b46f"
+      },
+      "base": "snapshot",
+      "case": "typescript-3885",
+      "changes": [
+        {
+          "file": "src/constructFrom/index.ts",
+          "hunks": [
+            {
+              "base": [
+                53,
+                53
+              ],
+              "candidate": [
+                53,
+                53
+              ]
+            }
+          ],
+          "symbols": []
+        }
+      ],
+      "created": "2026-12-17T11:53:12.579122+00:00",
+      "decision": "VERIFIED_FOR_SCOPE",
+      "exit_code": 0,
+      "followup": false,
+      "issue": "https://github.com/date-fns/date-fns/issues/3885 Construct dates with a null reference without throwing",
+      "label": null,
+      "origin": "supplied contract",
+      "parent": null,
+      "patch": "458de05148f71700d8776148aea28cffab022452fb0c2e0271d9ff944cc7f0e4",
+      "reductions": [],
+      "reproduction": "REPRODUCED",
+      "rows": [
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Primary",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "primary",
+          "input": "proof.test.ts::Primary",
+          "node": "proof.test.ts::Primary",
+          "role": "primary",
+          "rule": "valid(1635244800000)"
+        },
+        {
+          "actual": "passed",
+          "base": "FAIL",
+          "before": "contract Adjacent",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "adjacent",
+          "input": "proof.test.ts::Adjacent",
+          "node": "proof.test.ts::Adjacent",
+          "role": "companion",
+          "rule": "valid(0)"
+        },
+        {
+          "actual": "passed",
+          "base": "PASS",
+          "before": "passed",
+          "candidate": "PASS",
+          "expected": "node assertion",
+          "finding": null,
+          "id": "control",
+          "input": "proof.test.ts::Control",
+          "node": "proof.test.ts::Control",
+          "role": "control",
+          "rule": "+op(new Date(1),2)===2"
+        }
+      ],
+      "run_id": "rv_60a5fd72c3644259",
+      "schema": "reprova.result.v1",
+      "seal": "1e817303ee1cc8f7d190cd54db848a9b3972bbbd03953d5c938e445eea60ab68",
+      "timing": {
+        "base_seconds": 38.156,
+        "comparison_seconds": 40.406
+      }
+    }
+  }
+]
