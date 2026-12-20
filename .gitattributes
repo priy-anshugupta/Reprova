@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.diff text eol=lf
+*.html text eol=lf
+*.png binary
+*.pdf binary
