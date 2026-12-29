@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 
 from reprova import engine
+from reprova.challenge import challenge
 from reprova.demo import fixture
 from reprova.trees import materialize
 
@@ -15,13 +16,14 @@ EXPECTED = {
         "correct": {},
         "alternative": {},
         "first-only": {"distinct": "REGRESSION", "separated": "PARTIAL_FIX"},
+        "first-code": {"repeat_1": "PARTIAL_FIX"},
         "adjacent": {"separated": "PARTIAL_FIX"},
-        "unfixed": {"duplicate": "STILL_FAILING"},
+        "unfixed": {"duplicate": "STILL_FAILING", "separated": "RULE_VIOLATION"},
     },
     "defaults": {
         "correct": {},
         "reset": {"seeded": "PARTIAL_FIX"},
-        "shallow": {"empty": "STILL_FAILING"},
+        "shallow": {"empty": "STILL_FAILING", "seeded": "RULE_VIOLATION"},
     },
 }
 
@@ -29,11 +31,16 @@ EXPECTED = {
 def release(local):
     results = []
     for name, labels in EXPECTED.items():
-        case, files, variants = fixture(name)
+        baseline, files, variants = fixture(name)
         assert variants.keys() == labels.keys()
         with tempfile.TemporaryDirectory() as tmp:
             materialize(Path(tmp), files)
             for variant, expected in labels.items():
+                case = (
+                    challenge(baseline, "distinct", "repeat", 1)
+                    if variant == "first-code"
+                    else baseline
+                )
                 start = time.monotonic()
                 row = dict(case=name, change=variant, passed=False, expected=expected)
                 try:
@@ -52,9 +59,7 @@ def release(local):
                         )
                         row["replay"] = replay["run_id"]
                     wanted = "CHANGES_REQUIRED" if expected else "VERIFIED_FOR_SCOPE"
-                    row["passed"] = (
-                        result["decision"] == wanted and expected.items() <= findings.items()
-                    )
+                    row["passed"] = result["decision"] == wanted and expected == findings
                 except Exception as exc:
                     row["error"] = type(exc).__name__
                 row["seconds"] = round(time.monotonic() - start, 2)

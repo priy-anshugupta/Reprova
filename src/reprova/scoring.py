@@ -3,6 +3,44 @@
 from .domain import canonical
 
 
+def limitations(case, rows, scope):
+    """Describe gaps in the evidence without treating them as proven failures."""
+    notes = []
+    if not case.preservation:
+        primary = next(c for c in case.checks if c.role == "primary")
+        if not any(
+            c.role == "companion"
+            and (
+                c.node
+                or primary.node
+                or canonical([c.call, c.args, c.kwargs])
+                != canonical([primary.call, primary.args, primary.kwargs])
+            )
+            for c in case.checks
+        ):
+            notes.append(
+                "No distinct companion example tested the fix beyond the reported symptom. Add one before relying on broader coverage."
+            )
+    if any("FLAKY" in (r["base"], r["candidate"]) for r in rows):
+        notes.append(
+            "Trial results varied. Check shared state, order dependence and sources of randomness."
+        )
+    if scope:
+        changed = {p["path"] for p in scope["paths"] if p["role"] == "author-test"}
+        if changed:
+            notes.append(
+                "Changed author tests are outside the independent verdict. Check their separate results and project CI."
+            )
+        if scope.get("author_error") or any(
+            row["outcome"] not in ("ASSERTION_NOW_PASSES", "PASSES_BOTH")
+            for row in scope.get("author", [])
+        ):
+            notes.append(
+                "At least one requested author test failed or was inconclusive. Investigate it before merging."
+            )
+    return notes
+
+
 def score(case, base, after, base_runs, candidate_runs=None):
     primary = next((c for c in case.checks if c.role == "primary"), None)
     broken = any(

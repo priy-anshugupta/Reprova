@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import tempfile
+from io import BytesIO
 from pathlib import Path
 
 from .domain import GENERATED, Blocked, Case, digest, safe
@@ -17,6 +18,7 @@ def git(where: Path, *args, data=None):
         GIT_CONFIG_NOSYSTEM="1",
         GIT_CONFIG_GLOBAL=os.devnull,
         GIT_TERMINAL_PROMPT="0",
+        GIT_NO_REPLACE_OBJECTS="1",
         GIT_CEILING_DIRECTORIES=str(where.resolve().parent),
     )
     proc = subprocess.run(
@@ -32,54 +34,101 @@ def git(where: Path, *args, data=None):
     return proc.stdout
 
 
-def snapshot(case: Case, where: Path):
-    root = where.resolve(strict=True)
-    files = {}
-    size = 0
-    for name in case.files:
-        if name.lower() == GENERATED:
-            raise ValueError(f"{GENERATED} is reserved")
-        if case.base_sha == "snapshot":
-            p = root / name
-            if p.resolve(strict=True) != p or not p.is_file() or p.stat().st_size > 2_000_000:
-                raise Blocked(f"Invalid file or link: {name}")
-            raw = p.read_bytes()
-        else:
-            entry = git(root, "ls-tree", case.base_sha, "--", name)
-            if not entry.startswith((b"100644 blob ", b"100755 blob ")):
+FILE_LIMIT = 2_000_000
+TREE_LIMIT = 32_000_000
+
+
+def _path_batches(names):
+    # Keep even Windows command lines below the OS limit.
+    batch = []
+    used = 0
+    for name in names:
+        cost = len(name.encode()) + 1
+        if cost > 16000:
+            raise Blocked("Tracked path exceeds the argument budget")
+        if used + cost > 16000:
+            yield batch
+            used, batch = 0, []
+        used += cost
+        batch.append(name)
+    if batch:
+        yield batch
+
+
+def _tracked_files(root, revision, names, file_limit, tree_limit):
+    """Validate the complete mode and size inventory before reading any file contents."""
+    inventory = {}
+    total = 0
+    for batch in _path_batches(names):
+        records = git(root, "ls-tree", "-lz", revision, "--", *batch)
+        for entry in records.split(b"\0"):
+            if not entry:
+                continue
+            meta, path = entry.split(b"\t", 1)
+            mode, kind, oid, length = meta.split()
+            name = path.decode()
+            if mode not in (b"100644", b"100755") or kind != b"blob":
                 raise Blocked(f"Not a regular tracked file: {name}")
-            raw = git(root, "cat-file", "blob", f"{case.base_sha}:{name}")
-        size += len(raw)
-        if len(raw) > 2_000_000 or size > 32_000_000:
-            raise Blocked("Case exceeds the file budget")
+            size = int(length)
+            total += size
+            if size > file_limit or total > tree_limit:
+                raise Blocked("Case exceeds the file budget")
+            inventory[name] = oid, size
+    if set(inventory) != set(names):
+        missing = sorted(set(names) - set(inventory))
+        raise Blocked("Tracked inventory mismatch. Missing: " + ", ".join(missing[:5]))
+    request = b"".join(inventory[name][0] + b"\n" for name in names)
+    stream = BytesIO(git(root, "cat-file", "--batch", data=request))
+    files = {}
+    for name in names:
+        oid, size = inventory[name]
+        if stream.readline().split() != [oid, b"blob", str(size).encode()]:
+            raise Blocked(f"Unexpected Git object for {name}")
+        raw = stream.read(size)
+        if len(raw) != size or stream.read(1) != b"\n":
+            raise Blocked(f"Incomplete Git object for {name}")
         files[name] = raw
+    if stream.read(1):
+        raise Blocked("Unexpected trailing Git data")
     return files
 
 
-def revision_diff(case: Case, repo: Path, head: str, pr: str | None = None):
+def read_files(where, revision, names, *, file_limit=FILE_LIMIT, tree_limit=TREE_LIMIT):
+    root = where.resolve(strict=True)
+    if not names or len(set(names)) != len(names):
+        raise ValueError("Expected a nonempty, unique list of source paths")
+    if any(safe(name).lower() == GENERATED for name in names):
+        raise ValueError(f"{GENERATED} is reserved")
+    if revision != "snapshot":
+        if not re.fullmatch("[0-9a-f]{40}", revision):
+            raise ValueError("Use a full commit ID for tracked files")
+        return _tracked_files(root, revision, names, file_limit, tree_limit)
+    files = {}
+    remaining = tree_limit
+    for name in names:
+        p = root / name
+        if p.resolve(strict=True) != p or not p.is_file():
+            raise Blocked(f"Invalid file or link: {name}")
+        limit = min(remaining, file_limit)
+        with p.open("rb") as stream:
+            raw = stream.read(limit + 1)
+        if len(raw) > limit:
+            raise Blocked("Case exceeds the file budget")
+        files[name] = raw
+        remaining -= len(raw)
+    return files
+
+
+def snapshot(case: Case, where: Path):
+    return read_files(where, case.base_sha, case.files)
+
+
+def revision_diff(case: Case, repo: Path, head: str):
     """Read commits already in the operator's checkout. Never fetch or switch branches."""
     base = case.base_sha
     if base == "snapshot" or not re.fullmatch("[0-9a-f]{40}", head) or head == base:
         raise ValueError("Commit review needs a pinned base_sha and distinct full --head SHA")
     repo = repo.resolve()
-    if pr:
-        import httpx
-
-        match = re.fullmatch(r"([A-Za-z0-9_-]+/[A-Za-z0-9_.-]+)#([1-9][0-9]*)", pr)
-        if not match or ".." in pr:
-            raise ValueError("Expected --pr owner/repository#number")
-        owner_repo, number = match.groups()
-        meta = (
-            httpx.get(f"https://api.github.com/repos/{owner_repo}/pulls/{number}", timeout=20)
-            .raise_for_status()
-            .json()
-        )
-        target = meta["base"]["sha"]
-        if meta["head"]["sha"] != head or not re.fullmatch("[0-9a-f]{40}", target):
-            raise Blocked("PR has moved. Review the new head first.")
-        ancestor = git(repo, "merge-base", "--all", target, head).decode().splitlines()
-        if ancestor != [base]:
-            raise Blocked("PR merge base differs from the case")
     return git(
         repo,
         "diff",

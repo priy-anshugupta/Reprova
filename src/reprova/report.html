@@ -24,16 +24,37 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:1
 <section class="hero"><label>{{r.case}} / {{'Patch review' if r.patch else 'Bug reproduction'}}</label>
 <h1>{{ r.decision.replace('_',' ').capitalize() }}</h1>
 {% if r.get('followup') %}<p>Follow-up review · separate from the original comparison · parent {{r.parent}}</p>{% endif %}<p>{{r.issue}}</p>
-<small>{{r.backend.kind}} · {{r.backend.get("language", "python")}} / {{r.backend.get("framework", "pytest")}} · {{r.attempts}} runs per revision · {{r.reproduction.replace('_',' ').lower()}} · {{r.origin}}</small></section>
+<small>{{r.backend.kind}} · {{r.backend.get("language", "python")}} / {{r.backend.get("framework", "pytest")}} · {{r.attempts}} runs per revision · {{r.reproduction.replace('_',' ').lower()}} · {{r.origin}}</small>
+{% if 'reverse' in r.get('order', []) %}<p>Trial 2 requests checks in reverse order to detect shared state. All three trials must agree for verification.</p>{% endif %}
+</section>
+{% if r.get("limitations") %}<section class="issue"><h2>Review before relying on this result</h2>
+{% for note in r.limitations %}<p>{{note}}</p>{% endfor %}</section>{% endif %}
+{% if r.get('review') %}<section>
+<h2>Scoped production review</h2><p>Only declared production changes affect this verdict. The comparison excludes head tests and documentation.</p>
+<small>{{r.review.base}} → {{r.review.head}}</small>
+<div class="scroll"><table><thead><tr><th>Change</th><th>File</th><th>Scope</th></tr></thead><tbody>
+{% for path in r.review.paths %}<tr><td>{{path.status}}</td><td><code>{{path.path}}</code></td><td>{{path.role}}</td></tr>{% endfor %}
+</tbody></table></div>
+{% if r.review.get('author') %}<h3>Separate run of selected author tests</h3>
+{% for a in r.review.author %}<p><code>{{a.node}}</code><br>{{a.base}} → {{a.candidate}} · {{a.outcome.replace('_',' ').lower()}}</p>{% endfor %}
+{% elif r.review.get('author_error') %}<p>Author tests inconclusive · {{r.review.author_error}}</p>
+{% else %}<p>Author tests were not run.</p>{% endif %}
+<details><summary>Full diff identity and commit inventory</summary><pre>{{r.review|tojson(indent=2)}}</pre></details></section>{% endif %}
 {% for item in r.get('reductions',[]) %}<section>
 <label>{{item.finding.replace('_',' ')}} / Smallest tested subsequence of {{item.original}}</label>
 <h2><code>{{item.input|tojson}}</code></h2>
 <p>Check {{item.smallest}}. {% if item.all_shorter_passed %}All shorter subsequences passed on the candidate.{% else %}Shorter subsequences may be failing or untested.{% endif %}</p></section>{% endfor %}
-{% for row in r.rows if row.finding %}<section class="issue">
+{% for group in findings %}{% set row=group.example %}<section class="issue">
 <label>{{ row.finding.replace('_',' ') }} / {{row.id}}</label><h2>{{row.rule}}</h2>
+{% if row.finding=='PARTIAL_FIX' %}<p>The reported example passes now. This related requirement still fails on both versions.</p>
+{% elif row.finding=='REGRESSION' %}<p>This behavior passed on the original and failed on the proposed change.</p>{% endif %}
+{% if group.count>1 %}<p>Showing one of {{group.count}} failures for this rule. All inputs appear below.</p>{% endif %}
 <p>Input <code>{{row.input|tojson}}</code></p>
 <div class="values">{% for name,value in [('Expected',row.expected),('Original',row.before),('Proposed',row.actual)] %}
-<div><label>{{name}}</label><code>{{value|tojson}}</code></div>{% endfor %}</div></section>{% endfor %}
+<div><label>{{name}}</label><code>{{value|tojson}}</code></div>{% endfor %}</div>
+{% if row.input is string %}<p>Existing test · <code>{{row.input}}</code></p>
+{% elif r.backend.get('language','python')=='python' %}<details><summary>Keep this regression test</summary><pre>reprova export-test {{r.run_id}} --check {{row.id}} --out test_{{row.id}}.py</pre></details>{% endif %}
+</section>{% endfor %}
 <section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th>{% if r.patch %}<th>Proposed</th>{% endif %}</tr></thead>
 <tbody>{% for row in r.rows %}<tr><td>{{row.rule}}<small>{{row.role}} / {{row.id}}</small></td><td><code class="{{row.base}}">{{row.base}}</code></td>
 {% if r.patch %}<td><code class="{{row.candidate}}">{{row.candidate}}</code></td>{% endif %}</tr>{% endfor %}</tbody></table></div></section>

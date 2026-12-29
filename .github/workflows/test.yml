@@ -1,5 +1,5 @@
 name: Reprova checks
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -53,10 +53,14 @@ jobs:
       - run: |
           export PATH="$HOME/.local/bin:$PATH"
           uv sync --locked
-          uv run ruff check src tests benchmarks
-          uv run ruff format --check src tests benchmarks
+          uv run ruff check src tests benchmarks scripts
+          uv run ruff format --check src tests benchmarks scripts
           uv run pytest -q
           docker build -t reprova-runner:local runner
-          REPROVA_TEST_DOCKER=1 REPROVA_TEST_MCP=1 uv run --locked --all-extras pytest -q tests/test_ci.py tests/test_mcp_stdio.py tests/test_local_api.py tests/test_phase_one.py::test_import_preflight
+          REPROVA_TEST_DOCKER=1 REPROVA_TEST_MCP=1 uv run --locked --all-extras pytest -q tests/test_ci.py tests/test_mcp_stdio.py tests/test_local_api.py tests/test_phase_one.py::test_import_preflight tests/test_upgrade.py::test_mixed_docker tests/test_package.py
+          uv build
+          uv venv --python 3.12 "$RUNNER_TEMP/check"
+          uv pip install --python "$RUNNER_TEMP/check/bin/python" dist/*.whl
+          "$RUNNER_TEMP/check/bin/python" -I scripts/check_package.py
           uv run reprova demo --change correct
           uv run reprova demo --change adjacent || test $? -eq 1

@@ -143,6 +143,9 @@ def analyze(assignments):
             correct_rejection=metric(good, rejected),
             incorrect_acceptance=metric(bad, accepted),
             detection=metric(bad, lambda r: rejected(r) and r["relevant"]),
+            confirmed_detection=metric(
+                bad, lambda r: rejected(r) and r["relevant"] and r["replayed"]
+            ),
             unconfirmed_rejections=metric(bad, lambda r: rejected(r) and not r["relevant"]),
             abstained_correct=metric(good, abstained),
             abstained_incorrect=metric(bad, abstained),

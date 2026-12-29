@@ -9,7 +9,9 @@ import subprocess
 import tempfile
 import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from contextvars import copy_context
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -18,7 +20,7 @@ from jinja2 import Environment, StrictUndefined
 from .domain import GENERATED, Blocked, Case, canonical, compile_checks, digest
 from .properties import reductions
 from .runner import runtime, summarize, trial
-from .scoring import score
+from .scoring import limitations, score
 from .trees import apply, hashes, impact, snapshot
 
 
@@ -96,9 +98,11 @@ def verify_manifest(folder, expected=None):
 
 
 def render(result):
+    from .evidence import groups
+
     tpl = Path(__file__).with_name("report.html").read_text(encoding="utf8")
     env = Environment(autoescape=True, undefined=StrictUndefined)
-    return env.from_string(tpl).render(r=result)
+    return env.from_string(tpl).render(r=result, findings=groups(result["rows"]))
 
 
 def witness(check, status, attempts):
@@ -163,12 +167,16 @@ def prepare(case, files, local=False):
     contract = case.model_dump(exclude_unset=True)
     contract["repo_path"] = "."
     seal = dict(
+        protocol="reprova.comparison.v2",
         case=contract,
         source=hashes(files),
         backend=backend,
         nodes=nodes,
         test_hash=digest(generated),
         repeats=3,
+        order=["declared", "reverse", "declared"]
+        if case.language == "python"
+        else ["declared"] * 3,
     )
     return seal, generated
 
@@ -184,6 +192,8 @@ def run(
     progress=None,
     required_seal=None,
     followup_of=None,
+    review=None,
+    replay=False,
 ):
     run_id = "rv_" + uuid.uuid4().hex[:16]
     started = time.monotonic()
@@ -198,13 +208,27 @@ def run(
     if generated:
         base[case.adapter.generated] = generated
 
+    concurrency = os.environ.get("REPROVA_JOBS", "1")
+    if concurrency not in {"1", "2", "3"}:
+        raise ValueError("REPROVA_JOBS must be 1, 2 or 3")
+    jobs = int(concurrency) if backend["kind"] == "docker" and progress is None else 1
+
     def repeat(tree, offset):
-        attempts = []
-        for index in range(3):
+        def one(index):
             if progress:
                 progress(offset + index)
-            attempts.append(trial(case, tree, nodes, backend))
-        return attempts
+            order = seal["order"][index]
+            requested = dict(reversed(nodes.items())) if order == "reverse" else nodes
+            return trial(case, tree, requested, backend)
+
+        indices = range(seal["repeats"])
+        if jobs == 1:
+            return [one(i) for i in indices]
+        # Each worker gets its own snapshot and container. Join in trial order,
+        # and never open the candidate while a baseline trial is running.
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            futures = [pool.submit(copy_context().run, one, i) for i in indices]
+            return [future.result() for future in futures]
 
     original = repeat(base, 0)
     base_seconds = time.monotonic() - started
@@ -213,6 +237,7 @@ def run(
     changes = []
     updated = []
     change_hash = None
+    scope = None
     if patch is not None:
         if progress:
             progress(3)
@@ -222,6 +247,7 @@ def run(
             candidate = apply(base, raw, case.source)
             changes = impact(base, candidate)
             updated = repeat(candidate, 3)
+            scope = review() if review else None
         except (Blocked, OSError, ValueError, subprocess.SubprocessError) as exc:
             home().mkdir(parents=True, exist_ok=True)
             with (home() / (run_id + ".blocked.json")).open("xb") as stream:
@@ -272,19 +298,31 @@ def run(
         label=label,
         reproduction=reproduction,
         decision=decision,
+        limitations=limitations(case, rows, scope),
         exit_code=exit_code,
         rows=rows,
         changes=changes,
         reductions=reductions(case, rows) if updated else [],
         attempts=3,
+        protocol=seal["protocol"],
+        order=seal["order"],
         timing=dict(
+            parallel_trials=jobs,
             base_seconds=round(base_seconds, 3),
             comparison_seconds=round(time.monotonic() - started - base_seconds, 3),
         ),
-        origin="reviewed model proposal" if case.proposal else "supplied contract",
+        origin=f"reviewed {case.proposal_kind} proposal" if case.proposal else "supplied contract",
         parent=prior["run_id"] if prior else followup_of,
         followup=bool(followup_of or (prior and prior.get("followup"))),
     )
+    if scope:
+        result["review"] = scope
+    if replay:
+        for field in ("decision", "reproduction", "rows"):
+            if canonical(result[field]) != canonical(prior[field]):
+                raise Blocked(
+                    f"Replay disagrees with prior evidence ({field}). No new verdict saved."
+                )
     artifacts = {
         "seal.json": canonical(seal),
         "result.json": canonical(result),
@@ -313,20 +351,41 @@ def run(
     return result
 
 
-def rerun(folder, repo, patch, local, compare=False, label=None):
+def rerun(folder, repo, patch, local, compare=False, label=None, review=None):
     verify_manifest(folder)
     prior = json.loads((folder / "result.json").read_bytes())
     seal = json.loads((folder / "seal.json").read_bytes())
     if digest(canonical(seal)) != prior["seal"]:
         raise Blocked("Test seal mismatch")
+    if seal.get("protocol") != "reprova.comparison.v2":
+        raise Blocked(
+            "Older comparison protocol. Replay with the original Reprova version or start a fresh comparison."
+        )
     case = Case.model_validate(seal["case"])
     files = snapshot(case, repo)
     if not compare:
+        if patch is None and prior.get("review"):
+            from .review import plan, scoped
+
+            original = prior["review"]
+            current = plan(case, repo, original["head"])
+            if (
+                current["full_diff"] != original["full_diff"]
+                or current["paths"] != original["paths"]
+            ):
+                raise Blocked("Commit scope changed")
+            patch = scoped(case, repo, files, current)
         if (digest(patch) if patch is not None else None) != prior["patch"]:
             raise Blocked("Provide the exact original patch, if applicable")
     elif not patch:
         raise ValueError("Supply a patch")
-    result = run(case, files, local=local, patch=patch, prior=prior, label=label or prior["label"])
-    if not compare and any(result[k] != prior[k] for k in ("decision", "reproduction", "rows")):
-        raise Blocked(f"Replay disagrees with prior evidence. Inspect {result['run_id']}.")
-    return result
+    return run(
+        case,
+        files,
+        local=local,
+        patch=patch,
+        prior=prior,
+        label=label or prior["label"],
+        replay=not compare,
+        review=review,
+    )

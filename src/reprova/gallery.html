@@ -26,6 +26,14 @@ table{border-collapse:collapse;text-align:left;width:100%}td,th{border-bottom:1p
 {% for g in groups %}
 <article><small>{{'%02d'|format(loop.index)}} / {{g.case}} · {{g.checks}} checks</small>
 <h2>{{g.issue}}</h2>
+{% if g.differences %}
+{% set d=g.differences[0] %}
+<h3>{{g.differences|length}} checks distinguish these patches</h3>
+<p>{{d.rule}}</p><pre>{{d.input|tojson}} · expected {{d.expected|tojson}}</pre>
+<div class="scroll"><table><thead><tr><th>Patch</th><th>Outcome</th><th>Observed</th></tr></thead>
+<tbody>{% for item in d.results %}<tr><td>{{item.label or item.run}}</td><td>{{item.outcome}}</td><td><code>{{item.actual|tojson}}</code></td></tr>{% endfor %}</tbody></table></div>
+{% if g.differences|length > 1 %}<details><summary>All distinguishing inputs</summary><pre>{{g.differences|tojson(indent=2)}}</pre></details>{% endif %}
+{% elif g.review_count > 1 %}<p>No difference found among the comparable check outcomes. Inconclusive checks are excluded.</p>{% endif %}
 {% for r in g.runs %}
 <details><summary><b>{{r.label or r.run_id}}</b><span class="{{r.decision}}">{{r.decision.replace('_',' ').capitalize()}}</span>
 {% for row in r.rows if row.finding %}<span>{{row.finding.replace('_',' ').lower()}}</span>{% endfor %}</summary>

@@ -1,6 +1,5 @@
 """A fresh read-only Linux container per repeat, or explicitly trusted local test runs."""
 
-import json
 import os
 import re
 import subprocess
@@ -15,7 +14,7 @@ from pathlib import Path
 
 import pytest
 
-from .domain import GENERATED, Blocked, Case, canonical, digest
+from .domain import GENERATED, Blocked, Case, canonical, digest, parse_json
 from .trees import hashes, materialize
 
 WORKER = Path(__file__).with_name("_worker.py")
@@ -27,6 +26,10 @@ def worker_path(case):
 
 
 cancellation = ContextVar("cancellation", default=None)
+
+
+class MissingRunner(Blocked):
+    """Only an explicitly absent image may trigger setup."""
 
 
 def runtime(case: Case, local: bool):
@@ -54,11 +57,13 @@ def runtime(case: Case, local: bool):
         raise Blocked(
             "Cannot inspect the runner. Check the Docker engine, context and permissions."
         )
-    image = inspection.stdout.strip() if not inspection.returncode else ""
-    if not re.fullmatch("sha256:[a-f0-9]{64}", image):
-        raise Blocked(
-            f"Missing runner {case.runner_image}. Build the selected runtime image first."
+    if inspection.returncode:
+        raise MissingRunner(
+            f"Missing runner {case.runner_image}. Run reprova setup for bundled runners or prepare your custom image."
         )
+    image = inspection.stdout.strip()
+    if not re.fullmatch("sha256:[a-f0-9]{64}", image):
+        raise Blocked("Docker returned an invalid image identity.")
     result = dict(kind="docker", image=image, worker=worker)
     if case.language != "python":
         result.update(language=case.language, framework=case.test_framework)
@@ -180,7 +185,7 @@ def execute(folder: Path, backend, timeout):
 
 def parse_report(payload):
     try:
-        report = json.loads(payload)
+        report = parse_json(payload)
     except (ValueError, RecursionError) as exc:
         raise Blocked("Malformed worker JSON") from exc
     if (
@@ -191,8 +196,9 @@ def parse_report(payload):
         or not all(
             isinstance(event, dict)
             and isinstance(event.get("node"), str)
-            and isinstance(event.get("phase"), str)
-            and isinstance(event.get("outcome"), str)
+            and event.get("phase") in ("setup", "call", "teardown")
+            and event.get("outcome") in ("passed", "failed", "skipped", "xfail")
+            and (event["outcome"] != "passed" or not {"error", "exception"}.intersection(event))
             and isinstance(event.get("error", ""), str)
             and (event["outcome"] != "failed" or "error" in event)
             for event in report["events"]
@@ -264,6 +270,10 @@ def trial(case, files, nodes, backend):
         raise Blocked("Collection or import failure: " + str(result["errors"])[:700])
     if set(nodes.values()) != {r["node"] for r in records}:
         raise Blocked("Unexpected test inventory")
+    if case.language == "python" and [r["node"] for r in records if r["phase"] == "setup"] != list(
+        nodes.values()
+    ):
+        raise Blocked("pytest changed the requested test order or repeated a node")
     if bool(result["exit"]) != any(r.get("outcome") == "failed" for r in records):
         raise Blocked("Inconsistent test report")
     by_node = {name: [] for name in nodes.values()}

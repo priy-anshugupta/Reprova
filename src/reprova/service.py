@@ -241,7 +241,7 @@ def serve(registry):
     try:
         from mcp.server.fastmcp import FastMCP
     except ImportError:
-        raise Blocked("Install reprova[mcp] or run uv run --extra mcp reprova mcp") from None
+        raise Blocked("Install reprova-cli[mcp] or run uv run --extra mcp reprova mcp") from None
 
     service = Service(registry)
     server = FastMCP("Reprova")

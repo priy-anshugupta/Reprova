@@ -1,0 +1,6376 @@
+{
+  "metrics": {
+    "fixed": {
+      "caught": 5,
+      "pairs": 9,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0
+    },
+    "one": {
+      "caught": 6,
+      "pairs": 9,
+      "calls": 9,
+      "tokens": 2096,
+      "seconds": 78.92
+    },
+    "reconsider": {
+      "caught": 6,
+      "pairs": 9,
+      "calls": 18,
+      "tokens": 4381,
+      "seconds": 150.3
+    },
+    "two": {
+      "caught": 7,
+      "pairs": 9,
+      "calls": 18,
+      "tokens": 4210,
+      "seconds": 154.38
+    },
+    "reviewer_only": {
+      "caught": 5,
+      "pairs": 9,
+      "calls": 9,
+      "tokens": 2114,
+      "seconds": 75.45
+    },
+    "all": {
+      "caught": 9,
+      "pairs": 9,
+      "calls": 0,
+      "tokens": 0,
+      "seconds": 0
+    },
+    "random_expected": 5.333333333333333,
+    "wins": [
+      1408
+    ],
+    "losses": []
+  },
+  "cases": {
+    "1408": {
+      "repo": "more-itertools/more-itertools",
+      "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+      "head": "c9b1fa8abfb61cf209e8830b1826ad9c0b60850f",
+      "state": "open",
+      "title": "Fix seekable.relative_seek() after seeking past the end",
+      "issue": "Relative seeks after a seek beyond the end must start at the requested position, with negative positions clamped to zero.",
+      "original": {
+        "run_id": "rv_5a8fffc000814424",
+        "attempts": 3,
+        "seal": "108260a996768abfd3f7642c3676714da3c5a0956a336eff65991dda110779db",
+        "patch": "60011627f446e3b0f5fb7c610d663d077851e93fa8d6be5bb97514306fd68806",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                4,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "overshoot by one then rewind one"
+          },
+          {
+            "actual": [
+              1,
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1,
+              2
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                2,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "within bounds"
+          },
+          {
+            "actual": [
+              2
+            ],
+            "base": "FAIL",
+            "before": [
+              0,
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              2
+            ],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                10,
+                -8
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "far past end then rewind into data"
+          },
+          {
+            "actual": [
+              0,
+              1,
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              0,
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              0,
+              1,
+              2
+            ],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                5,
+                -20
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "rewind before the start"
+          },
+          {
+            "actual": [
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              2
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                3,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "seek exactly to end then rewind"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                5,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "advance while already beyond end"
+          },
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                5,
+                -2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "overshoot by two then rewind to end"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                6,
+                0
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "zero offset after overshoot"
+          }
+        ],
+        "seconds": 33.38,
+        "review": {
+          "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+          "full_diff": "85e25de0c91af6ac80b4948be80093560bb0f8a20eea7abcaa9fad7e2181f7e9",
+          "head": "c9b1fa8abfb61cf209e8830b1826ad9c0b60850f",
+          "paths": [
+            {
+              "after": "136a1817bae8452cfaf51a2de21ae9af00834497",
+              "before": "26cc4999e0216a5a10197f5668a4c36193b85d84",
+              "new_mode": "100755",
+              "old_mode": "100755",
+              "path": "more_itertools/more.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "467a66c5d8bdeb414ab19defd6ced106b38bc998",
+              "before": "8fa660b9551008baff9417e1c8984674319e88af",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_more.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": "more-itertools/more-itertools#1408",
+          "ready": true,
+          "target": "38a26e64cb4527d8130cc1c64bb182cd3841946e"
+        },
+        "live": true
+      },
+      "choices": {
+        "number": 1408,
+        "order": [
+          5,
+          0,
+          1,
+          3,
+          4,
+          2
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "AF",
+          "selected": [
+            5,
+            2
+          ],
+          "role": "investigator",
+          "seconds": 15.547,
+          "input_tokens": 235,
+          "output_tokens": 4,
+          "prompt_sha256": "50471d1f5589c319c48cf72c019e90a791befe363b5df96d4e2e1d72df20fd4c"
+        },
+        "reconsider": {
+          "letters": "AF",
+          "selected": [
+            5,
+            2
+          ],
+          "role": "investigator",
+          "seconds": 7.328,
+          "input_tokens": 256,
+          "output_tokens": 4,
+          "prompt_sha256": "a47bd284a3db56a668449ea7a888fbc4ed24358a168a4bf0b23e639640c71444"
+        },
+        "reviewer": {
+          "letters": "BE",
+          "selected": [
+            0,
+            4
+          ],
+          "role": "reviewer",
+          "seconds": 8.563,
+          "input_tokens": 237,
+          "output_tokens": 4,
+          "prompt_sha256": "a5cb56bcb7641769edf499d2955020bcbc4cfd3afe140efc17e4167e3082f946"
+        }
+      },
+      "selected": {
+        "fixed": [
+          5,
+          0
+        ],
+        "one": [
+          5,
+          2
+        ],
+        "reconsider": [
+          5,
+          2
+        ],
+        "two": [
+          5,
+          0
+        ],
+        "reviewer_only": [
+          0,
+          4
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_f6944424f75542a3",
+        "attempts": 3,
+        "seal": "108260a996768abfd3f7642c3676714da3c5a0956a336eff65991dda110779db",
+        "patch": "8ec40ec047de901925eb65d963a224fbd754ab2fc2cedc98fe0a3496ebda54cc",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                4,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "overshoot by one then rewind one"
+          },
+          {
+            "actual": [
+              1,
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1,
+              2
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                2,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "within bounds"
+          },
+          {
+            "actual": [
+              0,
+              1,
+              2
+            ],
+            "base": "FAIL",
+            "before": [
+              0,
+              1,
+              2
+            ],
+            "candidate": "FAIL",
+            "expected": [
+              2
+            ],
+            "finding": "PARTIAL_FIX",
+            "id": "option_0",
+            "input": {
+              "args": [
+                10,
+                -8
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "far past end then rewind into data"
+          },
+          {
+            "actual": [
+              0,
+              1,
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              0,
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              0,
+              1,
+              2
+            ],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                5,
+                -20
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "rewind before the start"
+          },
+          {
+            "actual": [
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              2
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                3,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "seek exactly to end then rewind"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                5,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "advance while already beyond end"
+          },
+          {
+            "actual": [
+              2
+            ],
+            "base": "FAIL",
+            "before": [
+              1,
+              2
+            ],
+            "candidate": "FAIL",
+            "expected": [],
+            "finding": "PARTIAL_FIX",
+            "id": "option_4",
+            "input": {
+              "args": [
+                5,
+                -2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "overshoot by two then rewind to end"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                6,
+                0
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "zero offset after overshoot"
+          }
+        ],
+        "seconds": 113.83,
+        "live": false
+      },
+      "exposing": [
+        0,
+        4
+      ],
+      "caught": {
+        "fixed": true,
+        "one": false,
+        "reconsider": false,
+        "two": true,
+        "reviewer_only": true,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "c9b1fa8abfb61cf209e8830b1826ad9c0b60850f",
+        "nodes": [
+          "tests/test_more.py::SeekableTest::test_relative_seek_past_end",
+          "tests/test_more.py::SeekableTest::test_relative_seek_past_end_with_maxlen"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "2258cba46499d2228f686ebfa86135f5fc9e742f09a613ac21a5202ae18401bd",
+          "patch": "60011627f446e3b0f5fb7c610d663d077851e93fa8d6be5bb97514306fd68806",
+          "total": 2
+        },
+        "repeats": 3,
+        "tests": "7c6947853d3e0e644dfce93b7d5d5b39d3f57bd1fc04a483e5ff52f12b6c0870",
+        "weak": {
+          "failures": {
+            "tests/test_more.py::SeekableTest::test_relative_seek_past_end": "AssertionError"
+          },
+          "inventory": "2258cba46499d2228f686ebfa86135f5fc9e742f09a613ac21a5202ae18401bd",
+          "patch": "8ec40ec047de901925eb65d963a224fbd754ab2fc2cedc98fe0a3496ebda54cc",
+          "total": 2
+        }
+      }
+    },
+    "1397": {
+      "repo": "more-itertools/more-itertools",
+      "base": "5427503d0d3e9d2cfe839c90942d9d1fe3ebc0e0",
+      "head": "cea041f4b00ce38323aefe26357ff60b8fec1111",
+      "state": "closed",
+      "title": "Fix running_mean(maxlen=1) losing values to cancellation and overflow",
+      "issue": "A running mean of window size one must return the individual values even across extreme changes of magnitude.",
+      "original": {
+        "run_id": "rv_d154c313b1c84906",
+        "attempts": 3,
+        "seal": "242055d9cdee7b2eb11296d40f7f4bda89922f8c03e3eba678c84fcee6cdc471",
+        "patch": "7cefcf7ac5589774e8786474dd32cf32f11f5b03075c47a7c51cb6ec55d0df37",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": [
+              1e+16,
+              1.0
+            ],
+            "base": "FAIL",
+            "before": [
+              1e+16,
+              0.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1e+16,
+              1.0
+            ],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                [
+                  1e+16,
+                  1.0
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "large to small"
+          },
+          {
+            "actual": [
+              2.0,
+              3.0
+            ],
+            "base": "PASS",
+            "before": [
+              2.0,
+              3.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              2.0,
+              3.0
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                [
+                  2,
+                  4
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary pair"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                [],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "empty stream"
+          },
+          {
+            "actual": [
+              -1e+16,
+              1.0
+            ],
+            "base": "FAIL",
+            "before": [
+              -1e+16,
+              0.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              -1e+16,
+              1.0
+            ],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                [
+                  -1e+16,
+                  1.0
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "negative large to positive small"
+          },
+          {
+            "actual": [
+              1e+308,
+              1e+308
+            ],
+            "base": "FAIL",
+            "before": [
+              1e+308,
+              "overflow"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1e+308,
+              1e+308
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                [
+                  1e+308,
+                  1e+308
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "two large positives can overflow"
+          },
+          {
+            "actual": [
+              7.0
+            ],
+            "base": "PASS",
+            "before": [
+              7.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              7.0
+            ],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                [
+                  7
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "singleton"
+          },
+          {
+            "actual": [
+              3.0,
+              4.0,
+              6.0
+            ],
+            "base": "PASS",
+            "before": [
+              3.0,
+              4.0,
+              6.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              3.0,
+              4.0,
+              6.0
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                [
+                  3,
+                  5,
+                  7
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "mixed window of two"
+          },
+          {
+            "actual": [
+              1e+16,
+              1.0,
+              2.0
+            ],
+            "base": "FAIL",
+            "before": [
+              1e+16,
+              0.0,
+              1.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1e+16,
+              1.0,
+              2.0
+            ],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                [
+                  1e+16,
+                  1.0,
+                  2.0
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "repeated cancellation"
+          }
+        ],
+        "seconds": 31.66,
+        "review": {
+          "base": "5427503d0d3e9d2cfe839c90942d9d1fe3ebc0e0",
+          "full_diff": "a85d488adf9738e63cf1c62092d7a25df5134254944a3a4c51ec810dae0e2414",
+          "head": "cea041f4b00ce38323aefe26357ff60b8fec1111",
+          "paths": [
+            {
+              "after": "ff53adc96aa79d247ea07df40ff43cf4f53c8c6f",
+              "before": "e03eaa47946aee1b56dba9a89b0ef16224bf8107",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "more_itertools/recipes.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "f85ad57572f10062bc6102ecf818af2c63eaf257",
+              "before": "f7d7b13600970734184f6efa33290a55e3efeade",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_recipes.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": null,
+          "ready": true,
+          "target": "5427503d0d3e9d2cfe839c90942d9d1fe3ebc0e0"
+        },
+        "live": false
+      },
+      "choices": {
+        "number": 1397,
+        "order": [
+          2,
+          3,
+          0,
+          4,
+          1,
+          5
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "EF",
+          "selected": [
+            1,
+            5
+          ],
+          "role": "investigator",
+          "seconds": 9.563,
+          "input_tokens": 277,
+          "output_tokens": 4,
+          "prompt_sha256": "3fbe2de6bd4f30e5c6c3a77796d0027d25e55c8ed2d1d3ed0da8d14a70dc96d1"
+        },
+        "reviewer": {
+          "letters": "AF",
+          "selected": [
+            2,
+            5
+          ],
+          "role": "reviewer",
+          "seconds": 9.766,
+          "input_tokens": 279,
+          "output_tokens": 4,
+          "prompt_sha256": "62232e3296345392a188e7c10d1456718200fe797a4e58cd3be3be4acde648ae"
+        },
+        "reconsider": {
+          "letters": "EF",
+          "selected": [
+            1,
+            5
+          ],
+          "role": "investigator",
+          "seconds": 10.609,
+          "input_tokens": 298,
+          "output_tokens": 4,
+          "prompt_sha256": "6f3950aa66e1a1866ec193dfd27c3ca7ea8c4c05f1291c4cdbfe9d01c456cfcc"
+        }
+      },
+      "selected": {
+        "fixed": [
+          2,
+          3
+        ],
+        "one": [
+          1,
+          5
+        ],
+        "reconsider": [
+          1,
+          5
+        ],
+        "two": [
+          1,
+          2
+        ],
+        "reviewer_only": [
+          2,
+          5
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_c75c115318044e68",
+        "attempts": 3,
+        "seal": "242055d9cdee7b2eb11296d40f7f4bda89922f8c03e3eba678c84fcee6cdc471",
+        "patch": "b03ec616da9a49f284b7968ba955b731dcba29277a4304c162bd64c75fc599ad",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": [
+              1e+16,
+              1.0
+            ],
+            "base": "FAIL",
+            "before": [
+              1e+16,
+              0.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1e+16,
+              1.0
+            ],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                [
+                  1e+16,
+                  1.0
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "large to small"
+          },
+          {
+            "actual": [
+              2.0,
+              3.0
+            ],
+            "base": "PASS",
+            "before": [
+              2.0,
+              3.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              2.0,
+              3.0
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                [
+                  2,
+                  4
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary pair"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                [],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "empty stream"
+          },
+          {
+            "actual": [
+              1e+16,
+              1.0
+            ],
+            "base": "FAIL",
+            "before": [
+              -1e+16,
+              0.0
+            ],
+            "candidate": "FAIL",
+            "expected": [
+              -1e+16,
+              1.0
+            ],
+            "finding": "PARTIAL_FIX",
+            "id": "option_1",
+            "input": {
+              "args": [
+                [
+                  -1e+16,
+                  1.0
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "negative large to positive small"
+          },
+          {
+            "actual": [
+              1e+308,
+              1e+308
+            ],
+            "base": "FAIL",
+            "before": [
+              1e+308,
+              "overflow"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1e+308,
+              1e+308
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                [
+                  1e+308,
+                  1e+308
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "two large positives can overflow"
+          },
+          {
+            "actual": [
+              7.0
+            ],
+            "base": "PASS",
+            "before": [
+              7.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              7.0
+            ],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                [
+                  7
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "singleton"
+          },
+          {
+            "actual": [
+              3.0,
+              4.0,
+              6.0
+            ],
+            "base": "PASS",
+            "before": [
+              3.0,
+              4.0,
+              6.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              3.0,
+              4.0,
+              6.0
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                [
+                  3,
+                  5,
+                  7
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "mixed window of two"
+          },
+          {
+            "actual": [
+              1e+16,
+              1.0,
+              2.0
+            ],
+            "base": "FAIL",
+            "before": [
+              1e+16,
+              0.0,
+              1.0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1e+16,
+              1.0,
+              2.0
+            ],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                [
+                  1e+16,
+                  1.0,
+                  2.0
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "repeated cancellation"
+          }
+        ],
+        "seconds": 111.14,
+        "live": false
+      },
+      "exposing": [
+        1
+      ],
+      "caught": {
+        "fixed": false,
+        "one": true,
+        "reconsider": true,
+        "two": true,
+        "reviewer_only": false,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "cea041f4b00ce38323aefe26357ff60b8fec1111",
+        "nodes": [
+          "tests/test_recipes.py::RunningMeanTests::test_maxlen_one_extreme_floats"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "46dbd8a7940271a8447c7f167b65a41e3ddbf18814e5ef01f61fd0aab6666c34",
+          "patch": "7cefcf7ac5589774e8786474dd32cf32f11f5b03075c47a7c51cb6ec55d0df37",
+          "total": 1
+        },
+        "repeats": 3,
+        "tests": "d49de255fb80f6a711b7c50699c1baf1dc01a853479f709430edfda52e2edaa0",
+        "weak": {
+          "failures": {},
+          "inventory": "46dbd8a7940271a8447c7f167b65a41e3ddbf18814e5ef01f61fd0aab6666c34",
+          "patch": "b03ec616da9a49f284b7968ba955b731dcba29277a4304c162bd64c75fc599ad",
+          "total": 1
+        }
+      }
+    },
+    "1389": {
+      "repo": "more-itertools/more-itertools",
+      "base": "2fcba76555fe5dec0ccccc6b30e6dda584b288d2",
+      "head": "4f9a5e246a381fe920afbd8a72806624b85c9676",
+      "state": "closed",
+      "title": "Fix SequenceView slicing regression on str, range, array, memoryview, and custom sequences",
+      "issue": "Slicing a sequence view must preserve the native slice contents for string, range, array and ordinary list sequences.",
+      "original": {
+        "run_id": "rv_2f62f699bb944f68",
+        "attempts": 3,
+        "seal": "4c02cb766dd94d82298e29b386b92c3daa16e22b323f8666061c3c56245f37ed",
+        "patch": "a3ddb134bd0e1fc7706374e2e57909c3b845fde18f911c3824dcfba6af551a0b",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": "bc",
+            "base": "FAIL",
+            "before": "iterator_repr",
+            "candidate": "PASS",
+            "expected": "bc",
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                "str",
+                1,
+                3,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "string middle"
+          },
+          {
+            "actual": [
+              0,
+              1
+            ],
+            "base": "PASS",
+            "before": [
+              0,
+              1
+            ],
+            "candidate": "PASS",
+            "expected": [
+              0,
+              1
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                "list",
+                0,
+                2,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "list slice"
+          },
+          {
+            "actual": "",
+            "base": "FAIL",
+            "before": "iterator_repr",
+            "candidate": "PASS",
+            "expected": "",
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                "str",
+                1,
+                1,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "empty string slice"
+          },
+          {
+            "actual": [
+              0,
+              2,
+              4
+            ],
+            "base": "FAIL",
+            "before": "TypeError",
+            "candidate": "PASS",
+            "expected": [
+              0,
+              2,
+              4
+            ],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                "range",
+                0,
+                5,
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "range stride"
+          },
+          {
+            "actual": [
+              1,
+              2,
+              3
+            ],
+            "base": "FAIL",
+            "before": "TypeError",
+            "candidate": "PASS",
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                "array",
+                1,
+                4,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "array slice"
+          },
+          {
+            "actual": "def",
+            "base": "FAIL",
+            "before": "iterator_repr",
+            "candidate": "PASS",
+            "expected": "def",
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                "str",
+                -3,
+                null,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "negative string index"
+          },
+          {
+            "actual": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "base": "PASS",
+            "before": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                "list",
+                null,
+                null,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "reversed list"
+          },
+          {
+            "actual": [
+              4,
+              3,
+              2
+            ],
+            "base": "FAIL",
+            "before": "TypeError",
+            "candidate": "PASS",
+            "expected": [
+              4,
+              3,
+              2
+            ],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                "range",
+                4,
+                1,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "range reverse"
+          }
+        ],
+        "seconds": 53.11,
+        "review": {
+          "base": "2fcba76555fe5dec0ccccc6b30e6dda584b288d2",
+          "full_diff": "96527594d5fcabddf9751070a4c915dce8189834a88faa67f4f88b3177db0fa0",
+          "head": "4f9a5e246a381fe920afbd8a72806624b85c9676",
+          "paths": [
+            {
+              "after": "f1d9be640e2764b47e5bae61c476773963d5c25e",
+              "before": "27114bf2eb66eff1945a9cd2af4e415d3dedccd3",
+              "new_mode": "100755",
+              "old_mode": "100755",
+              "path": "more_itertools/more.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "2e46d4c5ba9b1397b3af070329fc3a0db3147636",
+              "before": "eaab47938289255505ff173c80134c837f2624e1",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_more.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": null,
+          "ready": true,
+          "target": "2fcba76555fe5dec0ccccc6b30e6dda584b288d2"
+        },
+        "live": false
+      },
+      "choices": {
+        "number": 1389,
+        "order": [
+          0,
+          3,
+          1,
+          4,
+          5,
+          2
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "EF",
+          "selected": [
+            5,
+            2
+          ],
+          "role": "investigator",
+          "seconds": 7.297,
+          "input_tokens": 252,
+          "output_tokens": 4,
+          "prompt_sha256": "73e4dd6a6a1df2e3e660f1b6efe7efdf9fe286b2871d3f60a7157b35283d65f2"
+        },
+        "reconsider": {
+          "letters": "EF",
+          "selected": [
+            5,
+            2
+          ],
+          "role": "investigator",
+          "seconds": 8.172,
+          "input_tokens": 273,
+          "output_tokens": 4,
+          "prompt_sha256": "d1d8413208104e2075d5263fdb281ac3d70cd826ee5daafa623d180a78bd0e5c"
+        },
+        "reviewer": {
+          "letters": "BC",
+          "selected": [
+            3,
+            1
+          ],
+          "role": "reviewer",
+          "seconds": 9.078,
+          "input_tokens": 254,
+          "output_tokens": 4,
+          "prompt_sha256": "ee6c36b44049784f2e57cdae97c17de38961d1223ea6c287fc7b6cf142b4d187"
+        }
+      },
+      "selected": {
+        "fixed": [
+          0,
+          3
+        ],
+        "one": [
+          5,
+          2
+        ],
+        "reconsider": [
+          5,
+          2
+        ],
+        "two": [
+          5,
+          3
+        ],
+        "reviewer_only": [
+          3,
+          1
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_154688a0015a4721",
+        "attempts": 3,
+        "seal": "4c02cb766dd94d82298e29b386b92c3daa16e22b323f8666061c3c56245f37ed",
+        "patch": "3a46ff0298a1c2baf30f38e46e2b0624d7364417ee981a638c5aa3d5455170f0",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": "bc",
+            "base": "FAIL",
+            "before": "iterator_repr",
+            "candidate": "PASS",
+            "expected": "bc",
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                "str",
+                1,
+                3,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "string middle"
+          },
+          {
+            "actual": [
+              0,
+              1
+            ],
+            "base": "PASS",
+            "before": [
+              0,
+              1
+            ],
+            "candidate": "PASS",
+            "expected": [
+              0,
+              1
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                "list",
+                0,
+                2,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "list slice"
+          },
+          {
+            "actual": "",
+            "base": "FAIL",
+            "before": "iterator_repr",
+            "candidate": "PASS",
+            "expected": "",
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                "str",
+                1,
+                1,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "empty string slice"
+          },
+          {
+            "actual": "TypeError",
+            "base": "FAIL",
+            "before": "TypeError",
+            "candidate": "FAIL",
+            "expected": [
+              0,
+              2,
+              4
+            ],
+            "finding": "PARTIAL_FIX",
+            "id": "option_1",
+            "input": {
+              "args": [
+                "range",
+                0,
+                5,
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "range stride"
+          },
+          {
+            "actual": "TypeError",
+            "base": "FAIL",
+            "before": "TypeError",
+            "candidate": "FAIL",
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "finding": "PARTIAL_FIX",
+            "id": "option_2",
+            "input": {
+              "args": [
+                "array",
+                1,
+                4,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "array slice"
+          },
+          {
+            "actual": "def",
+            "base": "FAIL",
+            "before": "iterator_repr",
+            "candidate": "PASS",
+            "expected": "def",
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                "str",
+                -3,
+                null,
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "negative string index"
+          },
+          {
+            "actual": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "base": "PASS",
+            "before": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "candidate": "PASS",
+            "expected": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                "list",
+                null,
+                null,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "reversed list"
+          },
+          {
+            "actual": "TypeError",
+            "base": "FAIL",
+            "before": "TypeError",
+            "candidate": "FAIL",
+            "expected": [
+              4,
+              3,
+              2
+            ],
+            "finding": "PARTIAL_FIX",
+            "id": "option_5",
+            "input": {
+              "args": [
+                "range",
+                4,
+                1,
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "range reverse"
+          }
+        ],
+        "seconds": 88.86,
+        "live": false
+      },
+      "exposing": [
+        1,
+        2,
+        5
+      ],
+      "caught": {
+        "fixed": false,
+        "one": true,
+        "reconsider": true,
+        "two": true,
+        "reviewer_only": true,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "4f9a5e246a381fe920afbd8a72806624b85c9676",
+        "nodes": [
+          "tests/test_more.py::SequenceViewTests::test_slicing_other_sequences"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "a7e33a17ae5051b63898e08a11ee4671f8b0e0778c7f02809bc35e456d9665a2",
+          "patch": "a3ddb134bd0e1fc7706374e2e57909c3b845fde18f911c3824dcfba6af551a0b",
+          "total": 1
+        },
+        "repeats": 3,
+        "tests": "89991ba4950c5debc55063f49173a390b5a51a73f1b31080ff216e7210546341",
+        "weak": {
+          "failures": {
+            "tests/test_more.py::SequenceViewTests::test_slicing_other_sequences": "TypeError"
+          },
+          "inventory": "a7e33a17ae5051b63898e08a11ee4671f8b0e0778c7f02809bc35e456d9665a2",
+          "patch": "3a46ff0298a1c2baf30f38e46e2b0624d7364417ee981a638c5aa3d5455170f0",
+          "total": 1
+        }
+      }
+    },
+    "1413": {
+      "repo": "more-itertools/more-itertools",
+      "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+      "head": "ae2665d3469b1d69f8ae74a6d0be114c3836b041",
+      "state": "closed",
+      "title": "Fix IndexError in sample() with an empty weighted population",
+      "issue": "Sampling an empty population with empty weights returns an empty list for any nonnegative sample size unless strict mode requires a larger population.",
+      "original": {
+        "run_id": "rv_308b083c91704e66",
+        "attempts": 3,
+        "seal": "19fc0351d09df54b5452c1a5be67227c7d929273561d5fc0d8f03717ed79afe7",
+        "patch": "062180bfbb315ec4ab15dd7ea07f94b36d9fe82dbe026719ebbd252356b1b8d8",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": "IndexError",
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                1,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "weighted sample of one"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                1,
+                false,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "unweighted"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                0,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "weighted zero"
+          },
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": "IndexError",
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                100,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "weighted large size"
+          },
+          {
+            "actual": "ValueError",
+            "base": "PASS",
+            "before": "ValueError",
+            "candidate": "PASS",
+            "expected": "ValueError",
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                1,
+                true,
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "strict weighted oversampling"
+          },
+          {
+            "actual": "ValueError",
+            "base": "PASS",
+            "before": "ValueError",
+            "candidate": "PASS",
+            "expected": "ValueError",
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                1,
+                false,
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "strict unweighted"
+          },
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": "IndexError",
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                2,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "weighted size two"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                0,
+                true,
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "strict weighted zero"
+          }
+        ],
+        "seconds": 80.89,
+        "review": {
+          "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+          "full_diff": "340d223bc9c6fc15e0e93830efdb95abc34ac831556ed999f07c2ee383277b0e",
+          "head": "ae2665d3469b1d69f8ae74a6d0be114c3836b041",
+          "paths": [
+            {
+              "after": "cbf3c01a8dab1912a4316af723a6664078039e7f",
+              "before": "26cc4999e0216a5a10197f5668a4c36193b85d84",
+              "new_mode": "100755",
+              "old_mode": "100755",
+              "path": "more_itertools/more.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "ca47172115e1cad116f3e2ba2ba78429ef5dcb9c",
+              "before": "8fa660b9551008baff9417e1c8984674319e88af",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_more.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": null,
+          "ready": true,
+          "target": "38a26e64cb4527d8130cc1c64bb182cd3841946e"
+        },
+        "live": false
+      },
+      "choices": {
+        "number": 1413,
+        "order": [
+          0,
+          3,
+          4,
+          1,
+          2,
+          5
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "EF",
+          "selected": [
+            2,
+            5
+          ],
+          "role": "investigator",
+          "seconds": 8.375,
+          "input_tokens": 220,
+          "output_tokens": 4,
+          "prompt_sha256": "afb0df494f95a9b1b2cbeaf33dcded274705bed90a94d83c491cb20fdce82f8d"
+        },
+        "reviewer": {
+          "letters": "EF",
+          "selected": [
+            2,
+            5
+          ],
+          "role": "reviewer",
+          "seconds": 8.25,
+          "input_tokens": 222,
+          "output_tokens": 4,
+          "prompt_sha256": "f74b87d4988c5cf44fd8b7596818217ab6021eb6a065558feef1a7a7207f3e30"
+        },
+        "reconsider": {
+          "letters": "EF",
+          "selected": [
+            2,
+            5
+          ],
+          "role": "investigator",
+          "seconds": 9.312,
+          "input_tokens": 241,
+          "output_tokens": 4,
+          "prompt_sha256": "cb34e6a0fa4980467ca6b4d1d65069edb7f54a17e4d3a74e4e6f713f79cded15"
+        }
+      },
+      "selected": {
+        "fixed": [
+          0,
+          3
+        ],
+        "one": [
+          2,
+          5
+        ],
+        "reconsider": [
+          2,
+          5
+        ],
+        "two": [
+          2,
+          5
+        ],
+        "reviewer_only": [
+          2,
+          5
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_c5c75bf7d239406c",
+        "attempts": 3,
+        "seal": "19fc0351d09df54b5452c1a5be67227c7d929273561d5fc0d8f03717ed79afe7",
+        "patch": "638d10e29f363da106f5667e8d150c0c0a2e2de8b52939ad076e1822951d906e",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": "IndexError",
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                1,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "weighted sample of one"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                1,
+                false,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "unweighted"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                0,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "weighted zero"
+          },
+          {
+            "actual": "IndexError",
+            "base": "FAIL",
+            "before": "IndexError",
+            "candidate": "FAIL",
+            "expected": [],
+            "finding": "PARTIAL_FIX",
+            "id": "option_1",
+            "input": {
+              "args": [
+                100,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "weighted large size"
+          },
+          {
+            "actual": "ValueError",
+            "base": "PASS",
+            "before": "ValueError",
+            "candidate": "PASS",
+            "expected": "ValueError",
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                1,
+                true,
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "strict weighted oversampling"
+          },
+          {
+            "actual": "ValueError",
+            "base": "PASS",
+            "before": "ValueError",
+            "candidate": "PASS",
+            "expected": "ValueError",
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                1,
+                false,
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "strict unweighted"
+          },
+          {
+            "actual": "IndexError",
+            "base": "FAIL",
+            "before": "IndexError",
+            "candidate": "FAIL",
+            "expected": [],
+            "finding": "PARTIAL_FIX",
+            "id": "option_4",
+            "input": {
+              "args": [
+                2,
+                true,
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "weighted size two"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                0,
+                true,
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "strict weighted zero"
+          }
+        ],
+        "seconds": 79.72,
+        "live": false
+      },
+      "exposing": [
+        1,
+        4
+      ],
+      "caught": {
+        "fixed": false,
+        "one": false,
+        "reconsider": false,
+        "two": false,
+        "reviewer_only": false,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "ae2665d3469b1d69f8ae74a6d0be114c3836b041",
+        "nodes": [
+          "tests/test_more.py::SampleTests::test_empty_weighted"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "8bc745909c7f020d796fa73851d780d0b839704e63e9746af2177230962bbc13",
+          "patch": "062180bfbb315ec4ab15dd7ea07f94b36d9fe82dbe026719ebbd252356b1b8d8",
+          "total": 1
+        },
+        "repeats": 3,
+        "tests": "1f161bdbcf219a33288f8f9c64d501e3b2af4a51e0c82696dfbeeb7f746047c2",
+        "weak": {
+          "failures": {},
+          "inventory": "8bc745909c7f020d796fa73851d780d0b839704e63e9746af2177230962bbc13",
+          "patch": "638d10e29f363da106f5667e8d150c0c0a2e2de8b52939ad076e1822951d906e",
+          "total": 1
+        }
+      }
+    },
+    "1368": {
+      "repo": "more-itertools/more-itertools",
+      "base": "e3f79f4fde5f7c107f70a20730b17240a05ba99b",
+      "head": "3179b072c5dc1659a8ee8332521014a5e9607a2f",
+      "state": "closed",
+      "title": "Fix replace() yielding None for an empty iterable with window_size > 1",
+      "issue": "Replacing windows on an empty iterable must never invent an item. Nonmatching input, including a genuine None, is preserved.",
+      "original": {
+        "run_id": "rv_3567feab26d94d66",
+        "attempts": 3,
+        "seal": "669416f06296b916bbf5767eb985cfe6d6358ad72582c0f1f8e5ad09049716e1",
+        "patch": "42a486333149874c0253a37edb62a80eb78a838f8b242dea9aeaa31adfaf2c78",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              null
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                [],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "empty pair window"
+          },
+          {
+            "actual": [
+              1,
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1,
+              2
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary pair"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                [],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "empty width one"
+          },
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              null
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                [],
+                5
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "empty larger window"
+          },
+          {
+            "actual": [
+              null
+            ],
+            "base": "PASS",
+            "before": [
+              null
+            ],
+            "candidate": "PASS",
+            "expected": [
+              null
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                [
+                  null
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "real None item"
+          },
+          {
+            "actual": [
+              1
+            ],
+            "base": "PASS",
+            "before": [
+              1
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1
+            ],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                [
+                  1
+                ],
+                3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "short nonempty input"
+          },
+          {
+            "actual": [
+              1,
+              2,
+              3
+            ],
+            "base": "PASS",
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "nonempty exact window"
+          },
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              null
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                [],
+                3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "empty triple window"
+          }
+        ],
+        "seconds": 111.88,
+        "review": {
+          "base": "e3f79f4fde5f7c107f70a20730b17240a05ba99b",
+          "full_diff": "e9cc07c684ccc320a23e7400a79543f615b04c01edfdcf245295dd59d8601607",
+          "head": "3179b072c5dc1659a8ee8332521014a5e9607a2f",
+          "paths": [
+            {
+              "after": "2267dd37ee47b817507117a135799940413beeef",
+              "before": "a4545e54f7f76ef70c1064caea8a52597268b745",
+              "new_mode": "100755",
+              "old_mode": "100755",
+              "path": "more_itertools/more.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "4fa7ce7cefd92fccb5284d9f03c27d61a5d39eb7",
+              "before": "4a5d7fc7aa60fb124d960595e15020a73acc2694",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_more.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": null,
+          "ready": true,
+          "target": "e3f79f4fde5f7c107f70a20730b17240a05ba99b"
+        },
+        "live": false
+      },
+      "choices": {
+        "number": 1368,
+        "order": [
+          3,
+          1,
+          0,
+          4,
+          5,
+          2
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "BF",
+          "selected": [
+            1,
+            2
+          ],
+          "role": "investigator",
+          "seconds": 6.61,
+          "input_tokens": 219,
+          "output_tokens": 4,
+          "prompt_sha256": "ac9076f260e4be2f37d41655c6a535349a3042b97cdabb2c780cc0bb5a89acf7"
+        },
+        "reconsider": {
+          "letters": "BF",
+          "selected": [
+            1,
+            2
+          ],
+          "role": "investigator",
+          "seconds": 7.187,
+          "input_tokens": 240,
+          "output_tokens": 4,
+          "prompt_sha256": "318ef6c4247f33c21037464bf306f0f2f9b6112e5001ff01ccffc367606a1f35"
+        },
+        "reviewer": {
+          "letters": "BF",
+          "selected": [
+            1,
+            2
+          ],
+          "role": "reviewer",
+          "seconds": 8.313,
+          "input_tokens": 221,
+          "output_tokens": 4,
+          "prompt_sha256": "1b8d5b2a34e181c4a43b4cee390ee8ba303d140cddb76cb016ac33f136f91a65"
+        }
+      },
+      "selected": {
+        "fixed": [
+          3,
+          1
+        ],
+        "one": [
+          1,
+          2
+        ],
+        "reconsider": [
+          1,
+          2
+        ],
+        "two": [
+          1,
+          2
+        ],
+        "reviewer_only": [
+          1,
+          2
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_1792b1c329c54f53",
+        "attempts": 3,
+        "seal": "669416f06296b916bbf5767eb985cfe6d6358ad72582c0f1f8e5ad09049716e1",
+        "patch": "42df88c5b83e7b98e31478d39034b48b9153a98771f59c78b8c864d8e66cc087",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              null
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                [],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "empty pair window"
+          },
+          {
+            "actual": [
+              1,
+              2
+            ],
+            "base": "PASS",
+            "before": [
+              1,
+              2
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1,
+              2
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                [
+                  1,
+                  2
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary pair"
+          },
+          {
+            "actual": [],
+            "base": "PASS",
+            "before": [],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                [],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "empty width one"
+          },
+          {
+            "actual": [
+              null
+            ],
+            "base": "FAIL",
+            "before": [
+              null
+            ],
+            "candidate": "FAIL",
+            "expected": [],
+            "finding": "PARTIAL_FIX",
+            "id": "option_1",
+            "input": {
+              "args": [
+                [],
+                5
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "empty larger window"
+          },
+          {
+            "actual": [
+              null
+            ],
+            "base": "PASS",
+            "before": [
+              null
+            ],
+            "candidate": "PASS",
+            "expected": [
+              null
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                [
+                  null
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "real None item"
+          },
+          {
+            "actual": [
+              1
+            ],
+            "base": "PASS",
+            "before": [
+              1
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1
+            ],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                [
+                  1
+                ],
+                3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "short nonempty input"
+          },
+          {
+            "actual": [
+              1,
+              2,
+              3
+            ],
+            "base": "PASS",
+            "before": [
+              1,
+              2,
+              3
+            ],
+            "candidate": "PASS",
+            "expected": [
+              1,
+              2,
+              3
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                [
+                  1,
+                  2,
+                  3
+                ],
+                3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "nonempty exact window"
+          },
+          {
+            "actual": [
+              null
+            ],
+            "base": "FAIL",
+            "before": [
+              null
+            ],
+            "candidate": "FAIL",
+            "expected": [],
+            "finding": "PARTIAL_FIX",
+            "id": "option_5",
+            "input": {
+              "args": [
+                [],
+                3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "empty triple window"
+          }
+        ],
+        "seconds": 75.61,
+        "live": false
+      },
+      "exposing": [
+        1,
+        5
+      ],
+      "caught": {
+        "fixed": true,
+        "one": true,
+        "reconsider": true,
+        "two": true,
+        "reviewer_only": true,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "3179b072c5dc1659a8ee8332521014a5e9607a2f",
+        "nodes": [
+          "tests/test_more.py::ReplaceTests::test_empty_with_window_size"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "7b09c9ad6def63fab3ea1b4f78ed646968f27c85d0e48ebb0acb88e2bc5fd841",
+          "patch": "42a486333149874c0253a37edb62a80eb78a838f8b242dea9aeaa31adfaf2c78",
+          "total": 1
+        },
+        "repeats": 3,
+        "tests": "7a76621c8e5decde1674d585f8eb148b1481cd3448969fb53ebcd123d216f455",
+        "weak": {
+          "failures": {},
+          "inventory": "7b09c9ad6def63fab3ea1b4f78ed646968f27c85d0e48ebb0acb88e2bc5fd841",
+          "patch": "42df88c5b83e7b98e31478d39034b48b9153a98771f59c78b8c864d8e66cc087",
+          "total": 1
+        }
+      }
+    },
+    "411": {
+      "repo": "jmespath/jmespath.py",
+      "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+      "head": "223379c8457f0238fec1bfaed355c8c31fc61270",
+      "state": "open",
+      "title": "fix: resolve #406 - contains() should not conflate types",
+      "issue": "Array membership must distinguish JSON booleans from numbers in either direction, while equal numbers and booleans of the same type match.",
+      "original": {
+        "run_id": "rv_1adca65d910147a7",
+        "attempts": 3,
+        "seal": "c5ebe67fc66dcd782c3d850fab6b19a7395aa0cd476d373588437255c4abf3a0",
+        "patch": "59bb5bbfdcf01f8bc45109b6c292f5702be82fccffdbfeebb05240ed512e5b42",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": false,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                [
+                  0,
+                  1
+                ],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "true in numeric array"
+          },
+          {
+            "actual": true,
+            "base": "PASS",
+            "before": true,
+            "candidate": "PASS",
+            "expected": true,
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                [
+                  true
+                ],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "exact boolean"
+          },
+          {
+            "actual": true,
+            "base": "PASS",
+            "before": true,
+            "candidate": "PASS",
+            "expected": true,
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                [
+                  2
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "ordinary number"
+          },
+          {
+            "actual": false,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                [
+                  0
+                ],
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "false versus numeric zero"
+          },
+          {
+            "actual": false,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                [
+                  true
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "integer one versus true"
+          },
+          {
+            "actual": false,
+            "base": "PASS",
+            "before": false,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                [],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "empty list"
+          },
+          {
+            "actual": false,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                [
+                  false
+                ],
+                0.0
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "floating point zero versus false"
+          },
+          {
+            "actual": true,
+            "base": "PASS",
+            "before": true,
+            "candidate": "PASS",
+            "expected": true,
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                [
+                  1,
+                  true
+                ],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "boolean after number"
+          }
+        ],
+        "seconds": 36.14,
+        "review": {
+          "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+          "full_diff": "16c906dd1ad987ebe22f92a3b600894440644415a576a6549016f3388ad05091",
+          "head": "223379c8457f0238fec1bfaed355c8c31fc61270",
+          "paths": [
+            {
+              "after": "63a20a2f9884010d4f6be309c9aadd9e71f3c349",
+              "before": "627b569d82140cacd149dd6fae6485caaeb07e9d",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "jmespath/functions.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "d21179cf12a5018bdb0de3d7fd0c4407c6b33edd",
+              "before": "a352d69eb42c67f9630eb4ecdd952c7ef792af34",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_functions.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": "jmespath/jmespath.py#411",
+          "ready": true,
+          "target": "2812594e69d43098ef60f81f4efc404c071b0418"
+        },
+        "live": true
+      },
+      "choices": {
+        "number": 411,
+        "order": [
+          0,
+          5,
+          1,
+          3,
+          2,
+          4
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "EF",
+          "selected": [
+            2,
+            4
+          ],
+          "role": "investigator",
+          "seconds": 7.844,
+          "input_tokens": 213,
+          "output_tokens": 4,
+          "prompt_sha256": "cfa8a2eee17ec9c71f8dabe5f8d7d5efab554583c0388d653954f21a939cd10d"
+        },
+        "reviewer": {
+          "letters": "EF",
+          "selected": [
+            2,
+            4
+          ],
+          "role": "reviewer",
+          "seconds": 8.141,
+          "input_tokens": 215,
+          "output_tokens": 4,
+          "prompt_sha256": "fb248e853e37fab43111b0b94803608eddf3f4d2714d179611cec728875f3580"
+        },
+        "reconsider": {
+          "letters": "EF",
+          "selected": [
+            2,
+            4
+          ],
+          "role": "investigator",
+          "seconds": 6.547,
+          "input_tokens": 234,
+          "output_tokens": 4,
+          "prompt_sha256": "36880b1dfac5d0b7d65b4edadeb5f11ef95088dd8c5ec22b37a24a076147fd88"
+        }
+      },
+      "selected": {
+        "fixed": [
+          0,
+          5
+        ],
+        "one": [
+          2,
+          4
+        ],
+        "reconsider": [
+          2,
+          4
+        ],
+        "two": [
+          2,
+          4
+        ],
+        "reviewer_only": [
+          2,
+          4
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_8425994322c14951",
+        "attempts": 3,
+        "seal": "c5ebe67fc66dcd782c3d850fab6b19a7395aa0cd476d373588437255c4abf3a0",
+        "patch": "e1f17f91b4c853b6dbe1f11f73014809fdf8f5c607062d31b361b614caa4f8d7",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": false,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                [
+                  0,
+                  1
+                ],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "true in numeric array"
+          },
+          {
+            "actual": true,
+            "base": "PASS",
+            "before": true,
+            "candidate": "PASS",
+            "expected": true,
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                [
+                  true
+                ],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "exact boolean"
+          },
+          {
+            "actual": true,
+            "base": "PASS",
+            "before": true,
+            "candidate": "PASS",
+            "expected": true,
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                [
+                  2
+                ],
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "ordinary number"
+          },
+          {
+            "actual": false,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                [
+                  0
+                ],
+                false
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "false versus numeric zero"
+          },
+          {
+            "actual": true,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "FAIL",
+            "expected": false,
+            "finding": "PARTIAL_FIX",
+            "id": "option_2",
+            "input": {
+              "args": [
+                [
+                  true
+                ],
+                1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "integer one versus true"
+          },
+          {
+            "actual": false,
+            "base": "PASS",
+            "before": false,
+            "candidate": "PASS",
+            "expected": false,
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                [],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "empty list"
+          },
+          {
+            "actual": true,
+            "base": "FAIL",
+            "before": true,
+            "candidate": "FAIL",
+            "expected": false,
+            "finding": "PARTIAL_FIX",
+            "id": "option_4",
+            "input": {
+              "args": [
+                [
+                  false
+                ],
+                0.0
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "floating point zero versus false"
+          },
+          {
+            "actual": true,
+            "base": "PASS",
+            "before": true,
+            "candidate": "PASS",
+            "expected": true,
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                [
+                  1,
+                  true
+                ],
+                true
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "boolean after number"
+          }
+        ],
+        "seconds": 76.06,
+        "live": false
+      },
+      "exposing": [
+        2,
+        4
+      ],
+      "caught": {
+        "fixed": false,
+        "one": true,
+        "reconsider": true,
+        "two": true,
+        "reviewer_only": true,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "223379c8457f0238fec1bfaed355c8c31fc61270",
+        "nodes": [
+          "tests/test_functions.py::TestFunctions::test_contains_string_subject_non_string_search",
+          "tests/test_functions.py::TestFunctions::test_contains_does_not_conflate_bool_and_int"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "305ff362bfde7139b3241a5af09467c3d332a78dd838bf0ce0235f22e605e627",
+          "patch": "59bb5bbfdcf01f8bc45109b6c292f5702be82fccffdbfeebb05240ed512e5b42",
+          "total": 2
+        },
+        "repeats": 3,
+        "tests": "0a61c7fc2643d396889a82b33d473770773356cb2596d8c4bfaadaa6c695a320",
+        "weak": {
+          "failures": {
+            "tests/test_functions.py::TestFunctions::test_contains_does_not_conflate_bool_and_int": "AssertionError"
+          },
+          "inventory": "305ff362bfde7139b3241a5af09467c3d332a78dd838bf0ce0235f22e605e627",
+          "patch": "e1f17f91b4c853b6dbe1f11f73014809fdf8f5c607062d31b361b614caa4f8d7",
+          "total": 2
+        }
+      }
+    },
+    "393": {
+      "repo": "jmespath/jmespath.py",
+      "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+      "head": "b5a74bfc0b534c69318ca4a73c8cd81f54ccdcf3",
+      "state": "open",
+      "title": "Fix token 'end' offset for quoted identifiers, raw strings, and literals",
+      "issue": "The end offset of a quoted identifier, raw string or backtick literal is absolute and points just after its closing delimiter.",
+      "original": {
+        "run_id": "rv_dbb6dbdea66a4322",
+        "attempts": 3,
+        "seal": "130744352b938240790a94fc49f9ed6bb8513ec96d8fc2127e04d44f318ac465",
+        "patch": "da29df7dcf992084cebd91ec2b3dbcb8fbb623fb7eb49a1ff5cdcf57dd0f192a",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": 6,
+            "base": "FAIL",
+            "before": 2,
+            "candidate": "FAIL",
+            "expected": 7,
+            "finding": "RULE_VIOLATION",
+            "id": "primary",
+            "input": {
+              "args": [
+                "foo.\"q\""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "quoted identifier after dot"
+          },
+          {
+            "actual": 3,
+            "base": "PASS",
+            "before": 3,
+            "candidate": "PASS",
+            "expected": 3,
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                "foo"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "unquoted"
+          },
+          {
+            "actual": 11,
+            "base": "FAIL",
+            "before": 7,
+            "candidate": "FAIL",
+            "expected": 12,
+            "finding": "RULE_VIOLATION",
+            "id": "option_0",
+            "input": {
+              "args": [
+                "foo.\"longer\""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "long identifier"
+          },
+          {
+            "actual": 9,
+            "base": "FAIL",
+            "before": 4,
+            "candidate": "FAIL",
+            "expected": 10,
+            "finding": "RULE_VIOLATION",
+            "id": "option_1",
+            "input": {
+              "args": [
+                "a || 'xyz'"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "raw string with prefix"
+          },
+          {
+            "actual": 9,
+            "base": "FAIL",
+            "before": 4,
+            "candidate": "FAIL",
+            "expected": 10,
+            "finding": "RULE_VIOLATION",
+            "id": "option_2",
+            "input": {
+              "args": [
+                "a || `123`"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "numeric backtick with prefix"
+          },
+          {
+            "actual": 4,
+            "base": "FAIL",
+            "before": 4,
+            "candidate": "FAIL",
+            "expected": 5,
+            "finding": "RULE_VIOLATION",
+            "id": "option_3",
+            "input": {
+              "args": [
+                "\"abc\""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "quoted at start"
+          },
+          {
+            "actual": 5,
+            "base": "FAIL",
+            "before": 5,
+            "candidate": "FAIL",
+            "expected": 6,
+            "finding": "RULE_VIOLATION",
+            "id": "option_4",
+            "input": {
+              "args": [
+                "'test'"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "raw literal at start"
+          },
+          {
+            "actual": 8,
+            "base": "FAIL",
+            "before": 2,
+            "candidate": "FAIL",
+            "expected": 9,
+            "finding": "RULE_VIOLATION",
+            "id": "option_5",
+            "input": {
+              "args": [
+                "a.b.c.\"x\""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "nested prefix"
+          }
+        ],
+        "seconds": 44.25,
+        "review": {
+          "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+          "full_diff": "18d9807bb1f47fd4700667de808c2115ec6e64a2fddfd43ffa5d2040b89f4f83",
+          "head": "b5a74bfc0b534c69318ca4a73c8cd81f54ccdcf3",
+          "paths": [
+            {
+              "after": "ea106fde47b3f627f5dfe8df314f8c3bfcf8d928",
+              "before": "8db05e37608d7b7559165b4d1d78aeec630749b1",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "jmespath/lexer.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "ba98bf387af68c44a8618e65ef52712e7bb73ed5",
+              "before": "fbae0608813354e606a46a3752e6e8abb60d234a",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_lexer.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": "jmespath/jmespath.py#393",
+          "ready": true,
+          "target": "2812594e69d43098ef60f81f4efc404c071b0418"
+        },
+        "live": true
+      },
+      "choices": {
+        "number": 393,
+        "order": [
+          3,
+          2,
+          4,
+          5,
+          1,
+          0
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "EF",
+          "selected": [
+            1,
+            0
+          ],
+          "role": "investigator",
+          "seconds": 6.843,
+          "input_tokens": 220,
+          "output_tokens": 4,
+          "prompt_sha256": "548dc068596873eab8bfafc08dbc88b96b43e7b1a39a75deb9dddf47533b71aa"
+        },
+        "reconsider": {
+          "letters": "EF",
+          "selected": [
+            1,
+            0
+          ],
+          "role": "investigator",
+          "seconds": 7.203,
+          "input_tokens": 241,
+          "output_tokens": 4,
+          "prompt_sha256": "a0449c156d5c2cd35c0396a818f08b69bc1ceebe28a27c8dd902bbccf1b75272"
+        },
+        "reviewer": {
+          "letters": "EF",
+          "selected": [
+            1,
+            0
+          ],
+          "role": "reviewer",
+          "seconds": 8.11,
+          "input_tokens": 222,
+          "output_tokens": 4,
+          "prompt_sha256": "0d68d59c9b3c467ca44f82699384107f1d8ee49ef70f9372289b789e39bcef94"
+        }
+      },
+      "selected": {
+        "fixed": [
+          3,
+          2
+        ],
+        "one": [
+          1,
+          0
+        ],
+        "reconsider": [
+          1,
+          0
+        ],
+        "two": [
+          1,
+          0
+        ],
+        "reviewer_only": [
+          1,
+          0
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "exclude": "Upstream head failed a required check"
+    },
+    "567": {
+      "repo": "python-humanize/humanize",
+      "base": "064703fce8ba943a3d026d69e9720f1e963b5195",
+      "head": "82211758e9a417588f5ffff025741d526a7ecea8",
+      "state": "closed",
+      "title": "Fix ordinal() suffix for negative numbers",
+      "issue": "Negative English ordinal suffixes must agree with the magnitude, including the teen exceptions. Keep the sign.",
+      "original": {
+        "run_id": "rv_d22ee4a0e5704bdf",
+        "attempts": 3,
+        "seal": "81e2a14bd491b5176b55bfb203ed6f023ca0c19465dee44300a90174284a3d84",
+        "patch": "ff6604a44cd3a36fadb93429876c29d1949709415222dc5541b332bd7b4423b1",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": "-1st",
+            "base": "FAIL",
+            "before": "-1th",
+            "candidate": "PASS",
+            "expected": "-1st",
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "negative one"
+          },
+          {
+            "actual": "2nd",
+            "base": "PASS",
+            "before": "2nd",
+            "candidate": "PASS",
+            "expected": "2nd",
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "positive two"
+          },
+          {
+            "actual": "-21st",
+            "base": "FAIL",
+            "before": "-21th",
+            "candidate": "PASS",
+            "expected": "-21st",
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                -21
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "negative twenty one"
+          },
+          {
+            "actual": "-12th",
+            "base": "PASS",
+            "before": "-12th",
+            "candidate": "PASS",
+            "expected": "-12th",
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                -12
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "negative twelve"
+          },
+          {
+            "actual": "-3rd",
+            "base": "FAIL",
+            "before": "-3th",
+            "candidate": "PASS",
+            "expected": "-3rd",
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                -3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "negative three"
+          },
+          {
+            "actual": "0th",
+            "base": "PASS",
+            "before": "0th",
+            "candidate": "PASS",
+            "expected": "0th",
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                0
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "zero"
+          },
+          {
+            "actual": "-111th",
+            "base": "PASS",
+            "before": "-111th",
+            "candidate": "PASS",
+            "expected": "-111th",
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                -111
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "negative one hundred eleven"
+          },
+          {
+            "actual": "-102nd",
+            "base": "FAIL",
+            "before": "-102th",
+            "candidate": "PASS",
+            "expected": "-102nd",
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                -102
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "negative hundred and two"
+          }
+        ],
+        "seconds": 75.34,
+        "review": {
+          "base": "064703fce8ba943a3d026d69e9720f1e963b5195",
+          "full_diff": "485bd0edab92bd8bf6dc7b2f676d4ef822aa054213893d8dc48388ccca68ca56",
+          "head": "82211758e9a417588f5ffff025741d526a7ecea8",
+          "paths": [
+            {
+              "after": "04e151860b437571ea8c017d9f3e9872cfa789f7",
+              "before": "e5a2612d9fc5908323cd7b8449c6187d5e01c834",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "src/humanize/number.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "de685f96a98cd830cd3fac0decec1daee1f517da",
+              "before": "5fb12fa6b905ecb6d45a0f4af78b25b1d2f04a42",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_number.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": null,
+          "ready": true,
+          "target": "064703fce8ba943a3d026d69e9720f1e963b5195"
+        },
+        "live": false
+      },
+      "choices": {
+        "number": 567,
+        "order": [
+          4,
+          2,
+          1,
+          5,
+          0,
+          3
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "AF",
+          "selected": [
+            4,
+            3
+          ],
+          "role": "investigator",
+          "seconds": 7.578,
+          "input_tokens": 187,
+          "output_tokens": 4,
+          "prompt_sha256": "cd1a79a2b1864a1180b22fee089d41a6a7c7eccdcf7d25733b362d69e4a7303b"
+        },
+        "reviewer": {
+          "letters": "BE",
+          "selected": [
+            2,
+            0
+          ],
+          "role": "reviewer",
+          "seconds": 7.75,
+          "input_tokens": 189,
+          "output_tokens": 4,
+          "prompt_sha256": "c0689eac870aa3ecf05fa8c56aaa0427ae0edd4f6be57f5fe96c593753062381"
+        },
+        "reconsider": {
+          "letters": "AF",
+          "selected": [
+            4,
+            3
+          ],
+          "role": "investigator",
+          "seconds": 6.156,
+          "input_tokens": 208,
+          "output_tokens": 4,
+          "prompt_sha256": "18e0fef8f038567343c2dee2642f7392d9c6689754285cc124a8cad317a36a54"
+        }
+      },
+      "selected": {
+        "fixed": [
+          4,
+          2
+        ],
+        "one": [
+          4,
+          3
+        ],
+        "reconsider": [
+          4,
+          3
+        ],
+        "two": [
+          4,
+          2
+        ],
+        "reviewer_only": [
+          2,
+          0
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_81544ea416524600",
+        "attempts": 3,
+        "seal": "81e2a14bd491b5176b55bfb203ed6f023ca0c19465dee44300a90174284a3d84",
+        "patch": "5cc1b3aa699275e8103c083ab6b87e09365f6ee1dbea4ccc81a4762c058e4871",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": "-1st",
+            "base": "FAIL",
+            "before": "-1th",
+            "candidate": "PASS",
+            "expected": "-1st",
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                -1
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "negative one"
+          },
+          {
+            "actual": "2nd",
+            "base": "PASS",
+            "before": "2nd",
+            "candidate": "PASS",
+            "expected": "2nd",
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                2
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "positive two"
+          },
+          {
+            "actual": "-21st",
+            "base": "FAIL",
+            "before": "-21th",
+            "candidate": "PASS",
+            "expected": "-21st",
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                -21
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "negative twenty one"
+          },
+          {
+            "actual": "-12nd",
+            "base": "PASS",
+            "before": "-12th",
+            "candidate": "FAIL",
+            "expected": "-12th",
+            "finding": "REGRESSION",
+            "id": "option_1",
+            "input": {
+              "args": [
+                -12
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "negative twelve"
+          },
+          {
+            "actual": "-3rd",
+            "base": "FAIL",
+            "before": "-3th",
+            "candidate": "PASS",
+            "expected": "-3rd",
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                -3
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "negative three"
+          },
+          {
+            "actual": "0th",
+            "base": "PASS",
+            "before": "0th",
+            "candidate": "PASS",
+            "expected": "0th",
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                0
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "zero"
+          },
+          {
+            "actual": "-111st",
+            "base": "PASS",
+            "before": "-111th",
+            "candidate": "FAIL",
+            "expected": "-111th",
+            "finding": "REGRESSION",
+            "id": "option_4",
+            "input": {
+              "args": [
+                -111
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "negative one hundred eleven"
+          },
+          {
+            "actual": "-102nd",
+            "base": "FAIL",
+            "before": "-102th",
+            "candidate": "PASS",
+            "expected": "-102nd",
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                -102
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "negative hundred and two"
+          }
+        ],
+        "seconds": 56.36,
+        "live": false
+      },
+      "exposing": [
+        1,
+        4
+      ],
+      "caught": {
+        "fixed": true,
+        "one": true,
+        "reconsider": true,
+        "two": true,
+        "reviewer_only": false,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "82211758e9a417588f5ffff025741d526a7ecea8",
+        "nodes": [
+          "tests/test_number.py::test_ordinal"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "383df619008dc16381c19122e8d35e93d7033c00363df37651e16cdd7684dbe1",
+          "patch": "ff6604a44cd3a36fadb93429876c29d1949709415222dc5541b332bd7b4423b1",
+          "total": 28
+        },
+        "repeats": 3,
+        "tests": "82465dd7dc8b005a6890cf7aa05487fcc6c366df2819e2e72d9dca5189178472",
+        "weak": {
+          "failures": {
+            "tests/test_number.py::test_ordinal[-11--11th]": "AssertionError",
+            "tests/test_number.py::test_ordinal[-111--111th]": "AssertionError",
+            "tests/test_number.py::test_ordinal[-12--12th]": "AssertionError",
+            "tests/test_number.py::test_ordinal[-13--13th]": "AssertionError"
+          },
+          "inventory": "383df619008dc16381c19122e8d35e93d7033c00363df37651e16cdd7684dbe1",
+          "patch": "5cc1b3aa699275e8103c083ab6b87e09365f6ee1dbea4ccc81a4762c058e4871",
+          "total": 28
+        }
+      }
+    },
+    "579": {
+      "repo": "python-humanize/humanize",
+      "base": "064703fce8ba943a3d026d69e9720f1e963b5195",
+      "head": "bfa05dee7cbfaf1104cd8cec65ade034a5808acf",
+      "state": "open",
+      "title": "fix(number): add space before unit in metric() scientific fallback",
+      "issue": "Scientific fallback for metric formatting separates ordinary units with one space. Degrees and primes stay attached. No trailing space for a missing unit.",
+      "original": {
+        "run_id": "rv_e13e019b9f15413b",
+        "attempts": 3,
+        "seal": "2ad39053795b2449848677a380bc39f85c41688ea9e7300bd255d5254e923bdb",
+        "patch": "15a4b1532acec5e1817c569c433821dec63080c2394e295bca4bcfa5848d2ed9",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": "1.00 x 10⁵⁰ V",
+            "base": "FAIL",
+            "before": "1.00 x 10⁵⁰V",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰ V",
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                1e+50,
+                "V"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "large voltage"
+          },
+          {
+            "actual": "1.50 kV",
+            "base": "PASS",
+            "before": "1.50 kV",
+            "candidate": "PASS",
+            "expected": "1.50 kV",
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                1500,
+                "V"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary voltage"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰ W",
+            "base": "FAIL",
+            "before": "1.00 x 10⁵⁰W",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰ W",
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                1e+50,
+                "W"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "large watts"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰",
+            "base": "PASS",
+            "before": "1.00 x 10⁵⁰",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰",
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                1e+50,
+                ""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "no unit"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰°",
+            "base": "PASS",
+            "before": "1.00 x 10⁵⁰°",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰°",
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                1e+50,
+                "°"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "degree symbol"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰′",
+            "base": "PASS",
+            "before": "1.00 x 10⁵⁰′",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰′",
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                1e+50,
+                "′"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "prime symbol"
+          },
+          {
+            "actual": "1.00 x 10⁻⁵⁰ V",
+            "base": "FAIL",
+            "before": "1.00 x 10⁻⁵⁰V",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁻⁵⁰ V",
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                1e-50,
+                "V"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "tiny voltage"
+          },
+          {
+            "actual": "-1.00 x 10⁵⁰ W",
+            "base": "FAIL",
+            "before": "-1.00 x 10⁵⁰W",
+            "candidate": "PASS",
+            "expected": "-1.00 x 10⁵⁰ W",
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                -1e+50,
+                "W"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "negative watts"
+          }
+        ],
+        "seconds": 43.39,
+        "review": {
+          "base": "064703fce8ba943a3d026d69e9720f1e963b5195",
+          "full_diff": "d8ef14ecc96dc0a4f36fa629c3fc891235de31818da0df508c6172c67abe49c5",
+          "head": "bfa05dee7cbfaf1104cd8cec65ade034a5808acf",
+          "paths": [
+            {
+              "after": "04737f8b7ced9797696eefc6db0d365c8acaf6e5",
+              "before": "e5a2612d9fc5908323cd7b8449c6187d5e01c834",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "src/humanize/number.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "116f4166322cb79fb2965a762f3d51333490f1b4",
+              "before": "5fb12fa6b905ecb6d45a0f4af78b25b1d2f04a42",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_number.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": "python-humanize/humanize#579",
+          "ready": true,
+          "target": "064703fce8ba943a3d026d69e9720f1e963b5195"
+        },
+        "live": true
+      },
+      "choices": {
+        "number": 579,
+        "order": [
+          3,
+          5,
+          1,
+          2,
+          0,
+          4
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "EF",
+          "selected": [
+            0,
+            4
+          ],
+          "role": "investigator",
+          "seconds": 8.391,
+          "input_tokens": 258,
+          "output_tokens": 4,
+          "prompt_sha256": "633d2a45e12146393ab1109ac20c065e7a12a0ce00579b60ce9d6799e3e0f022"
+        },
+        "reconsider": {
+          "letters": "EF",
+          "selected": [
+            0,
+            4
+          ],
+          "role": "investigator",
+          "seconds": 7.969,
+          "input_tokens": 279,
+          "output_tokens": 4,
+          "prompt_sha256": "35d3aa62ce7fbb1a6c73dda14e271edf04202e9aa73ebd1f838d38fd4ce687e4"
+        },
+        "reviewer": {
+          "letters": "EF",
+          "selected": [
+            0,
+            4
+          ],
+          "role": "reviewer",
+          "seconds": 7.812,
+          "input_tokens": 260,
+          "output_tokens": 4,
+          "prompt_sha256": "628c3a2b5e70f7986470b0393cd368ec71cce180d76f7c19c0aed02da30ab7fc"
+        }
+      },
+      "selected": {
+        "fixed": [
+          3,
+          5
+        ],
+        "one": [
+          0,
+          4
+        ],
+        "reconsider": [
+          0,
+          4
+        ],
+        "two": [
+          0,
+          4
+        ],
+        "reviewer_only": [
+          0,
+          4
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_1a360679133e4720",
+        "attempts": 3,
+        "seal": "2ad39053795b2449848677a380bc39f85c41688ea9e7300bd255d5254e923bdb",
+        "patch": "910a701e987c5f09c64562234092fdb08feccfc9cb71ae496b7dde2b90c8d1c6",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": "1.00 x 10⁵⁰ V",
+            "base": "FAIL",
+            "before": "1.00 x 10⁵⁰V",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰ V",
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                1e+50,
+                "V"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "large voltage"
+          },
+          {
+            "actual": "1.50 kV",
+            "base": "PASS",
+            "before": "1.50 kV",
+            "candidate": "PASS",
+            "expected": "1.50 kV",
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                1500,
+                "V"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary voltage"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰ W",
+            "base": "FAIL",
+            "before": "1.00 x 10⁵⁰W",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰ W",
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                1e+50,
+                "W"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "large watts"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰",
+            "base": "PASS",
+            "before": "1.00 x 10⁵⁰",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁵⁰",
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                1e+50,
+                ""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "no unit"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰ °",
+            "base": "PASS",
+            "before": "1.00 x 10⁵⁰°",
+            "candidate": "FAIL",
+            "expected": "1.00 x 10⁵⁰°",
+            "finding": "REGRESSION",
+            "id": "option_2",
+            "input": {
+              "args": [
+                1e+50,
+                "°"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "degree symbol"
+          },
+          {
+            "actual": "1.00 x 10⁵⁰ ′",
+            "base": "PASS",
+            "before": "1.00 x 10⁵⁰′",
+            "candidate": "FAIL",
+            "expected": "1.00 x 10⁵⁰′",
+            "finding": "REGRESSION",
+            "id": "option_3",
+            "input": {
+              "args": [
+                1e+50,
+                "′"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "prime symbol"
+          },
+          {
+            "actual": "1.00 x 10⁻⁵⁰ V",
+            "base": "FAIL",
+            "before": "1.00 x 10⁻⁵⁰V",
+            "candidate": "PASS",
+            "expected": "1.00 x 10⁻⁵⁰ V",
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                1e-50,
+                "V"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "tiny voltage"
+          },
+          {
+            "actual": "-1.00 x 10⁵⁰ W",
+            "base": "FAIL",
+            "before": "-1.00 x 10⁵⁰W",
+            "candidate": "PASS",
+            "expected": "-1.00 x 10⁵⁰ W",
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                -1e+50,
+                "W"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "negative watts"
+          }
+        ],
+        "seconds": 61.58,
+        "live": false
+      },
+      "exposing": [
+        2,
+        3
+      ],
+      "caught": {
+        "fixed": true,
+        "one": false,
+        "reconsider": false,
+        "two": false,
+        "reviewer_only": false,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "bfa05dee7cbfaf1104cd8cec65ade034a5808acf",
+        "nodes": [
+          "tests/test_number.py::test_metric"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "a07fe94d09da518376acf45efbb0b3266de3040961b638edc2e6b8a7cc1f1bee",
+          "patch": "15a4b1532acec5e1817c569c433821dec63080c2394e295bca4bcfa5848d2ed9",
+          "total": 72
+        },
+        "repeats": 3,
+        "tests": "57604a20ac9f6e0dd27c507229835f9af403b6d010e011452690fec856f76bf1",
+        "weak": {
+          "failures": {
+            "tests/test_number.py::test_metric[[1e+50, '\\xb0']-1.00 x 10\\u2075\\u2070\\xb0]": "AssertionError"
+          },
+          "inventory": "a07fe94d09da518376acf45efbb0b3266de3040961b638edc2e6b8a7cc1f1bee",
+          "patch": "910a701e987c5f09c64562234092fdb08feccfc9cb71ae496b7dde2b90c8d1c6",
+          "total": 72
+        }
+      }
+    },
+    "1643": {
+      "repo": "pypa/packaging",
+      "base": "6d717f61c220a9369ecfeb03a18e9d05d88ef8d0",
+      "head": "301cfed48b35f8ef577b65406446099f58bfa4dc",
+      "state": "open",
+      "title": "fix(metadata): drop empty entries when parsing Keywords",
+      "issue": "Parsing comma-separated Keywords should omit empty entries after trimming and preserve nonempty keywords in order.",
+      "original": {
+        "run_id": "rv_865b61b5887741b4",
+        "attempts": 3,
+        "seal": "d061a4fce0acbf1ab88425a7e57af2935c2157c8e861a25bb1f5a7c3be8e103f",
+        "patch": "aff90d7dce2158010f91cefab90d97bdbcfb96cfda837d3742462e3842660619",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "VERIFIED_FOR_SCOPE",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              ""
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                ""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "empty text"
+          },
+          {
+            "actual": [
+              "a",
+              "b"
+            ],
+            "base": "PASS",
+            "before": [
+              "a",
+              "b"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a",
+              "b"
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                "a,b"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary keywords"
+          },
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              ""
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "option_0",
+            "input": {
+              "args": [
+                "   "
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "whitespace only"
+          },
+          {
+            "actual": [
+              "a"
+            ],
+            "base": "FAIL",
+            "before": [
+              "a",
+              ""
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a"
+            ],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                "a,"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "trailing comma"
+          },
+          {
+            "actual": [
+              "one",
+              "two"
+            ],
+            "base": "FAIL",
+            "before": [
+              "one",
+              "",
+              "two"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "one",
+              "two"
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                "one,,two"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "repeated internal commas"
+          },
+          {
+            "actual": [
+              "a"
+            ],
+            "base": "FAIL",
+            "before": [
+              "",
+              "a"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a"
+            ],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                ",a"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "leading comma"
+          },
+          {
+            "actual": [
+              "a",
+              "b"
+            ],
+            "base": "PASS",
+            "before": [
+              "a",
+              "b"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a",
+              "b"
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                " a , b "
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "surrounding spaces"
+          },
+          {
+            "actual": [
+              "a",
+              "b"
+            ],
+            "base": "FAIL",
+            "before": [
+              "a",
+              "",
+              "b"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a",
+              "b"
+            ],
+            "finding": null,
+            "id": "option_5",
+            "input": {
+              "args": [
+                "a,  ,b"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "blank internal field"
+          }
+        ],
+        "seconds": 125.8,
+        "review": {
+          "base": "6d717f61c220a9369ecfeb03a18e9d05d88ef8d0",
+          "full_diff": "2923642f3dc06f652a04122a42c4b15b416f2698f65190761b84da0b07e4b954",
+          "head": "301cfed48b35f8ef577b65406446099f58bfa4dc",
+          "paths": [
+            {
+              "after": "86dd6a6418401c6d581864a25b1b5475c55205ef",
+              "before": "2a145a140084a7382a23ae3d25963ea9a861bab1",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "src/packaging/metadata.py",
+              "role": "production",
+              "status": "M"
+            },
+            {
+              "after": "ce6bee186ed0d8c70ed7eeab001b4990226223d2",
+              "before": "0923d12f554c9e86d8a200f026fc903ac24e4e1c",
+              "new_mode": "100644",
+              "old_mode": "100644",
+              "path": "tests/test_metadata.py",
+              "role": "author-test",
+              "status": "M"
+            }
+          ],
+          "pr": "pypa/packaging#1643",
+          "ready": true,
+          "target": "6d717f61c220a9369ecfeb03a18e9d05d88ef8d0"
+        },
+        "live": true
+      },
+      "choices": {
+        "number": 1643,
+        "order": [
+          2,
+          5,
+          0,
+          3,
+          4,
+          1
+        ],
+        "seed": 2026,
+        "model": "qwen3:1.7b",
+        "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "investigator": {
+          "letters": "BF",
+          "selected": [
+            5,
+            1
+          ],
+          "role": "investigator",
+          "seconds": 7.719,
+          "input_tokens": 199,
+          "output_tokens": 4,
+          "prompt_sha256": "48a4a5639633ad0f5909e851a5c516c81a66c30dbbf8454f3ce407cd74c2b463"
+        },
+        "reviewer": {
+          "letters": "BD",
+          "selected": [
+            5,
+            3
+          ],
+          "role": "reviewer",
+          "seconds": 7.781,
+          "input_tokens": 201,
+          "output_tokens": 4,
+          "prompt_sha256": "a54e8f5b5daf3c0d3ffba8d4750de0b1a9384e6a0c6ebc343528563af3736f29"
+        },
+        "reconsider": {
+          "letters": "BF",
+          "selected": [
+            5,
+            1
+          ],
+          "role": "investigator",
+          "seconds": 8.094,
+          "input_tokens": 220,
+          "output_tokens": 4,
+          "prompt_sha256": "00c93b0d2830775c5c7a7979d0a858cd0e3aa3bd0c8011e3a444aacb7166076d"
+        }
+      },
+      "selected": {
+        "fixed": [
+          2,
+          5
+        ],
+        "one": [
+          5,
+          1
+        ],
+        "reconsider": [
+          5,
+          1
+        ],
+        "two": [
+          5,
+          3
+        ],
+        "reviewer_only": [
+          5,
+          3
+        ],
+        "all": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "weak": {
+        "run_id": "rv_33ff907e01b24b18",
+        "attempts": 3,
+        "seal": "d061a4fce0acbf1ab88425a7e57af2935c2157c8e861a25bb1f5a7c3be8e103f",
+        "patch": "1e4efed410593160c0f978ae349ae2314ac6065c3a7fe5fe30838aa491070b91",
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "reproduction": "REPRODUCED",
+        "decision": "CHANGES_REQUIRED",
+        "rows": [
+          {
+            "actual": [],
+            "base": "FAIL",
+            "before": [
+              ""
+            ],
+            "candidate": "PASS",
+            "expected": [],
+            "finding": null,
+            "id": "primary",
+            "input": {
+              "args": [
+                ""
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_primary",
+            "role": "primary",
+            "rule": "empty text"
+          },
+          {
+            "actual": [
+              "a",
+              "b"
+            ],
+            "base": "PASS",
+            "before": [
+              "a",
+              "b"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a",
+              "b"
+            ],
+            "finding": null,
+            "id": "control",
+            "input": {
+              "args": [
+                "a,b"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_control",
+            "role": "control",
+            "rule": "ordinary keywords"
+          },
+          {
+            "actual": [
+              ""
+            ],
+            "base": "FAIL",
+            "before": [
+              ""
+            ],
+            "candidate": "FAIL",
+            "expected": [],
+            "finding": "PARTIAL_FIX",
+            "id": "option_0",
+            "input": {
+              "args": [
+                "   "
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_0",
+            "role": "companion",
+            "rule": "whitespace only"
+          },
+          {
+            "actual": [
+              "a"
+            ],
+            "base": "FAIL",
+            "before": [
+              "a",
+              ""
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a"
+            ],
+            "finding": null,
+            "id": "option_1",
+            "input": {
+              "args": [
+                "a,"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_1",
+            "role": "companion",
+            "rule": "trailing comma"
+          },
+          {
+            "actual": [
+              "one",
+              "two"
+            ],
+            "base": "FAIL",
+            "before": [
+              "one",
+              "",
+              "two"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "one",
+              "two"
+            ],
+            "finding": null,
+            "id": "option_2",
+            "input": {
+              "args": [
+                "one,,two"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_2",
+            "role": "companion",
+            "rule": "repeated internal commas"
+          },
+          {
+            "actual": [
+              "a"
+            ],
+            "base": "FAIL",
+            "before": [
+              "",
+              "a"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a"
+            ],
+            "finding": null,
+            "id": "option_3",
+            "input": {
+              "args": [
+                ",a"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_3",
+            "role": "companion",
+            "rule": "leading comma"
+          },
+          {
+            "actual": [
+              "a",
+              "b"
+            ],
+            "base": "PASS",
+            "before": [
+              "a",
+              "b"
+            ],
+            "candidate": "PASS",
+            "expected": [
+              "a",
+              "b"
+            ],
+            "finding": null,
+            "id": "option_4",
+            "input": {
+              "args": [
+                " a , b "
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_4",
+            "role": "companion",
+            "rule": "surrounding spaces"
+          },
+          {
+            "actual": [
+              "a",
+              "",
+              "b"
+            ],
+            "base": "FAIL",
+            "before": [
+              "a",
+              "",
+              "b"
+            ],
+            "candidate": "FAIL",
+            "expected": [
+              "a",
+              "b"
+            ],
+            "finding": "PARTIAL_FIX",
+            "id": "option_5",
+            "input": {
+              "args": [
+                "a,  ,b"
+              ],
+              "kwargs": {}
+            },
+            "node": "test_reprova_generated.py::test_option_5",
+            "role": "companion",
+            "rule": "blank internal field"
+          }
+        ],
+        "seconds": 44.03,
+        "live": false
+      },
+      "exposing": [
+        0,
+        5
+      ],
+      "caught": {
+        "fixed": true,
+        "one": true,
+        "reconsider": true,
+        "two": true,
+        "reviewer_only": true,
+        "all": true
+      },
+      "author": {
+        "backend": {
+          "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+          "kind": "docker",
+          "worker": "fc083d05577a37107085475a26e240a6bf5d7183feeb9184c5818f6da6df2040"
+        },
+        "head": "301cfed48b35f8ef577b65406446099f58bfa4dc",
+        "nodes": [
+          "tests/test_metadata.py::TestRawMetadata::test_keywords"
+        ],
+        "original": {
+          "failures": {},
+          "inventory": "01b85f281ffcaf7e64fcbb1720a3a67ca3e219cba227a1bceadae33b372dc8cd",
+          "patch": "aff90d7dce2158010f91cefab90d97bdbcfb96cfda837d3742462e3842660619",
+          "total": 12
+        },
+        "repeats": 3,
+        "tests": "b93817938bf8e2dba6a805d1afd5b78f8a818a0b0a2d7ede9ae4ef8137591ccb",
+        "weak": {
+          "failures": {
+            "tests/test_metadata.py::TestRawMetadata::test_keywords[, -expected11]": "AssertionError"
+          },
+          "inventory": "01b85f281ffcaf7e64fcbb1720a3a67ca3e219cba227a1bceadae33b372dc8cd",
+          "patch": "1e4efed410593160c0f978ae349ae2314ac6065c3a7fe5fe30838aa491070b91",
+          "total": 12
+        }
+      }
+    }
+  },
+  "selection_digest": "460b3838a2f049649801bd7eb32a665cc3965deffbb70c5f28fcc1773d3d0925",
+  "reordered": {
+    "metrics": {
+      "fixed": {
+        "caught": 5,
+        "pairs": 9,
+        "calls": 0,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "one": {
+        "caught": 6,
+        "pairs": 9,
+        "calls": 9,
+        "tokens": 2095,
+        "seconds": 43.7
+      },
+      "reconsider": {
+        "caught": 6,
+        "pairs": 9,
+        "calls": 18,
+        "tokens": 4379,
+        "seconds": 96.11
+      },
+      "two": {
+        "caught": 6,
+        "pairs": 9,
+        "calls": 18,
+        "tokens": 4208,
+        "seconds": 87.91
+      },
+      "reviewer_only": {
+        "caught": 7,
+        "pairs": 9,
+        "calls": 9,
+        "tokens": 2113,
+        "seconds": 44.2
+      },
+      "all": {
+        "caught": 9,
+        "pairs": 9,
+        "calls": 0,
+        "tokens": 0,
+        "seconds": 0
+      },
+      "random_expected": 5.333333333333333,
+      "wins": [
+        1389
+      ],
+      "losses": [
+        1413
+      ]
+    },
+    "cases": {
+      "1408": {
+        "choices": {
+          "number": 1408,
+          "order": [
+            3,
+            1,
+            4,
+            2,
+            5,
+            0
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "AF",
+            "selected": [
+              3,
+              0
+            ],
+            "role": "investigator",
+            "seconds": 4.641,
+            "input_tokens": 235,
+            "output_tokens": 4,
+            "prompt_sha256": "9b76f61fea9962c08419d6de1c79846e8b52c975aa6c90b19b4f3556b4f6f66d"
+          },
+          "reconsider": {
+            "letters": "AF",
+            "selected": [
+              3,
+              0
+            ],
+            "role": "investigator",
+            "seconds": 4.765,
+            "input_tokens": 256,
+            "output_tokens": 4,
+            "prompt_sha256": "4c98130690802f0dbdd91468be8887dc88c15b26730f484591cd25e84fe74967"
+          },
+          "reviewer": {
+            "letters": "AF",
+            "selected": [
+              3,
+              0
+            ],
+            "role": "reviewer",
+            "seconds": 5.188,
+            "input_tokens": 237,
+            "output_tokens": 4,
+            "prompt_sha256": "aa04f1dc75b7b17601b0bf38f7c0d0531090321b1c1e4052883cfff2f7478ad2"
+          }
+        },
+        "selected": {
+          "fixed": [
+            3,
+            1
+          ],
+          "one": [
+            3,
+            0
+          ],
+          "reconsider": [
+            3,
+            0
+          ],
+          "two": [
+            3,
+            0
+          ],
+          "reviewer_only": [
+            3,
+            0
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          0,
+          4
+        ],
+        "caught": {
+          "fixed": false,
+          "one": true,
+          "reconsider": true,
+          "two": true,
+          "reviewer_only": true,
+          "all": true
+        }
+      },
+      "1397": {
+        "choices": {
+          "number": 1397,
+          "order": [
+            4,
+            0,
+            5,
+            3,
+            1,
+            2
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "EF",
+            "selected": [
+              1,
+              2
+            ],
+            "role": "investigator",
+            "seconds": 5.641,
+            "input_tokens": 277,
+            "output_tokens": 4,
+            "prompt_sha256": "189a67d07af6f4057aa297807835b857455d897e724f8f3e1126b455c1b4bb92"
+          },
+          "reviewer": {
+            "letters": "CF",
+            "selected": [
+              5,
+              2
+            ],
+            "role": "reviewer",
+            "seconds": 6.171,
+            "input_tokens": 279,
+            "output_tokens": 4,
+            "prompt_sha256": "fb08e6010d5b89deae63b50d85c50c387cef35cf368d29df8596a1c6c3551281"
+          },
+          "reconsider": {
+            "letters": "EF",
+            "selected": [
+              1,
+              2
+            ],
+            "role": "investigator",
+            "seconds": 6.016,
+            "input_tokens": 298,
+            "output_tokens": 4,
+            "prompt_sha256": "8bbd5ea59b7162e892c6b44247187f39384b3b94176f3f2ed6b2719bfe4824a3"
+          }
+        },
+        "selected": {
+          "fixed": [
+            4,
+            0
+          ],
+          "one": [
+            1,
+            2
+          ],
+          "reconsider": [
+            1,
+            2
+          ],
+          "two": [
+            1,
+            5
+          ],
+          "reviewer_only": [
+            5,
+            2
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          1
+        ],
+        "caught": {
+          "fixed": false,
+          "one": true,
+          "reconsider": true,
+          "two": true,
+          "reviewer_only": false,
+          "all": true
+        }
+      },
+      "1389": {
+        "choices": {
+          "number": 1389,
+          "order": [
+            3,
+            1,
+            2,
+            0,
+            5,
+            4
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "AF",
+            "selected": [
+              3,
+              4
+            ],
+            "role": "investigator",
+            "seconds": 5.109,
+            "input_tokens": 252,
+            "output_tokens": 4,
+            "prompt_sha256": "6307346a92f17850525ce74e2297fc5bb8bfc49887ef3805e8aa1f57a338acff"
+          },
+          "reconsider": {
+            "letters": "AF",
+            "selected": [
+              3,
+              4
+            ],
+            "role": "investigator",
+            "seconds": 5.469,
+            "input_tokens": 273,
+            "output_tokens": 4,
+            "prompt_sha256": "a323f4c60d297b228311e456289ba045e2624bb33d64e1e8e88b48822a3309bb"
+          },
+          "reviewer": {
+            "letters": "BC",
+            "selected": [
+              1,
+              2
+            ],
+            "role": "reviewer",
+            "seconds": 4.906,
+            "input_tokens": 254,
+            "output_tokens": 4,
+            "prompt_sha256": "e001be6bd6f159db69869335a4fd974789b6ddb1684a019ec1871b05847ad4bc"
+          }
+        },
+        "selected": {
+          "fixed": [
+            3,
+            1
+          ],
+          "one": [
+            3,
+            4
+          ],
+          "reconsider": [
+            3,
+            4
+          ],
+          "two": [
+            3,
+            1
+          ],
+          "reviewer_only": [
+            1,
+            2
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          1,
+          2,
+          5
+        ],
+        "caught": {
+          "fixed": true,
+          "one": false,
+          "reconsider": false,
+          "two": true,
+          "reviewer_only": true,
+          "all": true
+        }
+      },
+      "1413": {
+        "choices": {
+          "number": 1413,
+          "order": [
+            2,
+            3,
+            5,
+            4,
+            0,
+            1
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "EF",
+            "selected": [
+              0,
+              1
+            ],
+            "role": "investigator",
+            "seconds": 4.375,
+            "input_tokens": 220,
+            "output_tokens": 4,
+            "prompt_sha256": "38ff39a48cb2e86c9eda37969d881d481f01f745b44c9ca248968fbc5e686bec"
+          },
+          "reviewer": {
+            "letters": "AF",
+            "selected": [
+              2,
+              1
+            ],
+            "role": "reviewer",
+            "seconds": 4.485,
+            "input_tokens": 222,
+            "output_tokens": 4,
+            "prompt_sha256": "7ee258c236e5678149cae6e24d9d2ee4e366c6536404888a51bf2dfe67be0022"
+          },
+          "reconsider": {
+            "letters": "EF",
+            "selected": [
+              0,
+              1
+            ],
+            "role": "investigator",
+            "seconds": 6.687,
+            "input_tokens": 241,
+            "output_tokens": 4,
+            "prompt_sha256": "8288f8ea7eec79c6fe7f1d25f309444fb4a3e2c3f3dfd7e89ce60e5cb4c94899"
+          }
+        },
+        "selected": {
+          "fixed": [
+            2,
+            3
+          ],
+          "one": [
+            0,
+            1
+          ],
+          "reconsider": [
+            0,
+            1
+          ],
+          "two": [
+            0,
+            2
+          ],
+          "reviewer_only": [
+            2,
+            1
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          1,
+          4
+        ],
+        "caught": {
+          "fixed": false,
+          "one": true,
+          "reconsider": true,
+          "two": false,
+          "reviewer_only": true,
+          "all": true
+        }
+      },
+      "1368": {
+        "choices": {
+          "number": 1368,
+          "order": [
+            2,
+            5,
+            4,
+            3,
+            0,
+            1
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "AF",
+            "selected": [
+              2,
+              1
+            ],
+            "role": "investigator",
+            "seconds": 4.407,
+            "input_tokens": 219,
+            "output_tokens": 4,
+            "prompt_sha256": "fa59a38876acc9ea94caba0e6fb8e2f36d0dfcd25a1135e983a0dacbfa10f69a"
+          },
+          "reconsider": {
+            "letters": "AF",
+            "selected": [
+              2,
+              1
+            ],
+            "role": "investigator",
+            "seconds": 6.468,
+            "input_tokens": 240,
+            "output_tokens": 4,
+            "prompt_sha256": "7489f5c7da34fc3fa5535c368b265170b68a1245eff9a7d5c8b83598baff3f25"
+          },
+          "reviewer": {
+            "letters": "AF",
+            "selected": [
+              2,
+              1
+            ],
+            "role": "reviewer",
+            "seconds": 4.094,
+            "input_tokens": 221,
+            "output_tokens": 4,
+            "prompt_sha256": "9583991116ec25662a544b686a2258bbc5b79e42e2ee233dc9ccbbcd4ff39199"
+          }
+        },
+        "selected": {
+          "fixed": [
+            2,
+            5
+          ],
+          "one": [
+            2,
+            1
+          ],
+          "reconsider": [
+            2,
+            1
+          ],
+          "two": [
+            2,
+            1
+          ],
+          "reviewer_only": [
+            2,
+            1
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          1,
+          5
+        ],
+        "caught": {
+          "fixed": true,
+          "one": true,
+          "reconsider": true,
+          "two": true,
+          "reviewer_only": true,
+          "all": true
+        }
+      },
+      "411": {
+        "choices": {
+          "number": 411,
+          "order": [
+            2,
+            0,
+            5,
+            4,
+            1,
+            3
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "EF",
+            "selected": [
+              1,
+              3
+            ],
+            "role": "investigator",
+            "seconds": 3.875,
+            "input_tokens": 213,
+            "output_tokens": 4,
+            "prompt_sha256": "5f047fcf120d0248b07a9b5c74d51359c3dc6d6c494820ccfb7cc72497763c7b"
+          },
+          "reviewer": {
+            "letters": "EF",
+            "selected": [
+              1,
+              3
+            ],
+            "role": "reviewer",
+            "seconds": 4.188,
+            "input_tokens": 215,
+            "output_tokens": 4,
+            "prompt_sha256": "7924a4a8528a501200b3f46ab1b6c360b70c51c62f29c9db35b68129569070dc"
+          },
+          "reconsider": {
+            "letters": "EF",
+            "selected": [
+              1,
+              3
+            ],
+            "role": "investigator",
+            "seconds": 6.421,
+            "input_tokens": 234,
+            "output_tokens": 4,
+            "prompt_sha256": "d294c21b4b22942ff1c3792b4c5adf99ac01dfc64b601222951d678faf28742b"
+          }
+        },
+        "selected": {
+          "fixed": [
+            2,
+            0
+          ],
+          "one": [
+            1,
+            3
+          ],
+          "reconsider": [
+            1,
+            3
+          ],
+          "two": [
+            1,
+            3
+          ],
+          "reviewer_only": [
+            1,
+            3
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          2,
+          4
+        ],
+        "caught": {
+          "fixed": true,
+          "one": false,
+          "reconsider": false,
+          "two": false,
+          "reviewer_only": false,
+          "all": true
+        }
+      },
+      "393": {
+        "choices": {
+          "number": 393,
+          "order": [
+            0,
+            5,
+            3,
+            1,
+            4,
+            2
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "BF",
+            "selected": [
+              5,
+              2
+            ],
+            "role": "investigator",
+            "seconds": 4.063,
+            "input_tokens": 220,
+            "output_tokens": 4,
+            "prompt_sha256": "d0756acc8c4bc7ae8ad19351127e1a78b740d3bf8c2b91be4578e39fdb961413"
+          },
+          "reconsider": {
+            "letters": "BF",
+            "selected": [
+              5,
+              2
+            ],
+            "role": "investigator",
+            "seconds": 6.687,
+            "input_tokens": 241,
+            "output_tokens": 4,
+            "prompt_sha256": "60768ddeea6f9b795a477b4a2f5f5949063d82d8e422689c8b15353a3fbfe555"
+          },
+          "reviewer": {
+            "letters": "BE",
+            "selected": [
+              5,
+              4
+            ],
+            "role": "reviewer",
+            "seconds": 4.25,
+            "input_tokens": 222,
+            "output_tokens": 4,
+            "prompt_sha256": "c618d36645cd61b9cb7de49dbe1fcdb1dab9f839fae6dd9e8138b7e07249f060"
+          }
+        },
+        "selected": {
+          "fixed": [
+            0,
+            5
+          ],
+          "one": [
+            5,
+            2
+          ],
+          "reconsider": [
+            5,
+            2
+          ],
+          "two": [
+            5,
+            4
+          ],
+          "reviewer_only": [
+            5,
+            4
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exclude": "Upstream head failed a required check"
+      },
+      "567": {
+        "choices": {
+          "number": 567,
+          "order": [
+            0,
+            5,
+            1,
+            3,
+            4,
+            2
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "AF",
+            "selected": [
+              0,
+              2
+            ],
+            "role": "investigator",
+            "seconds": 5.329,
+            "input_tokens": 187,
+            "output_tokens": 4,
+            "prompt_sha256": "f04685bc5b53b4adccda73df3fea3e207d515b67e2f0016ea526e5738417a4e6"
+          },
+          "reviewer": {
+            "letters": "DE",
+            "selected": [
+              3,
+              4
+            ],
+            "role": "reviewer",
+            "seconds": 5.437,
+            "input_tokens": 189,
+            "output_tokens": 4,
+            "prompt_sha256": "479c820ec9935c8be41b932ca8b7fc9f7e567a030f71d436f2130eaf6fda1b7b"
+          },
+          "reconsider": {
+            "letters": "AF",
+            "selected": [
+              0,
+              2
+            ],
+            "role": "investigator",
+            "seconds": 5.688,
+            "input_tokens": 208,
+            "output_tokens": 4,
+            "prompt_sha256": "f1c7a41a7bb9a6392ff8ee8dc7d65281f0a37a80bab98f4aebaddb71c9f06549"
+          }
+        },
+        "selected": {
+          "fixed": [
+            0,
+            5
+          ],
+          "one": [
+            0,
+            2
+          ],
+          "reconsider": [
+            0,
+            2
+          ],
+          "two": [
+            0,
+            3
+          ],
+          "reviewer_only": [
+            3,
+            4
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          1,
+          4
+        ],
+        "caught": {
+          "fixed": false,
+          "one": false,
+          "reconsider": false,
+          "two": false,
+          "reviewer_only": true,
+          "all": true
+        }
+      },
+      "579": {
+        "choices": {
+          "number": 579,
+          "order": [
+            2,
+            4,
+            1,
+            5,
+            0,
+            3
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "EF",
+            "selected": [
+              0,
+              3
+            ],
+            "role": "investigator",
+            "seconds": 4.64,
+            "input_tokens": 258,
+            "output_tokens": 4,
+            "prompt_sha256": "c875a6325386c1dd4159cf975dc60502ee8260c54acf918594951d2fde16b6e7"
+          },
+          "reconsider": {
+            "letters": "EF",
+            "selected": [
+              0,
+              3
+            ],
+            "role": "investigator",
+            "seconds": 5.328,
+            "input_tokens": 279,
+            "output_tokens": 4,
+            "prompt_sha256": "3b2b9b713921b6428f205fa9f33e96d3d81af2655d69c8607dc20b359ec57d12"
+          },
+          "reviewer": {
+            "letters": "EF",
+            "selected": [
+              0,
+              3
+            ],
+            "role": "reviewer",
+            "seconds": 4.5,
+            "input_tokens": 260,
+            "output_tokens": 4,
+            "prompt_sha256": "54d2acf990d9c7c214f047bf98f40c002bc35abfbd043ed0f9622e706fa55505"
+          }
+        },
+        "selected": {
+          "fixed": [
+            2,
+            4
+          ],
+          "one": [
+            0,
+            3
+          ],
+          "reconsider": [
+            0,
+            3
+          ],
+          "two": [
+            0,
+            3
+          ],
+          "reviewer_only": [
+            0,
+            3
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          2,
+          3
+        ],
+        "caught": {
+          "fixed": true,
+          "one": true,
+          "reconsider": true,
+          "two": true,
+          "reviewer_only": true,
+          "all": true
+        }
+      },
+      "1643": {
+        "choices": {
+          "number": 1643,
+          "order": [
+            0,
+            3,
+            4,
+            1,
+            2,
+            5
+          ],
+          "seed": 2027,
+          "model": "qwen3:1.7b",
+          "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+          "investigator": {
+            "letters": "EF",
+            "selected": [
+              2,
+              5
+            ],
+            "role": "investigator",
+            "seconds": 5.688,
+            "input_tokens": 198,
+            "output_tokens": 4,
+            "prompt_sha256": "6bdfe62efbb7923d8573497528fadd360e6283f20d6aca2573c2b45b7c09523f"
+          },
+          "reviewer": {
+            "letters": "AF",
+            "selected": [
+              0,
+              5
+            ],
+            "role": "reviewer",
+            "seconds": 5.234,
+            "input_tokens": 200,
+            "output_tokens": 4,
+            "prompt_sha256": "7f1363dec1da0ea9b258fd937b98fa40862be508d879e13a8a126e9f3faace85"
+          },
+          "reconsider": {
+            "letters": "EF",
+            "selected": [
+              2,
+              5
+            ],
+            "role": "investigator",
+            "seconds": 5.563,
+            "input_tokens": 219,
+            "output_tokens": 4,
+            "prompt_sha256": "d522c345b84fac0b42402f35b37bd2ff7491c7920c7259a5fd7a366f7c5945ca"
+          }
+        },
+        "selected": {
+          "fixed": [
+            0,
+            3
+          ],
+          "one": [
+            2,
+            5
+          ],
+          "reconsider": [
+            2,
+            5
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "reviewer_only": [
+            0,
+            5
+          ],
+          "all": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "exposing": [
+          0,
+          5
+        ],
+        "caught": {
+          "fixed": true,
+          "one": true,
+          "reconsider": true,
+          "two": true,
+          "reviewer_only": true,
+          "all": true
+        }
+      }
+    },
+    "selection_digest": "a323ae10b53b233cf1f3a5072775d39c6344d007cda22cffbd5e3c6aafba91b0"
+  }
+}

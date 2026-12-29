@@ -26,6 +26,22 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def parse_json(data):
+    """Reject ambiguous contracts, including duplicate keys at any depth."""
+
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f"Duplicate JSON key: {key!r}")
+            result[key] = value
+        return result
+
+    value = json.loads(data, object_pairs_hook=unique)
+    canonical(value)  # Also rejects infinities, including overflow from 1e999.
+    return value
+
+
 def safe(name: str) -> str:
     parts = name.split("/")
     if not all(
@@ -100,6 +116,7 @@ class Case(Strict):
     issue: str = Field(min_length=5, max_length=16000)
     repo_path: str = "."
     proposal: str | None = Field(default=None, pattern="^[a-f0-9]{64}$")
+    proposal_kind: Literal["model", "rule", "history"] = "model"
     approved: bool = False
     base_sha: str = Field(default="snapshot", pattern=r"^(snapshot|[a-f0-9]{40})$")
     files: list[str] = Field(min_length=1, max_length=5000)
@@ -145,16 +162,36 @@ class Case(Strict):
         return not any(c.role == "primary" for c in self.checks)
 
     @classmethod
-    def load(cls, path: Path):
-        data = path.read_bytes()
+    def decode(cls, data: bytes, *, toml=False):
         if len(data) > 512000:
             raise ValueError("Case too large")
         return cls.model_validate(
-            tomllib.loads(data.decode("utf-8-sig")) if path.suffix == ".toml" else json.loads(data)
+            tomllib.loads(data.decode("utf-8-sig")) if toml else parse_json(data)
         )
+
+    @classmethod
+    def load(cls, path: Path):
+        with path.open("rb") as stream:
+            return cls.decode(stream.read(512001), toml=path.suffix == ".toml")
 
 
 GENERATED = ADAPTERS["python"].generated
+
+# Keep this helper self-contained so a single exported regression test runs with pytest.
+_EQUALITY = """def _reprova_equal(actual, expected):
+    if type(actual) is not type(expected):
+        return False
+    if isinstance(expected, list):
+        return len(actual) == len(expected) and all(
+            _reprova_equal(a, e) for a, e in zip(actual, expected)
+        )
+    if isinstance(expected, dict):
+        return actual.keys() == expected.keys() and all(
+            _reprova_equal(actual[key], value) for key, value in expected.items()
+        )
+    return actual == expected
+
+"""
 
 
 def compile_checks(case: Case) -> tuple[bytes, dict[str, str]]:
@@ -164,7 +201,7 @@ def compile_checks(case: Case) -> tuple[bytes, dict[str, str]]:
 
         return generate(case)
     nodes = {}
-    body = []
+    body = [_EQUALITY] if any(c.call for c in case.checks) else []
     for check in case.checks:
         if check.node:
             nodes[check.id] = check.node
@@ -179,7 +216,7 @@ def compile_checks(case: Case) -> tuple[bytes, dict[str, str]]:
                 f"    from {module} import {fn} as target",
                 f"    actual = target(*{args!r}, **{kwargs!r})",
                 f"    expected = {expected!r}",
-                "    assert type(actual) is type(expected) and actual == expected, 'reprova: expected output'",
+                "    assert _reprova_equal(actual, expected), 'reprova: expected output'",
                 "",
                 "",
             ]

@@ -1,0 +1,230 @@
+{
+  "earlier": {
+    "decision": "CHANGES_REQUIRED",
+    "reproduction": "REPRODUCED",
+    "run_id": "rv_4ce2fd7a7088472e",
+    "seal": "6dadbfdfb5e1470f887b3de363716e308116deda02cc19570f9c5d102a7223a0",
+    "patch": "5e911c66e32d9a7702fdfc47f9ed705c74fb32c97a448f4510b7a4ecdbd167ea",
+    "rows": [
+      {
+        "id": "primary",
+        "rule": "Generic marker before threaded ABI",
+        "role": "primary",
+        "node": "test_reprova_generated.py::test_primary",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            [
+              "none",
+              "cp316t"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "expected": false,
+        "before": true,
+        "actual": false
+      },
+      {
+        "id": "control",
+        "rule": "Regular interpreter still supports abi3",
+        "role": "control",
+        "node": "test_reprova_generated.py::test_control",
+        "base": "PASS",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            [
+              "cp316"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "expected": true,
+        "before": true,
+        "actual": true
+      },
+      {
+        "id": "companion",
+        "rule": "Standalone free-threaded marker",
+        "role": "companion",
+        "node": "test_reprova_generated.py::test_companion",
+        "base": "FAIL",
+        "candidate": "FAIL",
+        "finding": "PARTIAL_FIX",
+        "input": {
+          "args": [
+            [
+              "abi3t"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "expected": false,
+        "before": true,
+        "actual": true
+      }
+    ],
+    "backend": {
+      "kind": "docker",
+      "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+      "worker": "631a1beeae7dac2360ad25bcbac43d7f04d2bcd05caa2b278dfc98cd60082cd3"
+    },
+    "attempts": 3,
+    "review": {
+      "base": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+      "head": "62929f50269e6cc3bcb2d5de3dcab4c7fcf7e215",
+      "paths": [
+        {
+          "path": "src/packaging/tags.py",
+          "status": "M",
+          "role": "production",
+          "before": "cbd74b6002793822832de5abde74780a13da75b8",
+          "after": "a67423d5a1a063182eace23e6cfe05b98fa4e8ca",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        },
+        {
+          "path": "tests/test_tags.py",
+          "status": "M",
+          "role": "author-test",
+          "before": "36181afe6f8a7a10b474b4d8e3c2f97095bd0627",
+          "after": "6438e7b876e97d2b4e5becd83d9676b1382c3553",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        }
+      ],
+      "full_diff": "d905174a3e18a3d92801da163aced556ac901831c750cd868a1edcc8897fac44",
+      "ready": true,
+      "target": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+      "pr": null
+    },
+    "order": [
+      "declared",
+      "reverse",
+      "declared"
+    ],
+    "timing": {
+      "parallel_trials": 3,
+      "base_seconds": 6.969,
+      "comparison_seconds": 7.547
+    }
+  },
+  "later": {
+    "decision": "VERIFIED_FOR_SCOPE",
+    "reproduction": "REPRODUCED",
+    "run_id": "rv_4428804419d64d50",
+    "seal": "6dadbfdfb5e1470f887b3de363716e308116deda02cc19570f9c5d102a7223a0",
+    "patch": "5ffedebe099fa7048e0ec1a44bfd003ce48aeb0bd20c580b71940fa3a2aff800",
+    "rows": [
+      {
+        "id": "primary",
+        "rule": "Generic marker before threaded ABI",
+        "role": "primary",
+        "node": "test_reprova_generated.py::test_primary",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            [
+              "none",
+              "cp316t"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "expected": false,
+        "before": true,
+        "actual": false
+      },
+      {
+        "id": "control",
+        "rule": "Regular interpreter still supports abi3",
+        "role": "control",
+        "node": "test_reprova_generated.py::test_control",
+        "base": "PASS",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            [
+              "cp316"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "expected": true,
+        "before": true,
+        "actual": true
+      },
+      {
+        "id": "companion",
+        "rule": "Standalone free-threaded marker",
+        "role": "companion",
+        "node": "test_reprova_generated.py::test_companion",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            [
+              "abi3t"
+            ]
+          ],
+          "kwargs": {}
+        },
+        "expected": false,
+        "before": true,
+        "actual": false
+      }
+    ],
+    "backend": {
+      "kind": "docker",
+      "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+      "worker": "631a1beeae7dac2360ad25bcbac43d7f04d2bcd05caa2b278dfc98cd60082cd3"
+    },
+    "attempts": 3,
+    "review": {
+      "base": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+      "head": "ae1487b6ef0b24cf468f78444c84dbe08d9875c1",
+      "paths": [
+        {
+          "path": "src/packaging/tags.py",
+          "status": "M",
+          "role": "production",
+          "before": "cbd74b6002793822832de5abde74780a13da75b8",
+          "after": "c4392c399dff6641cc0c8d6441e3b31220db5784",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        },
+        {
+          "path": "tests/test_tags.py",
+          "status": "M",
+          "role": "author-test",
+          "before": "36181afe6f8a7a10b474b4d8e3c2f97095bd0627",
+          "after": "f69773fb05c2cb9a0812391bee3272e6c8fac0e6",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        }
+      ],
+      "full_diff": "28d6a682dcf43009bd1b133ad9be99a824041c322371bcbd18aa82f821699e62",
+      "ready": true,
+      "target": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+      "pr": null
+    },
+    "order": [
+      "declared",
+      "reverse",
+      "declared"
+    ],
+    "timing": {
+      "parallel_trials": 3,
+      "base_seconds": 9.328,
+      "comparison_seconds": 10.594
+    }
+  }
+}

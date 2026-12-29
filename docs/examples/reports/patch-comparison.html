@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Patch comparison · Reprova</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#173639;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1090px;margin:auto;padding:0 4vw}header{display:flex;align-items:center;justify-content:space-between;padding-block:28px}header b{font-size:24px;letter-spacing:-1px}
+header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #4cb998;margin-right:20px}
+small,code,summary span,dt{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}small,dt{color:#50676a}
+section,article{background:white;border-radius:15px;border:1px solid #dbe2df;padding:26px;margin:0 0 16px}
+section{background:#102f34;color:white;padding:34px}section small{color:#8ce1c2;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin:12px 0}h2{font-size:19px;line-height:1.35;margin:6px 0 20px}
+p{max-width:82ch;overflow-wrap:anywhere}section p{color:#d3e5e1}dl{display:flex;gap:20px;flex-wrap:wrap;border-top:1px solid #416064;padding-top:20px;margin:26px 0 0}dl div{flex:1;min-width:105px}dt{color:#c2dad6}dd{margin:0;font-weight:650;font-size:30px}
+summary{cursor:pointer;padding:14px 0;border-top:1px solid #e3e9e6;overflow-wrap:anywhere}summary:focus-visible{outline:3px solid #228389}
+summary span{display:inline-block;color:#153e56;background:#eaf1fa;border-radius:5px;padding:3px 9px;margin-left:8px}
+summary .VERIFIED_FOR_SCOPE{color:#006449;background:#dcf5eb}summary .CHANGES_REQUIRED{color:#933c19;background:#ffecdf}
+table{border-collapse:collapse;text-align:left;width:100%}td,th{border-bottom:1px solid #dee6e3;padding:10px 8px;font-size:14px}th{color:#476165}td:first-child{width:52%;white-space:pre-line;overflow-wrap:anywhere}.scroll{overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:#f3f6f5;border-radius:8px}footer{padding:14px 0 48px;color:#51696a}
+@media(max-width:600px){article,section{padding:16px}summary span{display:block;width:fit-content;margin:7px 0 0}header small{font-size:11px}}
+</style></head><body>
+<header><b>Reprova</b><small>OFFLINE REPORT</small></header>
+<main><section><small>1 FROZEN SUITES · 18 TRIALS</small>
+<h1>Patch comparison</h1><p>Same checks, original source and environment.</p>
+<dl><div><dt>Runs</dt><dd>3</dd></div><div><dt>Verified</dt><dd>2</dd></div><div><dt>Changes required</dt><dd>1</dd></div><div><dt>Other outcomes</dt><dd>0</dd></div></dl></section>
+<p>Expand a run to see which checks passed on each revision. Runs in the same group share the source, environment and test seal.</p>
+
+<article><small>01 / coupons · 6 checks</small>
+<h2>Cart.total applies code A twice. total([&#39;A&#39;,&#39;A&#39;]) returns 800 instead of 900. A saves 100 and B saves 50. Both codes may be used together, each exactly once, on a 1000 cart.</h2>
+
+
+<h3>1 checks distinguish these patches</h3>
+<p>Repeating any existing item preserves the result (seed distinct, policy repeat)</p><pre>{"args": [["A", "B", "B"]], "kwargs": {}} · expected 850</pre>
+<div class="scroll"><table><thead><tr><th>Patch</th><th>Outcome</th><th>Observed</th></tr></thead>
+<tbody><tr><td>first-code.diff</td><td>FAIL</td><td><code>800</code></td></tr><tr><td>correct.diff</td><td>PASS</td><td><code>850</code></td></tr><tr><td>alternative.diff</td><td>PASS</td><td><code>850</code></td></tr></tbody></table></div>
+
+
+
+<details><summary><b>first-code.diff</b><span class="CHANGES_REQUIRED">Changes required</span>
+<span>partial fix</span></summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>No discount on an empty list</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Ignore a repeated code</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Allow two different coupons</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Ignore nonadjacent repeats</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Single B remains valid</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Repeating any existing item preserves the result (seed distinct, policy repeat)</td><td>FAIL</td><td>FAIL</td><td>PARTIAL_FIX</td></tr></tbody></table></div>
+
+<pre>duplicate · base 800
+change 900</pre>
+<pre>separated · base 750
+change 850</pre>
+<pre>repeat_1 · base 800
+change 800</pre>
+<pre>Run    rv_b285bcad73724f9d
+Patch  a27f8144c593f5bf7be0821a7678120195096098c0fa2666b5fc34b74fe1f207
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   47ba73808c78bbe8ac5d1dcbbc56e9753a87d09383074651eca6633b7af31d78</pre></details>
+
+<details><summary><b>correct.diff</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>No discount on an empty list</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Ignore a repeated code</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Allow two different coupons</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Ignore nonadjacent repeats</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Single B remains valid</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Repeating any existing item preserves the result (seed distinct, policy repeat)</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>duplicate · base 800
+change 900</pre>
+<pre>separated · base 750
+change 850</pre>
+<pre>repeat_1 · base 800
+change 850</pre>
+<pre>Run    rv_2d96d581a27245fa
+Patch  ad1fef1c6df28328c0af4a4ff21561643c64ee979aac732d471e14b86253a6d6
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   47ba73808c78bbe8ac5d1dcbbc56e9753a87d09383074651eca6633b7af31d78</pre></details>
+
+<details><summary><b>alternative.diff</b><span class="VERIFIED_FOR_SCOPE">Verified for scope</span>
+</summary>
+<div class="scroll"><table><thead><tr><th>Rule</th><th>Base</th><th>Change</th><th>Finding</th></tr></thead>
+<tbody><tr><td>No discount on an empty list</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Ignore a repeated code</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Allow two different coupons</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Ignore nonadjacent repeats</td><td>FAIL</td><td>PASS</td><td>—</td></tr><tr><td>Single B remains valid</td><td>PASS</td><td>PASS</td><td>—</td></tr><tr><td>Repeating any existing item preserves the result (seed distinct, policy repeat)</td><td>FAIL</td><td>PASS</td><td>—</td></tr></tbody></table></div>
+
+<pre>duplicate · base 800
+change 900</pre>
+<pre>separated · base 750
+change 850</pre>
+<pre>repeat_1 · base 800
+change 850</pre>
+<pre>Run    rv_dcc9e3e3c15a4993
+Patch  db7023828d5edf32355f588f451ec8f232599f2c4822d539b9c9d2cd894bc103
+Runner sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42
+Seal   47ba73808c78bbe8ac5d1dcbbc56e9753a87d09383074651eca6633b7af31d78</pre></details>
+</article>
+<footer>Each result applies only to the registered checks. The counts describe these runs and do not establish general accuracy.</footer></main></body></html>

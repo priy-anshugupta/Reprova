@@ -154,6 +154,27 @@ def test_fixture_gate():
     assert sum("replay" in r for r in rows) == 5
 
 
+def test_v2_fixture_gate():
+    import runpy
+
+    root = Path(__file__).parents[1]
+    expected = runpy.run_path(str(root / "benchmarks/release.py"))["EXPECTED"]
+    rows = [
+        json.loads(line)
+        for line in (root / "docs/examples/release-v2.jsonl").read_text().splitlines()
+    ]
+    assert len(rows) == sum(map(len, expected.values()))
+    assert len({r["run_id"] for r in rows}) == len(rows)
+    for name, variants in expected.items():
+        assert variants.keys() == fixture(name)[2].keys()
+        for change, findings in variants.items():
+            (row,) = [r for r in rows if (r["case"], r["change"]) == (name, change)]
+            assert row["runner"] == "docker" and row["passed"]
+            assert row["expected"] == row["findings"] == findings
+            assert row["decision"] == ("CHANGES_REQUIRED" if findings else "VERIFIED_FOR_SCOPE")
+            assert bool(row.get("replay")) == bool(findings)
+
+
 def test_drift_retries_once(monkeypatch):
     from reprova import draft
 

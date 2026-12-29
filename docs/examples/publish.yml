@@ -1,0 +1,56 @@
+# Inactive example. Do not activate before the owner approves a license and a public release.
+name: Publish Reprova CLI
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Require matching version and license
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, tomllib
+          project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
+          assert project["name"] == "reprova-cli"
+          assert os.environ["GITHUB_REF_NAME"] == "v" + project["version"]
+          assert project.get("license") and pathlib.Path("LICENSE").read_text().strip()
+          PY
+      - name: Build and test the distribution
+        run: |
+          python3 -m pip install --user uv==0.13.6
+          export PATH="$HOME/.local/bin:$PATH"
+          uv sync --locked --all-extras
+          uv run --locked ruff check src tests scripts benchmarks
+          uv run --locked ruff format --check src tests scripts benchmarks
+          uv build
+          uv venv --python 3.12 "$RUNNER_TEMP/check"
+          uv pip install --python "$RUNNER_TEMP/check/bin/python" dist/*.whl
+          "$RUNNER_TEMP/check/bin/python" -I scripts/check_package.py
+          REPROVA_TEST_DOCKER=1 REPROVA_TEST_MCP=1 uv run --locked --all-extras pytest -q
+          "$RUNNER_TEMP/check/bin/python" -I benchmarks/release.py "$RUNNER_TEMP/fixtures.jsonl"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: checked-distributions
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: checked-distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086

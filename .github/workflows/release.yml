@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   fixtures:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_name == github.event.repository.default_branch || (github.ref == 'refs/heads/validation/reprova-field-trials' && !inputs.historical)
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -23,11 +23,13 @@ jobs:
           export PATH="$HOME/.local/bin:$PATH"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           uv sync --locked
-          uv build --wheel
-          docker build -t reprova-runner:local runner
+          uv build
+          uv venv --python 3.12 "$RUNNER_TEMP/check"
+          uv pip install --python "$RUNNER_TEMP/check/bin/python" dist/*.whl
+          "$RUNNER_TEMP/check/bin/python" -I scripts/check_package.py
       - name: Verify release decisions and replay every rejection
         run: |
-          uv run --no-project --isolated --with dist/*.whl python benchmarks/release.py release.jsonl
+          "$RUNNER_TEMP/check/bin/python" -I benchmarks/release.py release.jsonl
           uv run --locked python benchmarks/survivor.py
           cat release.jsonl >> "$GITHUB_STEP_SUMMARY"
       - name: Historical fixtures

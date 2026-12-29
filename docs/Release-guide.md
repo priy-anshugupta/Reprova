@@ -44,7 +44,8 @@ Only the explicit `--submit` flag sends a check. Use a separate trusted publishi
 
 | Exercise | Local result |
 | --- | --- |
-| [Eight deterministic comparisons](examples/release.jsonl) | Three valid patches accepted, five faulty patches rejected. All five rejections replayed. Total measured comparison and replay time was 179.61 seconds on this machine. |
+| [Nine comparisons with protocol v2](examples/release-v2.jsonl) | Three valid patches accepted and six faulty patches rejected. All six rejections replayed. The first-code shortcut was tested with the approved repeat example. The gate checks that every finding matches. |
+| [Previous eight comparisons](examples/release.jsonl) | Earlier development baseline with three accepted fixes and five replayed rejections. |
 | [Historical module checks](../benchmarks/README.md) | Both upstream changes passed. Both deliberately incomplete changes failed. |
 | Local model | A reviewed three-check coupon draft reproduced the reported result. The model's initial wording needed editing. |
 | GitHub | Local commit comparison, offline check preview and simulated HTTP responses. Live submission remains untested. |

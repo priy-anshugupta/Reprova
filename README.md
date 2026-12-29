@@ -10,6 +10,12 @@
 
 Reprova is a local command-line tool for reviewing patches written by developers or coding agents. Give it a small set of files, the reported symptom, and the behavior you want to protect. It runs the same checks three times on the original code and three times on the patch, then saves an HTML report and replayable evidence.
 
+**A patch can pass its author's test and still miss part of the rule.** In the [agent-assisted review](docs/examples/reports/agent-review.html), the author's duplicate-coupon test turns green. Repeating a different coupon still produces the wrong price. [Compare three fixes](docs/examples/reports/patch-comparison.html) to see the exact input that separates them. Open the HTML files locally.
+
+[Review mixed commits, investigate an issue and export a regression test](docs/Review.md) · [Research and upgrade decisions](IMPROVEMENT.md)
+
+[Try the independent review exercise](docs/Independent-test.md) · [Two real fixes after green CI](benchmarks/natural/README.md) · [MIT license](LICENSE)
+
 ## A fix that passes the example can still break the cart
 
 A cart starts at 1,000. Coupon A saves 100 and B saves 50. Each code should count once. A developer fixes the double discount by applying only the first coupon.
@@ -24,24 +30,30 @@ Reprova returns `CHANGES_REQUIRED` for the first patch. The report shows the new
 
 ## Quickstart
 
-Install [uv](https://docs.astral.sh/uv/), Git, and Docker with Linux containers. The project pins Python 3.12. The first setup downloads packages and builds the runner. The demo needs no model, API key, or GitHub account.
+Install [uv](https://docs.astral.sh/uv/), Git and Docker with Linux containers. From this checkout, install the CLI with **`uv tool install .`**. Python 3.12 is the tested version. This is a local preview. The PyPI distribution called `reprova` is a different project.
 
 ```sh
-git clone https://github.com/priy-anshugupta/Reprova.git
-cd Reprova
-uv sync --locked
-docker build -t reprova-runner:local runner
-uv run reprova doctor
-uv run reprova demo coupons --change correct
+uv tool install .
+reprova demo --change correct
+reprova demo --change first-only
+reprova report
 ```
 
-Expect `VERIFIED_FOR_SCOPE` and a path to `report.html`. Now try the first-coupon patch.
+The demo builds a missing Python runner from the installed package. Initial setup needs network access. The tests run offline without a model or API key. The first fix passes. The second deliberately exits 1 because it breaks valid coupon combinations. Open the path printed by `reprova report` to see why.
+
+## Review your first fix
+
+Start in your own Git project with the original bug committed. The wizard asks for a public Python function, an observed failure, a working example and an optional related input. It reads source without importing it.
 
 ```sh
-uv run reprova demo coupons --change first-only
+reprova init --auto
+reprova reproduce
+# Edit the tracked production file to fix the bug.
+reprova verify
+reprova report
 ```
 
-This command intentionally exits with code 1. Open the printed report path or run `uv run reprova history --name coupons` to find both reviews.
+With `--auto`, review the suggested examples and results before accepting them. For an existing case run `reprova challenge --auto` to preview extra checks. Automatic suggestions require no model. Plain `verify` checks tracked edits against HEAD. It excludes untracked files and blocks changes outside the declared production files. For committed changes or pull requests that include tests, use `reprova review --base main --head HEAD` or `reprova review --pr 123 --fetch`. Read the [walkthrough](docs/CLI.md#start-in-your-own-project) for exact inputs, the [package guide](PACKAGE.md) for setup and the [release checklist](docs/Readiness.md) for current limitations.
 
 ## Supported languages
 
@@ -56,9 +68,9 @@ Each case uses one language and framework. Build the base runner above, then bui
 | Java | JUnit Jupiter | Java | [Static method](docs/examples/languages/java/case.json) |
 
 ```sh
-docker build -t reprova-node:local runner/node
-docker build -t reprova-go:local runner/go
-docker build -t reprova-java:local runner/java
+reprova setup --language javascript
+reprova setup --language go
+reprova setup --language java
 ```
 
 The [language guide](docs/Languages.md) covers test selection, supported call shapes, and TypeScript strict mode. For projects with packages, [prepare a dependency image](docs/Dependencies.md) from an npm lockfile, Go modules, a flat Maven POM, or a Gradle lockfile. Complex builds and custom build scripts require additional setup.
@@ -90,6 +102,12 @@ A verified patch passed the declared checks in the recorded environment. The res
 - **Optional AI drafting** · [Ollama can propose checks](docs/CLI.md#optional-ai-drafting) for review. Built-in search works locally. [CodeAtlas](https://github.com/priy-anshugupta/CodeAtlas) is optional for repository context.
 - **Automation** · Use [local HTTP and MCP](docs/Local-API.md) with an approved registry, or [compare Git commits](docs/CLI.md#review-a-git-change) in CI. The included review workflow is a manual template.
 
+## Public pull request pilot
+
+Reprova reproduced **10 reported symptoms in four new Python projects**. Nine proposed revisions passed the scoped examples. On [JMESPath #393](https://github.com/jmespath/jmespath.py/pull/393), three of the PR's own tests confirmed the remaining lexer offset error. Five open PRs were checked against live GitHub metadata. No reviews were posted.
+
+In a separate experiment, three of nine deliberately weakened fixes passed the PR authors’ changed tests. Reprova’s full set of approved examples caught all three. With two examples per fix, one investigator caught two and then three after reshuffling. Two agents caught two both times. Reprova keeps one optional investigator. [See each result](benchmarks/pr_pilot/results.md) or [repeat the study](benchmarks/pr_pilot/README.md).
+
 ## Historical validation
 
 Reprova reproduced **25 selected issues across five repositories** and verified their scoped upstream fixes. Five additional deliberately flawed patches each triggered an incomplete-fix finding and a regression. The tests were written with access to the known fixes. Two Go issues share one commit.
@@ -107,10 +125,11 @@ Reprova reproduced **25 selected issues across five repositories** and verified 
 | [docs](docs/) | Guides, example cases, and saved reports |
 
 ```sh
-uv run ruff check src tests benchmarks
-uv run ruff format --check src tests benchmarks
+uv sync --locked
+uv run ruff check src tests benchmarks scripts
+uv run ruff format --check src tests benchmarks scripts
 uv run pytest -q
-uv build --wheel
+uv build
 ```
 
 See [integration setup](docs/Validation.md#installation-checks) for the Docker, language, dependency, and MCP suites.

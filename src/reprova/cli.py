@@ -14,9 +14,11 @@ from rich.console import Console
 from rich.table import Table
 
 from . import engine
+from .bootstrap import auto_setup
 from .demo import fixture
 from .domain import Blocked, Case, canonical, digest, safe
 from .draft import context, propose
+from .onboarding import case_path
 from .runner import runtime
 from .trees import revision_diff, snapshot
 
@@ -43,6 +45,14 @@ def show(result, as_json, exit_status=True):
     if as_json:
         print(json.dumps({**result, "report": str(report)}))
     else:
+        if scope := result.get("review"):
+            console.print("Scoped production comparison only", style="bold")
+            for item in scope["paths"]:
+                console.print(item["role"], item["path"])
+            for row in scope.get("author", []):
+                console.print("Separate author test", row["node"], row["outcome"])
+            if "author_error" in scope:
+                console.print("Author tests inconclusive", scope["author_error"])
         table = Table(
             title=f"Reprova  /  {result['case']}  /  {result['run_id']}", title_justify="left"
         )
@@ -54,6 +64,8 @@ def show(result, as_json, exit_status=True):
         console.print(
             result["decision"], style="bold green" if result["exit_code"] == 0 else "bold yellow"
         )
+        for note in result.get("limitations", []):
+            console.print(note, style="yellow")
         for row in result["rows"]:
             if row["finding"]:
                 console.print(
@@ -67,6 +79,47 @@ def show(result, as_json, exit_status=True):
 def resolve(path, repo):
     case = Case.load(path)
     return case, snapshot(case, repo or path.parent / case.repo_path)
+
+
+@app.command()
+def setup(language: str = "python", rebuild: bool = False):
+    """Build a missing Linux runner from the bundled files. Use --rebuild to refresh."""
+    from .bootstrap import ensure
+
+    print(json.dumps(ensure(language, rebuild=rebuild), indent=2))
+
+
+@app.command("init")
+def init_project(
+    repo: Repo = Path("."),
+    file: str | None = None,
+    function: str | None = None,
+    include: list[str] | None = None,
+    auto: bool = False,
+):
+    """Create reprova.json interactively for a Python function without running the code."""
+    from .onboarding import initialize
+
+    initialize(repo, file, function, include or [], auto=auto)
+
+
+@app.command()
+def workflow(repo: Repo = Path(".")):
+    """Write a read-only GitHub Actions review workflow without overwriting a file."""
+    from .onboarding import install_workflow
+
+    install_workflow(repo)
+
+
+@app.command()
+def report(run_id: Annotated[str | None, typer.Argument()] = None):
+    """Validate the evidence bundle and print its HTML path. Defaults to the latest run."""
+    if not run_id:
+        rows = engine.history()
+        if not rows:
+            raise ValueError("No saved runs. Try reprova demo --change correct.")
+        run_id = rows[0]["id"]
+    print(engine.stored(run_id) / "report.html")
 
 
 @app.command()
@@ -127,17 +180,22 @@ def demo(
             c.model_dump_json(indent=2, exclude_unset=True), encoding="utf8"
         )
         (out / "issue.md").write_text(c.issue, encoding="utf8")
+    auto_setup(c, trusted_local)
     show(engine.run(c, f, local=trusted_local, patch=variants[change], label=change), as_json)
 
 
 @app.command()
 def reproduce(
-    case: CasePath, repo: Repo | None = None, trusted_local: Local = False, as_json: Json = False
+    case: CasePath | None = None,
+    repo: Repo | None = None,
+    trusted_local: Local = False,
+    as_json: Json = False,
 ):
     """Confirm a reported symptom on the approved base in three fresh runs."""
-    c, f = resolve(case, repo)
+    c, f = resolve(case or case_path(repo or Path(".")), repo)
     if c.preservation:
         raise ValueError("Reproduction needs a primary symptom")
+    auto_setup(c, trusted_local)
     show(engine.run(c, f, local=trusted_local), as_json)
 
 
@@ -155,7 +213,16 @@ def verify(
     trusted_local: Local = False,
     as_json: Json = False,
 ):
-    """Review a source-only diff against a case or an existing run ID."""
+    """Compare tracked edits against HEAD, or provide a patch or pinned commit."""
+    from . import review as mixed
+
+    if not case and not run_id:
+        case = case_path(repo or Path("."))
+        if not (patch or head or pr or preservation_only or trusted_local):
+            from .workspace import verify_edits
+
+            show(verify_edits(case, repo), as_json)
+            return
     if bool(case) == bool(run_id):
         raise ValueError("Choose either --case or a sealed run ID")
     if bool(patch) == bool(head) or (pr and not head):
@@ -171,17 +238,33 @@ def verify(
         c, f = resolve(case, repo)
     if preservation_only != c.preservation:
         raise ValueError("Use --preservation-only exactly when the case has no primary")
+    project = repo or case.parent / c.repo_path
+    finish = None
+    if pr:
+        pr = mixed.pr_name(project, pr)
+        if c.base_sha == "snapshot":
+            raise ValueError("Use review --pr for an unpinned case.")
+        _, target, change = mixed.pin(c, project, None, head, pr)
+
+        def finish():
+            mixed.freshness(pr, target, change)
+
+    auto_setup(c, trusted_local)
 
     def read_change():
         if patch:
             return patch.read_bytes()
-        return revision_diff(c, repo or case.parent / c.repo_path, head, pr)
+        return revision_diff(c, project, head)
 
     label = patch.name if patch else f"{pr or 'commit'} @ {head}"
     if run_id:
-        result = engine.rerun(root, repo, read_change, trusted_local, compare=True, label=label)
+        result = engine.rerun(
+            root, repo, read_change, trusted_local, compare=True, label=label, review=finish
+        )
     else:
-        result = engine.run(c, f, local=trusted_local, patch=read_change, label=label)
+        result = engine.run(
+            c, f, local=trusted_local, patch=read_change, label=label, review=finish
+        )
     show(result, as_json)
 
 
@@ -481,13 +564,14 @@ def ci(
     head: Annotated[str, typer.Option()],
     summary: Annotated[Path, typer.Option()],
     repo: Repo = Path("."),
+    mixed: bool = False,
 ):
     """Review a complete local commit diff in Docker and write a Markdown job summary."""
     from .ci import review
     from .ci import summary as render_summary
 
     try:
-        result = review(repo, case, target, head)
+        result = review(repo, case, target, head, mixed=mixed)
     except (
         Blocked,
         ValueError,
@@ -540,7 +624,7 @@ def api(
     try:
         from .api import serve
     except ImportError:
-        raise Blocked("Install reprova[api] or run uv run --extra api reprova api") from None
+        raise Blocked("Install reprova-cli[api] or run uv run --extra api reprova api") from None
     serve(registry, port)
 
 
@@ -550,6 +634,250 @@ def mcp(registry: Annotated[Path, typer.Option(exists=True, dir_okay=False)]):
     from .service import serve
 
     serve(registry)
+
+
+@app.command()
+def investigate(
+    issue: Annotated[Path, typer.Option(exists=True, dir_okay=False)],
+    file: Annotated[list[str], typer.Option(help="Repeat for each approved Python source.")],
+    model: Annotated[str, typer.Option()],
+    out: Annotated[Path, typer.Option()],
+    repo: Repo = Path("."),
+    base: str | None = None,
+    answer: Path | None = None,
+    strategy: str = "lexical",
+    image: str = "reprova-runner:local",
+):
+    """Ask one local Ollama agent to propose and try calls on the approved base in Docker."""
+    from .agent import investigate as investigate_issue
+
+    result = investigate_issue(repo, issue, file, model, out, base, answer, strategy, image)
+    print(json.dumps(result, indent=2))
+
+
+def save_proposal(c, case, out, kind):
+    from .trees import hashes
+
+    if out.suffix != ".json" or out.resolve().parent != case.resolve().parent:
+        raise ValueError("Choose a new JSON file beside the original case")
+    identity = digest(canonical(hashes(snapshot(c, case.parent / c.repo_path))))
+    if c.proposal and c.proposal != identity:
+        raise Blocked("Source changed since the proposal was generated")
+    c.proposal = identity
+    c.proposal_kind = kind
+    c.approved = False
+    with out.open("x", encoding="utf8") as stream:
+        stream.write(c.model_dump_json(indent=2, exclude_unset=True))
+    print(f"Review {out}, then set approved to true if the rules are correct.")
+
+
+@app.command()
+def challenge(
+    case: CasePath | None = None,
+    policy: str | None = None,
+    seed: str | None = None,
+    budget: int = 3,
+    out: Path | None = None,
+    auto: bool = False,
+):
+    """Preview suggested inputs or save a rule expansion for review."""
+    from .challenge import challenge as derive
+    from .challenge import suggest
+
+    case = case or case_path(Path("."))
+    c = Case.load(case)
+    if auto:
+        from .edges import expanded, proposals, unanswered
+
+        if policy or seed:
+            raise ValueError("Use --auto alone or supply a policy and seed.")
+        extra = proposals(c, budget)
+        if out:
+            if not extra:
+                raise ValueError(
+                    "No justified expected values. Preview with --auto and specify the expected results."
+                )
+            save_proposal(expanded(c, extra), case, out, "rule")
+        else:
+            print(
+                json.dumps(
+                    dict(
+                        suggestions=[v.model_dump(exclude_unset=True) for v in extra],
+                        needs_expected=[] if extra else unanswered(c, budget),
+                    ),
+                    indent=2,
+                )
+            )
+        return
+    if not policy and not seed:
+        if out:
+            raise ValueError("Choose --policy and --seed to create a proposal")
+        print(json.dumps(dict(suggestion=suggest(c)), indent=2))
+        return
+    if not seed or not policy:
+        raise ValueError("Supply both --seed and --policy")
+    richer = derive(c, seed, policy, budget, preview=not out)
+    if out:
+        save_proposal(richer, case, out, "rule")
+    else:
+        print(
+            json.dumps(
+                [i.model_dump(exclude_unset=True) for i in richer.checks[len(c.checks) :]], indent=2
+            )
+        )
+
+
+@app.command()
+def review(
+    case: CasePath | None = None,
+    repo: Repo | None = None,
+    base: str | None = None,
+    head: str | None = None,
+    pr: str | None = None,
+    fetch: bool = False,
+    plan: bool = False,
+    author_test: list[str] | None = None,
+    issue: Path | None = None,
+    file: list[str] | None = None,
+    model: str | None = None,
+    out: Path | None = None,
+    interactive: bool = False,
+    as_json: Json = False,
+):
+    """Review pinned Git commits in Docker. Use --plan to inspect excluded paths first."""
+    from . import review as mixed
+    from .agent import investigate as investigate_issue
+    from .challenge import challenge as derive
+    from .challenge import suggest
+
+    if interactive and (as_json or plan):
+        raise ValueError("Interactive review cannot run with --json or --plan")
+    if fetch and not pr:
+        raise ValueError("--fetch requires --pr")
+    if not issue and not case:
+        case = case_path(repo or Path("."))
+    if pr:
+        project = repo or (case.parent / Case.load(case).repo_path if case else Path("."))
+        pr = mixed.pr_name(project, pr)
+        if fetch:
+            pinned_base, pinned_head = mixed.fetch_missing(project, pr)
+            base, head = base or pinned_base, head or pinned_head
+    if issue:
+        if case or not (file and model and out and interactive and (base or pr)):
+            raise ValueError(
+                "For --issue use --interactive, --file, --model, --out and --base or --pr"
+            )
+        root = repo or Path(".")
+        target, commit = mixed.revisions(root, base, head, pr)
+        original = mixed.merge_base(root, target, commit)
+        receipt = investigate_issue(root, issue, file, model, out, original)
+        console.print("Base-only investigation", receipt["context"])
+        c = Case.load(out)
+    else:
+        if not case or any((file, model, out)):
+            raise ValueError("Supply --case, or use the interactive --issue workflow")
+        c = Case.load(case)
+        root = repo or case.parent / c.repo_path
+        if not base and not pr and c.base_sha == "snapshot":
+            raise ValueError("Specify --base or --pr for an unpinned case")
+        c, target, commit = mixed.pin(c, root, base, head, pr)
+    if interactive:
+        console.print(c.model_dump_json(indent=2, exclude_unset=True), soft_wrap=True)
+        if not typer.confirm("Approve these checks and expected results for this run?"):
+            raise Blocked("Review declined. No candidate was tested.")
+        c.approved = True
+        if hint := (receipt["next_check"] if issue else suggest(c)):
+            console.print(json.dumps(hint, indent=2))
+            if typer.confirm("Does this rule apply? Include the displayed example?"):
+                c = derive(c, hint["seed"], hint["policy"], 1)
+                c.approved = True
+        scope = mixed.plan(c, root, commit)
+        for path in scope["paths"]:
+            console.print(path["role"], path["path"])
+        if not scope["ready"] or not typer.confirm("Run this scoped comparison in Docker?"):
+            raise Blocked("No comparison run. Check the planned scope.")
+    if plan:
+        info = mixed.plan(c, root, commit)
+        print(json.dumps(info, indent=None if as_json else 2))
+        if not info["ready"]:
+            raise typer.Exit(3)
+        return
+    auto_setup(c)
+    result = mixed.run(c, root, commit, target, pr, author_test or [])
+    show(result, as_json)
+
+
+@app.command("export-test")
+def export_test(
+    run_id: str, check: Annotated[str, typer.Option()], out: Annotated[Path, typer.Option()]
+):
+    """Export one failing Python example or locate its existing test node."""
+    from .evidence import export_test as save
+
+    print(json.dumps(save(run_id, check, out), indent=2))
+
+
+@app.command()
+def remember(
+    run_id: str,
+    check: Annotated[str, typer.Option()],
+    case: CasePath,
+    out: Annotated[Path, typer.Option()],
+):
+    """Suggest a prior finding as a preservation check on a newer, fixed base."""
+    from .evidence import recall
+
+    save_proposal(recall(Case.load(case), run_id, check), case, out, "history")
+
+
+@app.command()
+def compare(
+    case: CasePath,
+    patch: Annotated[list[Path], typer.Option(exists=True, dir_okay=False)],
+    out: Annotated[Path, typer.Option()],
+    repo: Repo | None = None,
+    trusted_local: Local = False,
+):
+    """Test 2–20 alternative patches against one seal and write an offline comparison."""
+    from .evidence import differences
+    from .gallery import render
+
+    if not 2 <= len(patch) <= 20 or out.exists():
+        raise ValueError("Use 2–20 --patch options and a new output path")
+    c, files = resolve(case, repo)
+    results = []
+    for path in patch:
+        results.append(
+            engine.run(
+                c,
+                files,
+                local=trusted_local,
+                patch=path.read_bytes,
+                required_seal=results[0]["seal"] if results else None,
+                label=path.name,
+            )
+        )
+    ids = [r["run_id"] for r in results]
+    with out.open("x", encoding="utf8") as stream:
+        stream.write(
+            render(ids, "Patch comparison", "Same checks, original source and environment.")
+        )
+    diff = differences(results)
+    print(
+        json.dumps(
+            dict(
+                runs=[
+                    dict(run_id=r["run_id"], patch=r["label"], decision=r["decision"])
+                    for r in results
+                ],
+                report=str(out),
+                distinguishing_checks=len(diff),
+                first=diff[0] if diff else None,
+            ),
+            indent=2,
+        )
+    )
+    raise typer.Exit(max(r["exit_code"] for r in results))
 
 
 def main():

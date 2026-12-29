@@ -1,0 +1,216 @@
+{
+  "earlier": {
+    "decision": "CHANGES_REQUIRED",
+    "reproduction": "REPRODUCED",
+    "run_id": "rv_f4fd968a64894c94",
+    "seal": "24ee29c698c8b0a3494c8bd7f3d30a103e3f333199e79a98c67717b4a0797374",
+    "patch": "0742f19021d99899694f9a19a618ab970dbfc95f4c522aeca3a6a51557221274",
+    "rows": [
+      {
+        "id": "primary",
+        "rule": "Copy a plain version range",
+        "role": "primary",
+        "node": "test_reprova_generated.py::test_primary",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            "plain"
+          ],
+          "kwargs": {}
+        },
+        "expected": "equal",
+        "before": "constructor rejected copy",
+        "actual": "equal"
+      },
+      {
+        "id": "control",
+        "rule": "Membership inside the bounds",
+        "role": "control",
+        "node": "test_reprova_generated.py::test_control",
+        "base": "PASS",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            "control"
+          ],
+          "kwargs": {}
+        },
+        "expected": true,
+        "before": true,
+        "actual": true
+      },
+      {
+        "id": "companion",
+        "rule": "Copy the subclass slot",
+        "role": "companion",
+        "node": "test_reprova_generated.py::test_companion",
+        "base": "FAIL",
+        "candidate": "FAIL",
+        "finding": "PARTIAL_FIX",
+        "input": {
+          "args": [
+            "slot"
+          ],
+          "kwargs": {}
+        },
+        "expected": "stable",
+        "before": "constructor rejected copy",
+        "actual": "missing label"
+      }
+    ],
+    "backend": {
+      "kind": "docker",
+      "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+      "worker": "631a1beeae7dac2360ad25bcbac43d7f04d2bcd05caa2b278dfc98cd60082cd3"
+    },
+    "attempts": 3,
+    "review": {
+      "base": "713d0d78924ab2686c513dde058ce6aafc63e766",
+      "head": "44e3a65b0757bbe19ea8fe2d4b0440e7fa2fad9e",
+      "paths": [
+        {
+          "path": "src/packaging/ranges.py",
+          "status": "M",
+          "role": "production",
+          "before": "9ab069630b1662ae801dabc6fc1c28b03501ad1d",
+          "after": "86824da5f89f9a419e00b6aca3b1bda19c27daf4",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        },
+        {
+          "path": "tests/test_ranges.py",
+          "status": "M",
+          "role": "author-test",
+          "before": "103ebbf1c2e6e3723081b11f5931597630022755",
+          "after": "ccd183a737fb00c20843994347a29813e654abc3",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        }
+      ],
+      "full_diff": "aeeee59e6a434b27f6f69cfb82f2cbe9d6f1d09bf79a910e38d2917648bb126a",
+      "ready": true,
+      "target": "713d0d78924ab2686c513dde058ce6aafc63e766",
+      "pr": null
+    },
+    "order": [
+      "declared",
+      "reverse",
+      "declared"
+    ],
+    "timing": {
+      "parallel_trials": 3,
+      "base_seconds": 5.89,
+      "comparison_seconds": 6.516
+    }
+  },
+  "later": {
+    "decision": "VERIFIED_FOR_SCOPE",
+    "reproduction": "REPRODUCED",
+    "run_id": "rv_795b6fecb4764633",
+    "seal": "24ee29c698c8b0a3494c8bd7f3d30a103e3f333199e79a98c67717b4a0797374",
+    "patch": "051d4564b5e3d528af785d43acc9d8160a83854f359ae62eb8de4ebc99b4e022",
+    "rows": [
+      {
+        "id": "primary",
+        "rule": "Copy a plain version range",
+        "role": "primary",
+        "node": "test_reprova_generated.py::test_primary",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            "plain"
+          ],
+          "kwargs": {}
+        },
+        "expected": "equal",
+        "before": "constructor rejected copy",
+        "actual": "equal"
+      },
+      {
+        "id": "control",
+        "rule": "Membership inside the bounds",
+        "role": "control",
+        "node": "test_reprova_generated.py::test_control",
+        "base": "PASS",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            "control"
+          ],
+          "kwargs": {}
+        },
+        "expected": true,
+        "before": true,
+        "actual": true
+      },
+      {
+        "id": "companion",
+        "rule": "Copy the subclass slot",
+        "role": "companion",
+        "node": "test_reprova_generated.py::test_companion",
+        "base": "FAIL",
+        "candidate": "PASS",
+        "finding": null,
+        "input": {
+          "args": [
+            "slot"
+          ],
+          "kwargs": {}
+        },
+        "expected": "stable",
+        "before": "constructor rejected copy",
+        "actual": "stable"
+      }
+    ],
+    "backend": {
+      "kind": "docker",
+      "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+      "worker": "631a1beeae7dac2360ad25bcbac43d7f04d2bcd05caa2b278dfc98cd60082cd3"
+    },
+    "attempts": 3,
+    "review": {
+      "base": "713d0d78924ab2686c513dde058ce6aafc63e766",
+      "head": "500765619f4dec70449550b4a381e9493b4120e8",
+      "paths": [
+        {
+          "path": "src/packaging/ranges.py",
+          "status": "M",
+          "role": "production",
+          "before": "9ab069630b1662ae801dabc6fc1c28b03501ad1d",
+          "after": "edc7cf7610910212d93874148864e3f713477b64",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        },
+        {
+          "path": "tests/test_ranges.py",
+          "status": "M",
+          "role": "author-test",
+          "before": "103ebbf1c2e6e3723081b11f5931597630022755",
+          "after": "4484d2dc993218fe42647034711114f6498fe9b1",
+          "old_mode": "100644",
+          "new_mode": "100644"
+        }
+      ],
+      "full_diff": "cb32e21ec8d06eb58b7b00c86205ba4d79865c8f5fedea50d0b517a446c813a0",
+      "ready": true,
+      "target": "713d0d78924ab2686c513dde058ce6aafc63e766",
+      "pr": null
+    },
+    "order": [
+      "declared",
+      "reverse",
+      "declared"
+    ],
+    "timing": {
+      "parallel_trials": 3,
+      "base_seconds": 5.281,
+      "comparison_seconds": 6.938
+    }
+  }
+}

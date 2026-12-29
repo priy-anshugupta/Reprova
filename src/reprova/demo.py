@@ -35,7 +35,11 @@ def diff(path, base, change):
 
 def fixture(name):
     if name == "coupons":
-        issue = "Cart.total applies code A twice. total(['A','A']) returns 800 instead of 900. A saves 100 and B saves 50. Both codes may be used together, each exactly once, on a 1000 cart."
+        issue = (
+            "Cart.total applies code A twice. total(['A','A']) returns 800 instead of 900. "
+            "A saves 100 and B saves 50. Both codes may be used together, each exactly once, "
+            "on a 1000 cart. total(['A']) should return 900. total(['A','B']) should return 850."
+        )
         items = [
             ("empty", "control", "", 1000, "No discount on an empty list"),
             ("duplicate", "primary", "AA", 900, "Ignore a repeated code"),
@@ -60,6 +64,7 @@ def fixture(name):
             k: source.replace("in codes)", f"in {expr})")
             for k, expr in {
                 "first-only": "codes[:1]",
+                "first-code": "(codes[:1] + [x for x in codes[1:] if x != codes[0]])",
                 "adjacent": "[x for i, x in enumerate(codes) if not i or codes[i - 1] != x]",
                 "correct": "set(codes)",
                 "alternative": "dict.fromkeys(codes)",

@@ -2,9 +2,66 @@
 
 Start with the [quickstart](../README.md#quickstart). Run all commands from the repository root.
 
+For the optional investigation agent, mixed commits, challenge rules, patch comparison and standalone tests, use the [review guide](Review.md).
+
+## Start in your own project
+
+From the Reprova checkout run `uv tool install .`. Then change to your own Git project. The installed CLI includes the runner recipes and templates. Install Docker separately and start its Linux engine. Use `reprova setup` to build the default image ahead of time. Use `--rebuild` to refresh an existing tag deliberately. TypeScript and JavaScript share the Node image.
+
+Suppose your committed `fees.py` defines `def fee(n): return n` and fees must never go below zero. Run `reprova init --file fees.py --function fee`. Enter the following answers.
+
+| Prompt | Answer |
+| --- | --- |
+| Intended behavior | Clamp negative fees to zero |
+| Failing arguments | `[-1]` |
+| Observed result | `-1` |
+| Correct result | `0` |
+| Working arguments and expected result | `[1]` then `1` |
+| Add a related example | `y` |
+| Related arguments and expected result | `[-2]` then `0` |
+| Save | `y` |
+
+Review `reprova.json`. Keep `.reprova/` out of version control. The case contains the examples and should be committed only when appropriate. For a `src/` layout the wizard sets the import root. Pass `--include path/to/file.py` repeatedly for additional files to import. The wizard accepts positional inputs. Use the full case format for keyword arguments, fixtures, multiple editable files and other languages.
+
+1. Run `reprova reproduce` on the original code. Expect `REPRODUCED`.
+2. Try `return 0 if n == -1 else n`. Run `reprova verify`. It reports a partial fix for `[-2]`.
+3. Change the function to `return max(0, n)`. Run `reprova verify` again. Expect `VERIFIED_FOR_SCOPE`.
+4. Run `reprova report` for the latest validated HTML path or `reprova report RUN_ID` for a specific comparison.
+
+Plain `verify` uses the original files from HEAD and the combined staged and unstaged diff of tracked files. Run from the repository root. No stashing or checkout is required. Untracked files are excluded. A change to HEAD or to the tracked diff during comparison stops the verdict. When a fix is committed, use `reprova review --base main --head HEAD`. Use `reprova review --pr 123 --fetch --plan` for a public PR inventory before running without `--plan`. Review the selected files and trust the code before executing it.
+
+The demo, reproduce, verify and review commands prepare missing bundled images automatically. Setup can download dependencies. `doctor`, `--plan`, the Python SDK, offline replay and custom images never silently trigger an image build. A Docker failure never switches to host execution.
+
+### Automatic edge cases and faster trials
+
+Use `reprova init --auto` to detect a single top-level Python module and propose related checks after entering the observed failure and one working example. For example, “Clamp negative fees to zero” with -1 and 1 prompts for approval of checks including -2 and 0. Explicit integer cutoffs such as “at least 18” can suggest neighbors for a boolean result. Supported list and text rules include duplicate handling, permutation, surrounding whitespace and case folding. These are heuristics. Confirm the intended domain and expected results. Acceptance defaults to no. When no supported rule applies, the wizard can offer inputs and ask for a result.
+
+For an existing case run `reprova challenge --auto --budget 3`. To save an unapproved proposal use `--out expanded.json` beside the original. Inspect the output and set `approved` to true only if all inferred examples are correct. The file is bound to the original source inventory. For a working-tree edit create the proposal against the clean base first and use `reprova verify --case expanded.json --patch fix.diff` with that original tree available.
+
+Use `REPROVA_JOBS=3 reprova verify` on POSIX, or set `$env:REPROVA_JOBS = "3"` in PowerShell before verification. Values 1 through 3 bound the number of simultaneous Docker trials for a single revision. Default 1. Higher values can triple peak resource demands. Baseline workers always finish before patch evaluation. Trusted host execution and sessions with progress callbacks remain sequential. The result records the chosen concurrency in `timing.parallel_trials`. [Measured comparison](../benchmarks/natural/README.md#time-for-repeated-trials)
+
+### GitHub Actions
+
+Run `reprova workflow` to write a manual advisory workflow in a consumer repository. It refuses to overwrite an existing file. Set the repository variable `REPROVA_REVISION` to a **reviewed 40-character commit** containing this installer in `priy-anshugupta/Reprova`. This requires making that source revision accessible to the runner first. Commit the reviewed workflow and `reprova.json` to the consumer's default branch. From Actions, select **Reprova review** and enter an open PR number targeting that branch. No API write permission is used. The workflow reads the case from the trusted target, runs the production diff in Docker and checks both commits again before displaying a summary. The action supports the default Python image. It does not execute an entire upstream suite.
+
+### Python SDK preview
+
+Install the project into the calling application's isolated environment with `python -m pip install /path/to/Reprova`. Run `reprova setup` once. The SDK uses Docker and returns the same serializable result as the CLI. A rejection is a result. A blocked prerequisite raises `sdk.Blocked`.
+
+~~~python
+from reprova import sdk
+
+baseline = sdk.reproduce("reprova.json")
+if baseline["reproduction"] == "REPRODUCED":
+    result = sdk.verify("fix.diff", case="reprova.json")
+    print(result["decision"], result["run_id"])
+~~~
+
+Use a clean original tree for this example. The SDK interface is experimental.
+
 ## Compare several patches
 
-Create a new example directory once. The command refuses to overwrite an existing project. The generated files include the original source, an existing test, a contract and five alternative diffs.
+Create a new example directory once. The command refuses to overwrite an existing project. The generated files include the original source, an existing test, a contract and six alternative diffs.
 
 ~~~sh
 uv run reprova demo --change correct --out cart-lab

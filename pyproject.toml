@@ -3,10 +3,20 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "reprova"
+name = "reprova-cli"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Priyanshu Gupta"}]
 version = "0.1.0"
 description = "Reproduce bugs and verify changes in Python, JavaScript, TypeScript, Go and Java."
-readme = "README.md"
+readme = "PACKAGE.md"
+keywords = ["testing", "regression", "code-review", "pytest"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Testing",
+]
 requires-python = ">=3.12"
 dependencies = [
   "typer>=0.16,<1",
@@ -22,6 +32,25 @@ dependencies = [
   "tree-sitter-go>=0.23",
   "tree-sitter-java>=0.23",
 ]
+
+[project.urls]
+Repository = "https://github.com/priy-anshugupta/Reprova"
+Documentation = "https://github.com/priy-anshugupta/Reprova/blob/main/docs/CLI.md"
+Issues = "https://github.com/priy-anshugupta/Reprova/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reprova"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"runner/Dockerfile" = "reprova/runners/Dockerfile"
+"runner/node/Dockerfile" = "reprova/runners/node/Dockerfile"
+"runner/node/package.json" = "reprova/runners/node/package.json"
+"runner/node/package-lock.json" = "reprova/runners/node/package-lock.json"
+"runner/go/Dockerfile" = "reprova/runners/go/Dockerfile"
+"runner/java/Dockerfile" = "reprova/runners/java/Dockerfile"
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/reprova", "/runner", "/pyproject.toml", "/PACKAGE.md", "/README.md", "/LICENSE"]
 
 [project.scripts]
 reprova = "reprova.cli:main"

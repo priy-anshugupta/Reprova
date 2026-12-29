@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Reprova · jmespath_411 / VERIFIED_FOR_SCOPE</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#142e32;font:16px/1.5 system-ui,sans-serif}
+main,header{max-width:1050px;margin:auto;padding:0 4vw}header{display:flex;justify-content:space-between;align-items:center;padding-block:27px}
+header b{font-size:23px;letter-spacing:-1px}header b:before{content:"";display:inline-block;background:#068270;width:8px;height:18px;box-shadow:10px -6px #49bc97;margin-right:20px}
+code,small,label{font:13px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+section,details{background:white;border:1px solid #dce2df;border-radius:12px;margin-bottom:20px;padding:22px 26px}
+.hero{background:#102e32;color:white;border:0;padding:32px}label{letter-spacing:1px;text-transform:uppercase;font-weight:bold}
+.hero label{color:#97e6d0}h1{font-size:clamp(29px,4.3vw,46px);line-height:1.15;letter-spacing:-1px;margin:12px 0}
+p{max-width:80ch;overflow-wrap:anywhere}h2{font-size:19px;margin:0 0 16px}.hero p{color:#d3e3e0}.hero small{color:#a7c5c2}
+.issue{border-left:5px solid #dc703f}.issue label{color:#9d3914}.values{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.values div{background:#f6f7f5;padding:12px;min-width:0}.values code{display:block;margin-top:5px;font-size:17px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;text-transform:uppercase;color:#496365;letter-spacing:.4px}
+td,th{padding:12px 5px;border-bottom:1px solid #e6ebe9}td small{color:#5a7074;display:block}td code{font-weight:bold}
+.PASS{color:#006855}.FAIL{color:#ac461e}.scroll{overflow:auto}summary{cursor:pointer;font-weight:650}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}footer{color:#506669;font-size:14px;margin:24px 0 48px}
+@media(max-width:640px){.values{grid-template-columns:1fr}section,.hero{padding:17px}th,td{font-size:13px}header small{font-size:11px}}
+@media print{section{break-inside:avoid}.hero,.hero p,.hero label,.hero small{color:#112d30;background:#fff}}
+</style></head>
+<body><header><b>Reprova</b><small>rv_179ca7a58ad149cb</small></header><main>
+<section class="hero"><label>jmespath_411 / Patch review</label>
+<h1>Verified for scope</h1>
+<p>Array membership must distinguish JSON booleans and numbers in either direction.</p>
+<small>docker · python / pytest · 3 runs per revision · reproduced · supplied contract</small>
+<p>Trial 2 requests checks in reverse order to detect shared state. All three trials must agree for verification.</p>
+</section>
+<section class="issue"><h2>Review before relying on this result</h2>
+<p>Changed author tests are outside the independent verdict. Check their separate results and project CI.</p></section>
+<section>
+<h2>Scoped production review</h2><p>Only declared production changes affect this verdict. The comparison excludes head tests and documentation.</p>
+<small>2812594e69d43098ef60f81f4efc404c071b0418 → 223379c8457f0238fec1bfaed355c8c31fc61270</small>
+<div class="scroll"><table><thead><tr><th>Change</th><th>File</th><th>Scope</th></tr></thead><tbody>
+<tr><td>M</td><td><code>jmespath/functions.py</code></td><td>production</td></tr><tr><td>M</td><td><code>tests/test_functions.py</code></td><td>author-test</td></tr>
+</tbody></table></div>
+<p>Author tests were not run.</p>
+<details><summary>Full diff identity and commit inventory</summary><pre>{
+  "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+  "full_diff": "16c906dd1ad987ebe22f92a3b600894440644415a576a6549016f3388ad05091",
+  "head": "223379c8457f0238fec1bfaed355c8c31fc61270",
+  "paths": [
+    {
+      "after": "63a20a2f9884010d4f6be309c9aadd9e71f3c349",
+      "before": "627b569d82140cacd149dd6fae6485caaeb07e9d",
+      "new_mode": "100644",
+      "old_mode": "100644",
+      "path": "jmespath/functions.py",
+      "role": "production",
+      "status": "M"
+    },
+    {
+      "after": "d21179cf12a5018bdb0de3d7fd0c4407c6b33edd",
+      "before": "a352d69eb42c67f9630eb4ecdd952c7ef792af34",
+      "new_mode": "100644",
+      "old_mode": "100644",
+      "path": "tests/test_functions.py",
+      "role": "author-test",
+      "status": "M"
+    }
+  ],
+  "pr": "jmespath/jmespath.py#411",
+  "ready": true,
+  "target": "2812594e69d43098ef60f81f4efc404c071b0418"
+}</pre></details></section>
+
+
+<section><h2>Behavior checks</h2><div class="scroll"><table><thead><tr><th>Requirement</th><th>Original</th><th>Proposed</th></tr></thead>
+<tbody><tr><td>True must not match the number one<small>primary / boolean_in_numbers</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>Identical booleans still match<small>control / exact_match</small></td><td><code class="PASS">PASS</code></td>
+<td><code class="PASS">PASS</code></td></tr><tr><td>The number one must not match true either<small>companion / number_in_booleans</small></td><td><code class="FAIL">FAIL</code></td>
+<td><code class="PASS">PASS</code></td></tr></tbody></table></div></section>
+<section><h2>Changed code</h2><p><code>jmespath/functions.py</code> · Functions, Functions._func_contains</p></section>
+<details><summary>Symbol ranges, possible renames and references</summary><pre>[
+  {
+    "added": [],
+    "file": "jmespath/functions.py",
+    "possible_renames": {},
+    "ranges": {
+      "Functions": {
+        "base": [
+          67,
+          362
+        ],
+        "candidate": [
+          67,
+          374
+        ]
+      },
+      "Functions._func_contains": {
+        "base": [
+          214,
+          215
+        ],
+        "candidate": [
+          214,
+          227
+        ]
+      }
+    },
+    "references": [
+      "jmespath/visitor.py"
+    ],
+    "removed": [],
+    "symbols": [
+      "Functions",
+      "Functions._func_contains"
+    ]
+  }
+]</pre></details>
+<details><summary>Inputs, observations and test identities</summary><pre>[
+  {
+    "actual": false,
+    "base": "FAIL",
+    "before": true,
+    "candidate": "PASS",
+    "expected": false,
+    "finding": null,
+    "id": "boolean_in_numbers",
+    "input": {
+      "args": [
+        "contains(items, needle)",
+        {
+          "items": [
+            0,
+            1
+          ],
+          "needle": true
+        }
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_boolean_in_numbers",
+    "role": "primary",
+    "rule": "True must not match the number one"
+  },
+  {
+    "actual": true,
+    "base": "PASS",
+    "before": true,
+    "candidate": "PASS",
+    "expected": true,
+    "finding": null,
+    "id": "exact_match",
+    "input": {
+      "args": [
+        "contains(items, needle)",
+        {
+          "items": [
+            true
+          ],
+          "needle": true
+        }
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_exact_match",
+    "role": "control",
+    "rule": "Identical booleans still match"
+  },
+  {
+    "actual": false,
+    "base": "FAIL",
+    "before": true,
+    "candidate": "PASS",
+    "expected": false,
+    "finding": null,
+    "id": "number_in_booleans",
+    "input": {
+      "args": [
+        "contains(items, needle)",
+        {
+          "items": [
+            true
+          ],
+          "needle": 1
+        }
+      ],
+      "kwargs": {}
+    },
+    "node": "test_reprova_generated.py::test_number_in_booleans",
+    "role": "companion",
+    "rule": "The number one must not match true either"
+  }
+]</pre></details>
+<details><summary>Reproducibility</summary><pre>2026-12-29T14:46:03.211271+00:00
+Seal   3d8e4ad9c4e33f65df25413cc1404bcd3455e895f5b6331f08046136851bdf9c
+Patch  59bb5bbfdcf01f8bc45109b6c292f5702be82fccffdbfeebb05240ed512e5b42
+{
+  "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+  "kind": "docker",
+  "worker": "631a1beeae7dac2360ad25bcbac43d7f04d2bcd05caa2b278dfc98cd60082cd3"
+}</pre></details>
+<footer>Results apply only to the registered snapshot, requirements and environment. Each repeat runs in a fresh process. Review raw phases in runs.json before sharing evidence.</footer>
+</main></body></html>

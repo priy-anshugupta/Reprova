@@ -1,0 +1,40 @@
+{
+  "base": {
+    "sha": "2812594e69d43098ef60f81f4efc404c071b0418",
+    "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+    "repeats": 3,
+    "failures": {
+      "quoted_identifier": {
+        "exception": "AssertionError",
+        "message": "Lists differ: [{'ty[175 chars] 'end': 2}, {'type': 'eof', 'value': '', 'start': 7, 'end': 7}] != [{'ty[175 chars] 'end': 7}, {'type': 'eof', 'value': '', 'start': 7, 'end': 7}]\n\nFirst differing element 2:\n{'type': 'quoted_identifier', 'value': 'q', 'start': 4, 'end': 2}\n{'type': 'quoted_identifier', 'value': 'q', 'start': 4, 'end': 7}\n\n  [{'end': 3, 'start': 0, 'type': 'unquoted_identifier', 'value': 'foo'},\n   {'end': 4, 'start': 3, 'type': 'dot', 'value': '.'},\n-  {'end': 2, 'start': 4, 'type': 'quoted_identifier', 'value': 'q'},\n?          ^\n\n+  {'end': 7, 'start': 4, 'type': 'quoted_identi"
+      },
+      "raw_string_literal": {
+        "exception": "AssertionError",
+        "message": "Lists differ: [{'ty[167 chars] 'end': 4}, {'type': 'eof', 'value': '', 'start': 9, 'end': 9}] != [{'ty[167 chars] 'end': 9}, {'type': 'eof', 'value': '', 'start': 9, 'end': 9}]\n\nFirst differing element 2:\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 4}\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 9}\n\n  [{'end': 3, 'start': 0, 'type': 'unquoted_identifier', 'value': 'foo'},\n   {'end': 4, 'start': 3, 'type': 'dot', 'value': '.'},\n-  {'end': 4, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?          ^\n\n+  {'end': 9, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?         "
+      },
+      "backtick_literal": {
+        "exception": "AssertionError",
+        "message": "Lists differ: [{'ty[170 chars]nd': 6}, {'type': 'eof', 'value': '', 'start': 11, 'end': 11}] != [{'ty[170 chars]nd': 11}, {'type': 'eof', 'value': '', 'start': 11, 'end': 11}]\n\nFirst differing element 2:\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 6}\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 11}\n\n  [{'end': 3, 'start': 0, 'type': 'unquoted_identifier', 'value': 'foo'},\n   {'end': 4, 'start': 3, 'type': 'dot', 'value': '.'},\n-  {'end': 6, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?          ^\n\n+  {'end': 11, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?        "
+      }
+    }
+  },
+  "head": {
+    "sha": "b5a74bfc0b534c69318ca4a73c8cd81f54ccdcf3",
+    "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+    "repeats": 3,
+    "failures": {
+      "quoted_identifier": {
+        "exception": "AssertionError",
+        "message": "Lists differ: [{'ty[175 chars] 'end': 6}, {'type': 'eof', 'value': '', 'start': 7, 'end': 7}] != [{'ty[175 chars] 'end': 7}, {'type': 'eof', 'value': '', 'start': 7, 'end': 7}]\n\nFirst differing element 2:\n{'type': 'quoted_identifier', 'value': 'q', 'start': 4, 'end': 6}\n{'type': 'quoted_identifier', 'value': 'q', 'start': 4, 'end': 7}\n\n  [{'end': 3, 'start': 0, 'type': 'unquoted_identifier', 'value': 'foo'},\n   {'end': 4, 'start': 3, 'type': 'dot', 'value': '.'},\n-  {'end': 6, 'start': 4, 'type': 'quoted_identifier', 'value': 'q'},\n?          ^\n\n+  {'end': 7, 'start': 4, 'type': 'quoted_identi"
+      },
+      "raw_string_literal": {
+        "exception": "AssertionError",
+        "message": "Lists differ: [{'ty[167 chars] 'end': 8}, {'type': 'eof', 'value': '', 'start': 9, 'end': 9}] != [{'ty[167 chars] 'end': 9}, {'type': 'eof', 'value': '', 'start': 9, 'end': 9}]\n\nFirst differing element 2:\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 8}\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 9}\n\n  [{'end': 3, 'start': 0, 'type': 'unquoted_identifier', 'value': 'foo'},\n   {'end': 4, 'start': 3, 'type': 'dot', 'value': '.'},\n-  {'end': 8, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?          ^\n\n+  {'end': 9, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?         "
+      },
+      "backtick_literal": {
+        "exception": "AssertionError",
+        "message": "Lists differ: [{'ty[170 chars]nd': 10}, {'type': 'eof', 'value': '', 'start': 11, 'end': 11}] != [{'ty[170 chars]nd': 11}, {'type': 'eof', 'value': '', 'start': 11, 'end': 11}]\n\nFirst differing element 2:\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 10}\n{'type': 'literal', 'value': 'bar', 'start': 4, 'end': 11}\n\n  [{'end': 3, 'start': 0, 'type': 'unquoted_identifier', 'value': 'foo'},\n   {'end': 4, 'start': 3, 'type': 'dot', 'value': '.'},\n-  {'end': 10, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?           ^\n\n+  {'end': 11, 'start': 4, 'type': 'literal', 'value': 'bar'},\n?    "
+      }
+    }
+  }
+}

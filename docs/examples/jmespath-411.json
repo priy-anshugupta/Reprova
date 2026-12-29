@@ -1,0 +1,37 @@
+{
+  "id": "jmespath_411",
+  "issue": "Array membership must distinguish JSON booleans and numbers in either direction.",
+  "files": [
+    "jmespath/__init__.py", "jmespath/ast.py", "jmespath/compat.py",
+    "jmespath/exceptions.py", "jmespath/functions.py", "jmespath/lexer.py",
+    "jmespath/parser.py", "jmespath/visitor.py"
+  ],
+  "source": ["jmespath/functions.py"],
+  "checks": [
+    {
+      "id": "boolean_in_numbers",
+      "role": "primary",
+      "rule": "True must not match the number one",
+      "call": "jmespath.search",
+      "args": ["contains(items, needle)", {"items": [0, 1], "needle": true}],
+      "observed": true,
+      "expected": false
+    },
+    {
+      "id": "exact_match",
+      "role": "control",
+      "rule": "Identical booleans still match",
+      "call": "jmespath.search",
+      "args": ["contains(items, needle)", {"items": [true], "needle": true}],
+      "expected": true
+    },
+    {
+      "id": "number_in_booleans",
+      "role": "companion",
+      "rule": "The number one must not match true either",
+      "call": "jmespath.search",
+      "args": ["contains(items, needle)", {"items": [true], "needle": 1}],
+      "expected": false
+    }
+  ]
+}

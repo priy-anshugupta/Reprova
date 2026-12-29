@@ -14,6 +14,15 @@ events = []
 errors = []
 
 
+def json_value(value):
+    """Avoid turning tuples into lists or integer keys into strings in failure evidence."""
+    if type(value) is list:
+        return all(json_value(v) for v in value)
+    if type(value) is dict:
+        return all(type(k) is str and json_value(v) for k, v in value.items())
+    return value is None or type(value) in (bool, int, float, str)
+
+
 class Capture:
     def pytest_collectreport(self, report):
         if report.failed:
@@ -26,15 +35,21 @@ class Capture:
             event["exception"] = exc.typename
             event["error"] = str(exc.value)[:600]
             frame = exc.traceback[-1]
-            event["where"] = f"{Path(str(frame.path)).name}:{frame.lineno + 1}"
+            path = Path(str(frame.path)).resolve()
+            event["where"] = f"{path.name}:{frame.lineno + 1}"
+            event["test_file"] = (
+                path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else "<external>"
+            )
             if call.when == "call" and item.nodeid.startswith("test_reprova_generated.py::"):
                 for name in ("actual", "expected"):
                     if name in frame.frame.f_locals:
                         value = frame.frame.f_locals[name]
                         try:
-                            if len(json.dumps(value, allow_nan=False)) <= 2048:
+                            if len(json.dumps(value, allow_nan=False)) <= 2048 and json_value(
+                                value
+                            ):
                                 event[name] = value
-                        except (TypeError, ValueError):
+                        except (TypeError, ValueError, RecursionError):
                             pass
         events.append(event)
 

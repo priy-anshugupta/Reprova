@@ -995,7 +995,7 @@ wheels = [
 ]
 
 [[package]]
-name = "reprova"
+name = "reprova-cli"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [

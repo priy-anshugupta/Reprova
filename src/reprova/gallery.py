@@ -32,7 +32,12 @@ def collect(ids):
 
 
 def render(ids, title, description=""):
+    from .evidence import differences
+
     groups = collect(ids)
+    for group in groups:
+        group["differences"] = differences(group["runs"])
+        group["review_count"] = sum(bool(r["patch"]) for r in group["runs"])
     records = [r for g in groups for r in g["runs"]]
     accepted = sum(r["decision"] == "VERIFIED_FOR_SCOPE" for r in records)
     rejected = sum(r["decision"] == "CHANGES_REQUIRED" for r in records)

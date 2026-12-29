@@ -1,0 +1,72 @@
+{
+  "1408": {
+    "repo": "more-itertools/more-itertools",
+    "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+    "head": "c9b1fa8abfb61cf209e8830b1826ad9c0b60850f",
+    "state": "open",
+    "title": "Fix seekable.relative_seek() after seeking past the end"
+  },
+  "1397": {
+    "repo": "more-itertools/more-itertools",
+    "base": "5427503d0d3e9d2cfe839c90942d9d1fe3ebc0e0",
+    "head": "cea041f4b00ce38323aefe26357ff60b8fec1111",
+    "state": "closed",
+    "title": "Fix running_mean(maxlen=1) losing values to cancellation and overflow"
+  },
+  "1389": {
+    "repo": "more-itertools/more-itertools",
+    "base": "2fcba76555fe5dec0ccccc6b30e6dda584b288d2",
+    "head": "4f9a5e246a381fe920afbd8a72806624b85c9676",
+    "state": "closed",
+    "title": "Fix SequenceView slicing regression on str, range, array, memoryview, and custom sequences"
+  },
+  "1413": {
+    "repo": "more-itertools/more-itertools",
+    "base": "38a26e64cb4527d8130cc1c64bb182cd3841946e",
+    "head": "ae2665d3469b1d69f8ae74a6d0be114c3836b041",
+    "state": "closed",
+    "title": "Fix IndexError in sample() with an empty weighted population"
+  },
+  "1368": {
+    "repo": "more-itertools/more-itertools",
+    "base": "e3f79f4fde5f7c107f70a20730b17240a05ba99b",
+    "head": "3179b072c5dc1659a8ee8332521014a5e9607a2f",
+    "state": "closed",
+    "title": "Fix replace() yielding None for an empty iterable with window_size > 1"
+  },
+  "411": {
+    "repo": "jmespath/jmespath.py",
+    "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+    "head": "223379c8457f0238fec1bfaed355c8c31fc61270",
+    "state": "open",
+    "title": "fix: resolve #406 - contains() should not conflate types"
+  },
+  "393": {
+    "repo": "jmespath/jmespath.py",
+    "base": "2812594e69d43098ef60f81f4efc404c071b0418",
+    "head": "b5a74bfc0b534c69318ca4a73c8cd81f54ccdcf3",
+    "state": "open",
+    "title": "Fix token 'end' offset for quoted identifiers, raw strings, and literals"
+  },
+  "567": {
+    "repo": "python-humanize/humanize",
+    "base": "064703fce8ba943a3d026d69e9720f1e963b5195",
+    "head": "82211758e9a417588f5ffff025741d526a7ecea8",
+    "state": "closed",
+    "title": "Fix ordinal() suffix for negative numbers"
+  },
+  "579": {
+    "repo": "python-humanize/humanize",
+    "base": "064703fce8ba943a3d026d69e9720f1e963b5195",
+    "head": "bfa05dee7cbfaf1104cd8cec65ade034a5808acf",
+    "state": "open",
+    "title": "fix(number): add space before unit in metric() scientific fallback"
+  },
+  "1643": {
+    "repo": "pypa/packaging",
+    "base": "6d717f61c220a9369ecfeb03a18e9d05d88ef8d0",
+    "head": "301cfed48b35f8ef577b65406446099f58bfa4dc",
+    "state": "open",
+    "title": "fix(metadata): drop empty entries when parsing Keywords"
+  }
+}

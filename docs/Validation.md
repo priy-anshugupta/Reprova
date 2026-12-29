@@ -2,6 +2,8 @@
 
 Reprova runs locally on Python 3.12. This record distinguishes executed comparisons from capabilities that still need separate validation. A passing review means the registered rules passed on the reviewed snapshot in the recorded environment.
 
+See the [release readiness record](Readiness.md) for protocol v2, the isolated package checks, pinned Git performance and open release decisions. Earlier reports and studies below retain their original worker identities.
+
 | Area | Verified in this workspace | Remaining limits |
 | --- | --- | --- |
 | 1. Runner and replay | Windows coordinator, fresh Linux containers, digest validation, controls, history and evidence replay. Complete bundles are staged before publishing them to the journal. | Docker shares a kernel. Machine loss can leave files to reconcile. No claim of safe execution for arbitrary hostile repositories. |
@@ -11,7 +13,7 @@ Reprova runs locally on Python 3.12. This record distinguishes executed comparis
 | 5. Additional checks | Finite property enumeration, reduction in a frozen corpus, mutation survivors, reviewed exclusions and separate follow-up runs. | No general state-machine generator. Mutations are screened once and cannot establish correctness. |
 | 6. Optional context | Seven title queries with lexical, CodeAtlas and hybrid strategies. Verified fallback behavior and model-free evidence retrieval. | The adapter invokes the local CodeAtlas CLI. File retrieval does not measure test generation. |
 | 7. Integrations | MCP stdio client, local HTTP app, idempotent retries, cancellation, event resumption, Git commit comparison, offline GitHub check preview and simulated stale or denied publication. | GitHub Actions and actual check publication have not been exercised on a live PR. No public changes were made. |
-| 8. Evaluation | [Seven parser cases](CodeAtlas-evaluation.md), [two historical modules](../benchmarks/README.md), [deterministic release suite](examples/release.jsonl), evidence gallery and local CLI package. | Independent labels, unfamiliar issue holdouts, comparative generation study and outside maintainer replay are still needed for external claims. |
+| 8. Evaluation | [Seven parser cases](CodeAtlas-evaluation.md), [two historical modules](../benchmarks/README.md), [deterministic release suite](examples/release-v2.jsonl), evidence gallery and local CLI package. | Independent labels, unfamiliar issue holdouts, comparative generation study and outside maintainer replay are still needed for external claims. |
 
 ## Phase 2 historical issue validation
 
@@ -46,6 +48,8 @@ The [retrieval audit](examples/atlas/retrieval-audit.json) uses the same seven t
 With the pinned CodeAtlas CLI, the Prism environment-read case returned the implementation in both Atlas and hybrid context and linked the regression test on both sides of the patch. A separate synthetic billing example used local Qwen3 1.7B and a required keyword-only fee. After checking the three drafted calls against explicit examples, Docker reproduced the primary and companion failures, preserved the control, and verified the correction. A [partial fix](examples/keyword/partial.diff) that special-cased the primary amount failed the companion check. The [general correction](examples/keyword/correct.diff) replayed successfully against the same seal. This is one example, not a model accuracy estimate.
 
 GitHub metadata and check history were read from two live PRs. The final write was simulated locally. Real check publication and remote Actions execution still need validation with an authorized installation.
+
+The separate [public PR pilot](../benchmarks/pr_pilot/results.md) exercised five open PRs with live metadata checks and five closed PRs using pinned Git objects. Each comparison ran three times per revision in Docker. The [protocol](../benchmarks/pr_pilot/README.md) documents the adapters, independent confirmation of the JMESPath issue and a two-role selection experiment on nine synthetic partial fixes. These examples do not establish a real-world false-positive rate.
 
 ## Installation checks
 
