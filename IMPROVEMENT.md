@@ -4,6 +4,8 @@
 
 ## Implementation status
 
+**Validation branch** — [Hosted checks and release fixtures](docs/Readiness.md#hosted-checks-and-local-walkthrough) passed. The [568-file snapshot comparison](docs/Readiness.md#snapshot-measurement) recorded identical file contents with three Git calls instead of 1,136. In a separate [23-file review](benchmarks/natural/README.md#time-for-repeated-trials), three concurrent Docker trials reduced mean elapsed time by 29% on the test machine. Parallel trials are opt-in with `REPROVA_JOBS=3`.
+
 **Field validation update** — [Two retrospective PR comparisons](benchmarks/natural/README.md) reproduced gaps in real earlier revisions with successful CI. Local Docker trials can now run concurrently within each revision. `init --auto` and `challenge --auto` propose extra cases for human review. The distribution name is `reprova-cli` under the [MIT license](LICENSE). The [outside tester exercise](docs/Independent-test.md) is available. Human usability and blind discovery remain unmeasured.
 
 **Pre-publication update** — [Release readiness and architecture review](docs/Readiness.md). The CLI now includes project setup, a tracked-edit comparison, public PR shortcuts and a read-only Actions template. The second Python trial reverses test order. Generated comparisons check nested JSON types. [Nine Docker cases](docs/examples/release-v2.jsonl) passed the release checks including the previously omitted first-code shortcut. PyPI publishing remains disabled.

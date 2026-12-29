@@ -50,7 +50,7 @@ Only the explicit `--submit` flag sends a check. Use a separate trusted publishi
 | Local model | A reviewed three-check coupon draft reproduced the reported result. The model's initial wording needed editing. |
 | GitHub | Local commit comparison, offline check preview and simulated HTTP responses. Live submission remains untested. |
 
-Run `uv run python benchmarks/release.py .reprova/release-run.jsonl` with a fresh output path. The [manual release workflow](../.github/workflows/release.yml) builds the wheel and can include both historical environments. The local setup used Windows, Python 3.12 and Linux Docker containers. A clean hosted Linux Actions run has not been observed.
+Run `uv run python benchmarks/release.py .reprova/release-run.jsonl` with a fresh output path. The [manual release workflow](../.github/workflows/release.yml) builds the wheel and can include both historical environments on the default branch. The local setup used Windows, Python 3.12 and Linux Docker containers. The [hosted Ubuntu fixture run](https://github.com/priy-anshugupta/Reprova/actions/runs/52550177483) passed on the validation branch with historical environments disabled.
 
 ## Independent study
 

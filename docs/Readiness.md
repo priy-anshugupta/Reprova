@@ -25,7 +25,9 @@ A developer supplies a report, an observed result and an approved set of behavio
 
 ### Snapshot measurement
 
-For the 31 files under `src/reprova` in commit `5582d18`, the per-file reader made 93 Git calls and took 30.16 seconds. The batched reader made two Git calls and took 0.534 seconds. Concatenating the bytes in sorted path order produced the same SHA-256 value in both runs, `10fc7c5ae937b3b3ac39307896f2bdb91b1e45642df0076e8f0849ec8546b6e7`. These are single local observations on Windows with other activity running. They measure snapshot loading only.
+The [snapshot benchmark](../benchmarks/snapshot_speed.py) loaded 568 Python files from [Haystack at 30ba18c](https://github.com/deepset-ai/haystack/tree/30ba18c590a18dcb4f004eaa72c2d6c9626c982c). The tracked-file logic from Reprova `5582d18` made 1,136 Git calls in 190.515 seconds. The batched reader made three calls in each run, taking 0.594 seconds before and 1.250 seconds after the comparison. Both returned the same ordered paths and all 6,691,033 bytes. These [local observations](../benchmarks/natural/snapshot.json) measure the Git read stage alone on a warm Windows checkout with other activity running. The separate [Docker benchmark](../benchmarks/natural/README.md#time-for-repeated-trials) measures comparison time.
+
+Run `uv run --locked python benchmarks/snapshot_speed.py --fetch` to repeat the comparison. The command downloads the pinned Git objects into an ignored directory and reads the Python files under `haystack/` and `test/` without executing them. The baseline launches two processes per file and can take several minutes.
 
 ### Real GitHub check
 
@@ -43,7 +45,11 @@ For a fresh live plan, use `--pr 411 --fetch --plan` instead of the two revision
 
 The local build produced a wheel and source archive. Both passed `twine check --strict`. The wheel included all four Docker recipes, the Node manifests, both HTML templates and the consumer workflow. A Docker build using the wheel's Python recipe succeeded. A separate `uv tool install .` in an isolated tool directory installed the executable and passed `reprova doctor`.
 
-The integration run collected 197 tests and passed all 197 with Docker, native languages, prepared dependency profiles and MCP enabled. During development, 25 additional tests were added and passed in separate runs. The final inventory contains 222 tests. The [package tests](../tests/test_package.py), [Git reader tests](../tests/test_snapshots.py) and [release gate](../tests/test_release.py) cover the additions. This was a set of local runs, not a single clean remote CI run on a release tag.
+### Hosted checks and local walkthrough
+
+The [GitHub Actions run on b7aca9e](https://github.com/priy-anshugupta/Reprova/actions/runs/52550175838) passed all four jobs. The default Ubuntu job collected 228 tests, with 189 passed and 39 skipped in its first invocation. The Docker and MCP invocation passed 26 tests. Separate jobs covered JavaScript, TypeScript, Go, Java and dependency profiles. The invocations overlap, so adding their counts would overstate coverage. The [fixture workflow](https://github.com/priy-anshugupta/Reprova/actions/runs/52550177483) also passed on the validation branch with the optional historical environments disabled. Neither run published a check on a consumer PR.
+
+On Windows a fresh clone of that revision and an isolated `uv tool install .` passed the [volunteer exercise](Independent-test.md) for the coupon bug. Setup reused an existing local Docker image. The complete change passed, reproduction confirmed the original failure, and the incomplete change returned exit code 1 with both a regression and a partial fix. The HTML file at the printed path contained both findings and the expected and observed values. This maintainer walkthrough provides no independent human feedback.
 
 From the installed SDK in Docker, a candidate that returned `{"flags":[1]}` received `CHANGES_REQUIRED`. A candidate returning `{"flags":[true]}` received `VERIFIED_FOR_SCOPE` under the same examples. The CLI exercise below also passed with a fresh Git repository. The two active workflows, the generated workflow template and the inactive publication example passed actionlint 1.7.12.
 

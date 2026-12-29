@@ -1,0 +1,23 @@
+{
+  "revision": "30ba18c590a18dcb4f004eaa72c2d6c9626c982c",
+  "files": 568,
+  "bytes": 6691033,
+  "identity": "908c5400b62c72528ea3c79b770c97668516048ac1d4c0e25a6d9939c8899490",
+  "runs": [
+    {
+      "method": "batch",
+      "seconds": 0.594,
+      "git_calls": 3
+    },
+    {
+      "method": "per_file",
+      "seconds": 190.515,
+      "git_calls": 1136
+    },
+    {
+      "method": "batch",
+      "seconds": 1.25,
+      "git_calls": 3
+    }
+  ]
+}

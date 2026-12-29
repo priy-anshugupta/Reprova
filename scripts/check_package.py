@@ -60,27 +60,55 @@ def smoke():
         )
 
         def git(*args):
-            subprocess.run(
-                [
-                    "git",
-                    "-c",
-                    "core.autocrlf=false",
-                    "-c",
-                    "commit.gpgsign=false",
-                    "-c",
-                    "user.name=Smoke",
-                    "-c",
-                    "user.email=smoke@example.invalid",
-                    *args,
-                ],
-                cwd=root,
-                check=True,
-                timeout=30,
+            return (
+                subprocess.run(
+                    [
+                        "git",
+                        "-c",
+                        "core.autocrlf=false",
+                        "-c",
+                        "commit.gpgsign=false",
+                        "-c",
+                        "user.name=Smoke",
+                        "-c",
+                        "user.email=smoke@example.invalid",
+                        *args,
+                    ],
+                    cwd=root,
+                    stdout=subprocess.PIPE,
+                    check=True,
+                    timeout=30,
+                )
+                .stdout.decode()
+                .strip()
             )
 
         git("init", "-q", "-b", "main")
         git("add", "fees.py", "reprova.json")
         git("commit", "-qm", "Original")
+        target = git("rev-parse", "HEAD")
+
+        def check_ci(name, decision, exit_code):
+            head = git("rev-parse", "HEAD")
+            summary = root / f"{name}.md"
+            run(
+                root,
+                "ci",
+                "--mixed",
+                "--case",
+                "reprova.json",
+                "--target",
+                target,
+                "--head",
+                head,
+                "--summary",
+                str(summary),
+                expected=exit_code,
+            )
+            report = summary.read_text(encoding="utf8")
+            assert all(token in report for token in (decision, target, head))
+            print(f"Installed CI summary for {name}: {decision}", flush=True)
+
         git("switch", "-qc", "proposed")
         (root / "fees.py").write_text("def fee(n):\n    return 0 if n == -1 else n\n")
         weak = json.loads(run(root, "verify", "--json", expected=1))
@@ -89,11 +117,14 @@ def smoke():
             row["input"]["args"] == [-2] and row["finding"] == "PARTIAL_FIX" for row in weak["rows"]
         )
         assert Path(run(root, "report").strip()).is_file()
+        git("commit", "-qam", "Handle only the reported input")
+        check_ci("partial", "CHANGES_REQUIRED", 1)
         (root / "fees.py").write_text("def fee(n):\n    return max(0, n)\n")
         git("commit", "-qam", "Clamp fees")
         good = json.loads(run(root, "review", "--base", "main", "--head", "HEAD", "--json"))
         assert good["decision"] == "VERIFIED_FOR_SCOPE"
         assert good["review"]["ready"]
+        check_ci("complete", "VERIFIED_FOR_SCOPE", 0)
         print("Installed CLI rejected the partial fix and accepted the complete fix.", flush=True)
 
 
