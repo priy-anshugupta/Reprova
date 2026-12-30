@@ -24,12 +24,59 @@ def json_value(value):
 
 
 class Capture:
+    @pytest.hookimpl(hookwrapper=True)
+    def pytest_runtest_call(self, item):
+        if "targets" not in request:
+            yield
+            return
+        # Trace only the generated call phase. Importing a touched module or
+        # initializing a class must not count as exercising the changed logic.
+        paths = {str(ROOT / name): (name, set(lines)) for name, lines in request["targets"].items()}
+        seen = {}
+
+        def entry(frame, event, arg):
+            if event != "call" or frame.f_code.co_filename not in paths:
+                return None
+            cursor = frame
+            while cursor is not None:
+                code = cursor.f_code
+                if code.co_name == "<module>" or code.co_filename.startswith("<frozen importlib"):
+                    return None
+                if code.co_filename == str(
+                    ROOT / "test_reprova_generated.py"
+                ) and code.co_name.startswith("test_"):
+                    break
+                cursor = cursor.f_back
+            if cursor is None:
+                return None
+            return line_trace
+
+        def line_trace(frame, event, arg):
+            if event == "line":
+                name, lines = paths[frame.f_code.co_filename]
+                if frame.f_lineno in lines:
+                    seen.setdefault(name, set()).add(frame.f_lineno)
+            return line_trace
+
+        old = sys.gettrace()
+        sys.settrace(entry)
+        try:
+            yield
+        finally:
+            intact = sys.gettrace() is entry
+            sys.settrace(old)
+            if not intact:
+                errors.append("Trace interrupted")
+            item.reprova_hits = {p: sorted(values) for p, values in seen.items()}
+
     def pytest_collectreport(self, report):
         if report.failed:
             errors.append(str(report.longrepr)[-700:])
 
     def pytest_runtest_makereport(self, item, call):
         event = {"node": item.nodeid, "phase": call.when, "duration": round(call.duration, 6)}
+        if call.when == "call" and "targets" in request:
+            event["hits"] = getattr(item, "reprova_hits", None)
         if call.excinfo:
             exc = call.excinfo
             event["exception"] = exc.typename

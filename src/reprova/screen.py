@@ -3,6 +3,7 @@
 from .adapters import ADAPTERS
 from .batteries import DOTENV, battery
 from .domain import Blocked, Case, canonical, compile_checks, digest, safe
+from .reach import validate_hits
 from .runner import trial
 from .trees import git, hashes, read_files
 
@@ -31,7 +32,7 @@ def package_tree(repo, revision, folder):
     return files
 
 
-def execute(files, checks, root, backend):
+def execute(files, checks, root, backend, *, targets=None):
     case = Case(
         id="automatic",
         issue="Check selected Python behaviors on pinned revisions",
@@ -44,12 +45,15 @@ def execute(files, checks, root, backend):
     body, nodes = compile_checks(case)
     if case.adapter.generated in files or "worker.py" in files or "request.json" in files:
         raise Blocked("Reserved name in automatic snapshot.")
-    results = trial(case, {**files, case.adapter.generated: body}, nodes, backend)
+    results = trial(case, {**files, case.adapter.generated: body}, nodes, backend, targets=targets)
     evidence = {}
     for c in checks:
         row = results[c.id]
         status = row["status"]
         item = {"status": status}
+        if targets is not None:
+            phase = next((p for p in row["phases"] if p["phase"] == "call"), None)
+            item["hits"] = validate_hits(phase.get("hits"), targets) if phase else {}
         if status == "FAIL":
             item["actual"] = row["phases"][1]["actual"]
         elif status != "PASS":
@@ -68,6 +72,8 @@ def paired(base, head, checks):
         a, b = base["checks"][c.id], head["checks"][c.id]
         pair = (a["status"], b["status"])
         row = dict(id=c.id, base=pair[0], head=pair[1])
+        if "hits" in a and "hits" in b:
+            row["hits"] = {"base": a["hits"], "head": b["hits"]}
         if set(pair) - {"PASS", "FAIL"}:
             row.update(finding="INCONCLUSIVE", errors=[a.get("error"), b.get("error")])
         else:

@@ -237,7 +237,7 @@ def classify(check, phases, generated=GENERATED):
     return "FAIL"
 
 
-def trial(case, files, nodes, backend):
+def trial(case, files, nodes, backend, *, targets=None):
     worker = worker_path(case).read_bytes()
     if digest(worker) != backend["worker"]:
         raise Blocked("Worker changed after the run was sealed")
@@ -252,6 +252,8 @@ def trial(case, files, nodes, backend):
             import_root=case.import_root,
             modules=sorted({c.call.rsplit(".", 1)[0] for c in case.checks if c.call}),
         )
+        if targets is not None:
+            request["targets"] = targets
         if case.language != "python":
             request.update(
                 language=case.language,
