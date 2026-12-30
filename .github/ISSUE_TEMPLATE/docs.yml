@@ -1,0 +1,29 @@
+name: "Improve the documentation"
+description: "A missing step, incorrect command or unclear explanation."
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove tokens, private code, local paths and personal data.
+        [Report security vulnerabilities privately](https://github.com/priy-anshugupta/Reprova/security/advisories/new).
+  - type: input
+    id: page
+    attributes:
+      label: "Page or command"
+      description: "Link the public page, or name the CLI command and section."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Where did you get stuck?"
+      description: "Quote the confusing line and describe what happened."
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: "Suggested wording or fix"
+      description: "Share a tested command or clearer explanation if you have one."

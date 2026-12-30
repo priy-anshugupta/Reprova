@@ -7,7 +7,7 @@ Reprova is a command-line tool that checks whether a patch fixes a reported bug,
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab)](pyproject.toml)
 [![License](https://img.shields.io/badge/License-MIT-08786c)](LICENSE)
 
-[Quickstart](#quickstart) · [Verification](#verify-a-fix) · [Supported languages](#supported-languages) · [Benchmarks](#benchmarks) · [CLI reference](docs/CLI.md)
+[Quickstart](#quickstart) · [Verification](#verify-a-fix) · [Supported languages](#supported-languages) · [Benchmarks](#benchmarks) · [CLI reference](docs/CLI.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 ## One passing test can miss a bug
 
@@ -150,6 +150,13 @@ Most PRs still had no hit on a changed candidate line. These figures measure **r
 
 [Method and raw results](benchmarks/routes/README.md) · [Comparison with pytest and Hypothesis](benchmarks/breadth/README.md) · [Incomplete fixes after green CI](benchmarks/natural/README.md) · [Alpha limitations](docs/Readiness.md)
 
+## Get help and contribute
+
+- [Open an issue](https://github.com/priy-anshugupta/Reprova/issues/new/choose) for setup help, a bug, agent feedback, a documentation correction or a feature request.
+- [Report a missed fix or false alarm](https://github.com/priy-anshugupta/Reprova/issues/new?template=verification.yml) with a small input, the expected result and what Reprova reported.
+- [Report a vulnerability privately](https://github.com/priy-anshugupta/Reprova/security/advisories/new). Keep secrets, private code and full reports out of public issues. See the [security policy](SECURITY.md).
+- [Read the contribution guide](CONTRIBUTING.md) to run a comparison locally and prepare a pull request.
+
 ## Development
 
 From a source checkout with [uv](https://docs.astral.sh/uv/) installed, run the local checks.
@@ -162,4 +169,4 @@ uv run pytest -q
 uv build
 ```
 
-[Integration tests](docs/Validation.md#installation-checks) · [Release process](docs/Publishing.md) · [Architecture and trust boundaries](docs/Architecture-review.md) · [Local API and MCP](docs/Local-API.md) · [Report an issue](https://github.com/priy-anshugupta/Reprova/issues) · [MIT license](LICENSE)
+[Integration tests](docs/Validation.md#installation-checks) · [Release process](docs/Publishing.md) · [Architecture and trust boundaries](docs/Architecture-review.md) · [Local API and MCP](docs/Local-API.md) · [Open issues](https://github.com/priy-anshugupta/Reprova/issues) · [MIT license](LICENSE)

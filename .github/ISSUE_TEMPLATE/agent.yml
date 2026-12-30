@@ -1,0 +1,43 @@
+name: "Report an agent problem"
+description: "A local model proposed the wrong requirement or failed to investigate."
+title: "[Agent] "
+labels: ["ai-agent"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove tokens, private code, local paths and personal data.
+        [Report security vulnerabilities privately](https://github.com/priy-anshugupta/Reprova/security/advisories/new).
+  - type: input
+    id: version
+    attributes:
+      label: "Reprova version or commit"
+      description: "Use the installed reprova-cli version, a Git commit, or “unknown” if installation failed."
+    validations:
+      required: true
+  - type: textarea
+    id: model
+    attributes:
+      label: "Model and command"
+      description: "Include model name, runtime and command. Omit credentials and local endpoints."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Task or requirement"
+      description: "Provide a short synthetic version of the request the model saw."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Actual and expected result"
+      description: "What did it suggest or skip? What would the correct proposal have been?"
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Effect on verification"
+      description: "Mention whether the proposal was accepted and whether it changed the result."

@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/priy-anshugupta/Reprova/security/advisories/new
+    about: Use GitHub's private channel for security issues affecting Reprova.
+  - name: Read the CLI guide
+    url: https://github.com/priy-anshugupta/Reprova/blob/main/docs/CLI.md
+    about: Check installation, case files, commands and exit codes.
+  - name: Contribute to Reprova
+    url: https://github.com/priy-anshugupta/Reprova/blob/main/CONTRIBUTING.md
+    about: Set up a checkout, reproduce a finding and submit a pull request.

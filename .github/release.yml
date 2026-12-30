@@ -1,0 +1,20 @@
+changelog:
+  categories:
+    - title: Verification and coverage
+      labels:
+        - verification
+    - title: Agent and requirements
+      labels:
+        - ai-agent
+    - title: Bug fixes
+      labels:
+        - bug
+    - title: Features
+      labels:
+        - enhancement
+    - title: Documentation
+      labels:
+        - documentation
+    - title: Other changes
+      labels:
+        - "*"

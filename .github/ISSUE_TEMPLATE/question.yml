@@ -1,0 +1,22 @@
+name: "Ask a question"
+description: "Help with setup, cases, interpreting results or choosing a workflow."
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove tokens, private code, local paths and personal data.
+        [Report security vulnerabilities privately](https://github.com/priy-anshugupta/Reprova/security/advisories/new).
+  - type: textarea
+    id: question
+    attributes:
+      label: "How can we help?"
+      description: "Explain what you want to achieve. For a private contact request, leave out all technical and security details."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "What have you tried?"
+      description: "Include a command, version or link to the guide you followed if helpful."

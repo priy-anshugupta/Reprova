@@ -2,6 +2,8 @@
 
 **Only a new version tag requests publication.** Pushing a branch runs CI. Manually running [Publish Reprova CLI](../.github/workflows/publish.yml) tests the distribution and skips both publishing jobs, even when the selected ref is a tag.
 
+The initial [0.1.0a1 alpha](https://github.com/priy-anshugupta/Reprova/releases/tag/v0.1.0a1) is featured as Latest on GitHub for sidebar visibility. Its PyPI version is still an alpha. Future alpha, beta and release candidate tags use the normal prerelease flag. GitHub groups generated notes using [pull request labels](../.github/release.yml).
+
 ## Prepare and rehearse
 
 1. Choose a new PyPI version. Use three numbers with an optional numbered `a`, `b` or `rc` suffix. Examples include `0.1.0a2`, `0.1.0b1`, `0.1.0rc1` and `0.1.0`. The first three create GitHub prereleases.

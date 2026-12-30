@@ -1,0 +1,29 @@
+name: "Request a feature"
+description: "Describe an unmet need and the behavior that would help."
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove tokens, private code, local paths and personal data.
+        [Report security vulnerabilities privately](https://github.com/priy-anshugupta/Reprova/security/advisories/new).
+  - type: textarea
+    id: goal
+    attributes:
+      label: "What are you trying to do?"
+      description: "Describe a concrete task and where the current workflow stops helping."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: "What should happen?"
+      description: "Give a sample command or input and the outcome that would solve the problem."
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: "Current workaround"
+      description: "What have you tried, and what is missing?"

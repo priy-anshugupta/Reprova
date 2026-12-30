@@ -1,0 +1,67 @@
+name: "Report a verification problem"
+description: "A missed fix, false alarm, uncovered change or inconsistent result."
+title: "[Verification] "
+labels: ["verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Remove tokens, private code, local paths and personal data.
+        [Report security vulnerabilities privately](https://github.com/priy-anshugupta/Reprova/security/advisories/new).
+  - type: dropdown
+    id: finding
+    attributes:
+      label: "What went wrong?"
+      description: "Choose the outcome you observed."
+      options:
+        - "An incomplete fix passed"
+        - "A correct fix was rejected"
+        - "The checks missed changed code"
+        - "Repeated runs disagreed"
+        - "Other or unclear"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Reprova version or commit"
+      description: "Use the installed reprova-cli version, a Git commit, or “unknown” if installation failed."
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "Verification mode"
+      description: "Did you supply a case with expected outputs?"
+      options:
+        - "Scoped case or tracked reprova.json"
+        - "Automatic review without a case"
+        - "Unsure"
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: "Intended behavior"
+      description: "What should the code do? Include a public source for the rule when available."
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: "Smallest failing input"
+      description: "Give the input, expected result and observed outputs on the original code and the patch. For a coverage gap, identify the missed function or line."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "Command and verdict"
+      description: "Include the command and the decision Reprova returned. Add a public reproducer or case excerpt if possible."
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: "Redacted output"
+      description: "Include only the relevant lines and exit code. Keep reports and the .reprova directory private."
