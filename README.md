@@ -1,4 +1,4 @@
-# Reprova
+# ![Reprova — Verify the fix. Find what it missed.](docs/brand/banner.svg)
 
 Reprova is a command-line tool that checks whether a patch fixes a reported bug, misses related cases, or breaks behavior that used to work. It runs the same checks on the original and patched code and shows the exact inputs and outputs behind each finding.
 

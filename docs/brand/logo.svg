@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>Reprova</title>
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#86ffda"/>
+      <stop offset="0.54" stop-color="#3aefc5"/>
+      <stop offset="1" stop-color="#11cdd0"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#53caff"/>
+      <stop offset="0.58" stop-color="#4989ff"/>
+      <stop offset="1" stop-color="#6368ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0fdac8"/>
+      <stop offset="1" stop-color="#00a8ba"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4565ff"/>
+      <stop offset="1" stop-color="#374de9"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#63caff"/>
+      <stop offset="1" stop-color="#3792ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#b)" d="M64 4L100 25L77 38L64 30.5L35 47.3V80.7L64 97.5L116 67.5V94L64 124L12 94V34Z"/>
+  <path fill="url(#side)" d="M64 97.5L116 67.5V94L64 124Z"/>
+  <path fill="url(#top)" d="M12 34L64 4L100 25L77 38L64 30.5L35 47.3Z"/>
+  <path fill="url(#a)" d="M43 51.9L64 64L116 34V58.5L64 88.5L43 76.4Z"/>
+  <path fill="url(#fold)" d="M43 51.9L64 64V88.5L43 76.4Z"/>
+</svg>
