@@ -1,5 +1,7 @@
 # Check a pull request without a case file
 
+Use [reviewed rules and coverage feedback](Requirements.md) for expected outputs, incomplete-fix counterexamples, optional local interpretation and a second pass on uncovered changes. These options remain advisory.
+
 From a local Git checkout of a public GitHub repository, use the PR number or its full URL. The machine needs Git and Docker with Linux containers. Install this checkout of Reprova in an isolated tool environment with `uv tool install .` before switching to the project. No AI key is needed.
 
 ~~~sh

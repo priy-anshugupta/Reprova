@@ -200,6 +200,44 @@ def reproduce(
 
 
 @app.command()
+def requirements(
+    issue: Annotated[Path, typer.Option(exists=True, dir_okay=False)],
+    model: Annotated[
+        str | None,
+        typer.Option(help="Ask an installed local Ollama model to interpret the report."),
+    ] = None,
+    rule: Annotated[
+        str | None, typer.Option(help="Preview a specific rule and its expected outputs.")
+    ] = None,
+    deep: Annotated[bool, typer.Option(help="Preview up to 40 requirement examples.")] = False,
+    as_json: Json = False,
+):
+    """Propose a requirement from one report. Review examples before using verify --rule."""
+    from .reports import load_report
+    from .requirements import propose as interpret
+
+    text, _ = load_report(issue, None, None, None)
+    proposal = interpret(text, model, rule, deep=deep)
+    if as_json:
+        print(json.dumps(proposal))
+    elif proposal["rule"]:
+        console.print("Review proposed rule", proposal["rule"], "for", proposal["function"])
+        for case in proposal["cases"]:
+            console.print(case["origin"], ascii(case["input"]), "→", ascii(case["expected"]))
+        console.print(
+            "If these outputs are intended, pass --rule",
+            proposal["rule"],
+            "with the same --issue and --deep to verify."
+            if deep
+            else "with the same --issue to verify.",
+        )
+    else:
+        console.print(proposal["question"])
+    if not proposal["rule"]:
+        raise typer.Exit(3)
+
+
+@app.command()
 def verify(
     patch: Annotated[Path | None, typer.Option(exists=True, dir_okay=False)] = None,
     head: Annotated[str | None, typer.Option(help="Full local candidate commit SHA.")] = None,
@@ -208,6 +246,19 @@ def verify(
     ] = None,
     base: Annotated[
         str | None, typer.Option(help="Automatic comparison target for local commits.")
+    ] = None,
+    rule: Annotated[
+        str | None,
+        typer.Option(help="Approve an exact requirement for this issue, e.g. clamp_min:0."),
+    ] = None,
+    deep: Annotated[
+        bool, typer.Option(help="Expand an approved rule to up to 40 examples.")
+    ] = False,
+    guide: Annotated[
+        bool, typer.Option(help="Try up to eight more inputs when changed lines remain uncovered.")
+    ] = False,
+    library: Annotated[
+        str | None, typer.Option(help="Use a built-in Python library profile, e.g. src/click.")
     ] = None,
     shortlist: Annotated[
         bool, typer.Option(help="Screen just two probes (advisory only).")
@@ -250,7 +301,18 @@ def verify(
                 "Automatic checks require Docker. Use an explicit case for preservation-only."
             )
         result = automatic_verify(
-            repo or Path("."), pr, base, head, model, shortlist, author_examples, issue
+            repo or Path("."),
+            pr,
+            base,
+            head,
+            model,
+            shortlist,
+            author_examples,
+            issue,
+            rule=rule,
+            guide=guide,
+            library=library,
+            deep=deep,
         )
         if result.get("mode") != "advisory":
             show(result, as_json)
@@ -260,6 +322,10 @@ def verify(
         else:
             console.print(f"Advisory screen · {len(result['rows'])} checks · {result['profile']}")
             console.print(f"{result['base'][:12]} → {result['head'][:12]}")
+            if guide:
+                console.print("Guided probes added", result["feedback"]["added"])
+            if rule:
+                console.print("Approved rule", rule, result["requirement"]["state"])
             if result.get("issue"):
                 n = sum(r["origin"] == "issue" for r in result["rows"])
                 console.print(f"{n} issue probes · {result['issue']['source']}")
@@ -276,6 +342,8 @@ def verify(
                     )
                     if "after" in row:
                         console.print("  before", repr(row["before"]), "after", repr(row["after"]))
+                    if "expected" in row:
+                        console.print("  expected", repr(row["expected"]))
                     if "errors" in row:
                         console.print("  errors", row["errors"])
                     if row["covered"]:
@@ -295,10 +363,8 @@ def verify(
                 if "author_error" in result:
                     console.print("Author examples inconclusive", result["author_error"])
         raise typer.Exit(result["exit_code"])
-    if shortlist or author_examples or issue:
-        raise ValueError(
-            "Use --shortlist, --issue or --author-examples with automatic --pr or --base."
-        )
+    if shortlist or author_examples or issue or rule or guide or library or deep:
+        raise ValueError("Use advisory options with automatic --pr or --base.")
     if not case and not run_id:
         case = case_path(repo or Path("."))
         if not (patch or head or pr or preservation_only or trusted_local):

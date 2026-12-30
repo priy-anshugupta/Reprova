@@ -1,14 +1,18 @@
 """Automatic PR entry point. A screen is advisory, never a certified fix."""
 
+import os
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from contextvars import copy_context
 
-from . import ci, reports, review
+from . import ci, guidance, reports, requirements, review
 from .author_examples import added
 from .batteries import current_battery
 from .bootstrap import ensure
 from .discover import generic, production
 from .domain import Blocked, canonical, digest
 from .issue_probes import SQL_ADAPTER, issue_checks
+from .library_probes import PROFILES, prepare
 from .reach import changed_lines, summary
 from .screen import execute, package_tree, paired
 from .selector import select
@@ -54,9 +58,42 @@ def projected(original, candidate, checks, package, backend):
     ]
 
 
+def compare(trees, checks, root, backend, scopes):
+    jobs = os.environ.get("REPROVA_JOBS", "1")
+    if jobs not in {"1", "2", "3"}:
+        raise ValueError("REPROVA_JOBS must be 1, 2 or 3")
+
+    def one(i):
+        return execute(trees[i], checks, root, backend, targets=scopes[i])
+
+    if jobs == "1" or backend.get("kind") != "docker":
+        return [one(0), one(1)]
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        futures = [pool.submit(copy_context().run, one, i) for i in range(2)]
+        return [f.result() for f in futures]
+
+
 def screen(
-    repo, base, head, *, title="", model=None, shortlist=False, author_examples=False, report=""
+    repo,
+    base,
+    head,
+    *,
+    title="",
+    model=None,
+    shortlist=False,
+    author_examples=False,
+    report="",
+    rule=None,
+    guide=False,
+    library=None,
+    deep=False,
 ):
+    if deep and not rule:
+        raise ValueError("Use --deep with an approved --rule.")
+    if shortlist and (guide or rule):
+        raise ValueError("Shortlisting cannot discard approved checks or guided probes.")
+    if library and (library not in PROFILES or rule or report):
+        raise ValueError("Choose a supported observational library profile without --rule.")
     paths = changed_paths(repo, base, head)
     folder = next(
         (
@@ -67,13 +104,21 @@ def screen(
         ),
         None,
     )
-    if folder:
+    adapters = {}
+    if library:
+        folder = library
+        checks, adapters = prepare(folder, paths, "")
+        root = "src" if folder.startswith("src/") and folder != "src/packaging" else "."
+        original = package_tree(repo, base, folder)
+        if folder == "src/attr":
+            original.update(package_tree(repo, base, "src/attrs"))
+    elif folder:
         checks = current_battery(folder)
         root = "src" if folder.startswith("src/") else "."
         original = package_tree(repo, base, folder)
     else:
         checks, root, original = generic(repo, base, paths, report)
-    extra = issue_checks(report, folder, paths, checks) if report else []
+    extra = issue_checks(report, folder, paths, checks) if report and not library else []
     if folder is None and extra:
         # A literal assertion in the report carries more information than a
         # speculative observation of the same input. Preserve real base assertions.
@@ -84,6 +129,8 @@ def screen(
             if not (c.id.startswith("observe_") and canonical([c.call, c.args]) in explicit)
         ]
     checks = checks + extra
+    if rule:
+        checks = requirements.apply_rule(report, rule, checks, deep=deep)
     if len(checks) < 2:
         raise Blocked("NEEDS_INFO: Supply an independent example or run reprova init --auto.")
     if shortlist and extra:
@@ -95,6 +142,12 @@ def screen(
         checks[0] = checks[0].model_copy(update={"role": "control"})
     # Generation is complete. Only now obtain changed line coordinates.
     candidate = package_tree(repo, head, folder) if folder else production(repo, head, root)
+    if library == "src/attr":
+        candidate.update(package_tree(repo, head, "src/attrs"))
+    for tree in (original, candidate):
+        if adapters.keys() & tree.keys():
+            raise Blocked("Reserved library probe path")
+        tree.update(adapters)
     scopes = changed_lines(
         repo, base, head, sorted(set(paths) & (original.keys() | candidate.keys()))
     )
@@ -104,19 +157,31 @@ def screen(
                 raise Blocked("Reserved SQL probe helper path")
             tree["rv_sql.py"] = SQL_ADAPTER
     backend = ensure()
-    first = execute(original, checks, root, backend, targets=scopes[0])
-    second = execute(candidate, checks, root, backend, targets=scopes[1])
+    trees = (original, candidate)
+    first, second = compare(trees, checks, root, backend, scopes)
     rows = paired(first, second, checks)
+    feedback = dict(enabled=guide, added=0, initial=summary(rows, scopes))
+    if guide:
+        additional = guidance.generate(original, checks, guidance.gaps(rows, scopes))
+        if additional:
+            expanded = checks + additional
+            pair = compare(trees, expanded, root, backend, scopes)
+            for reference, full in zip((first, second), pair, strict=True):
+                if canonical(reference["checks"]) != canonical(
+                    {c.id: full["checks"][c.id] for c in checks}
+                ):
+                    raise Blocked("INCONCLUSIVE: Original probes varied during coverage feedback.")
+            checks = expanded
+            first, second = pair
+            rows = paired(first, second, checks)
+            feedback["added"] = len(additional)
     # A single run never establishes repeatability. Retry any apparent change
     # with the same checks in the opposite order, in fresh containers.
     differences = {"NEW_MISMATCH", "NOW_MATCHES", "BEHAVIOR_CHANGED"}
     repeat = any(row["finding"] in differences for row in rows)
     if repeat:
-        for tree, reference, scope in (
-            (original, first, scopes[0]),
-            (candidate, second, scopes[1]),
-        ):
-            again = execute(tree, checks[::-1], root, backend, targets=scope)
+        reverse = compare(trees, checks[::-1], root, backend, scopes)
+        for reference, again in zip((first, second), reverse, strict=True):
             if canonical(again["checks"]) != canonical(reference["checks"]):
                 raise Blocked(
                     "INCONCLUSIVE: Observations changed on the repeat. Inspect order and state."
@@ -124,6 +189,10 @@ def screen(
     for c, row in zip(checks, rows, strict=True):
         row.update(call=c.call, args=c.args, kwargs=c.kwargs)
         row["origin"] = "issue" if "_issue_" in c.id else "baseline"
+        if c.id.startswith("req_"):
+            row["origin"] = "requirement"
+        elif c.id.startswith("observe_guided_"):
+            row["origin"] = "guided"
         row["covered"] = row["finding"] != "INCONCLUSIVE" and any(row["hits"].values())
         if not c.id.startswith("observe_"):
             row["expected"] = c.expected
@@ -142,6 +211,19 @@ def screen(
         decision, code = "REVIEW_REQUIRED", 3
     else:
         decision, code = "NO_CHANGE_OBSERVED", 3
+    assessment = None
+    if rule:
+        state, misses = requirements.assess(rows)
+        assessment = dict(rule=rule, deep=deep, state=state, counterexamples=misses)
+        if state == "INCOMPLETE_FIX":
+            decision, code = state, 1
+        elif decision != "NEW_MISMATCH":
+            if state == "SAMPLED_REQUIREMENTS_MET" and (
+                counts.get("INCONCLUSIVE") or counts.get("PERSISTENT_MISMATCH")
+            ):
+                decision, code = "REVIEW_REQUIRED", 3
+            else:
+                decision, code = state, 3
     author = {}
     if author_examples:
         try:
@@ -160,15 +242,19 @@ def screen(
         selection=selection,
         rows=rows,
         coverage=reach,
+        feedback=feedback,
+        requirement=assessment,
         counts=counts,
-        trials_per_revision=2 if repeat else 1,
+        trials_per_revision=1 + int(repeat) + int(bool(feedback["added"])),
         image=backend["image"],
         worker=backend["worker"],
         trees=[first["tree"], second["tree"]],
         checks=first["test"],
         paths=paths,
         excluded_paths=[p for p in paths if p not in original and p not in candidate],
-        limitation="No approved bug specification. Review changes and run reprova init --auto to verify the intended behavior.",
+        limitation="Sampled approved rule only. Review all findings before merging."
+        if rule
+        else "No approved bug specification. Review changes and run reprova init --auto to verify the intended behavior.",
     )
 
 
@@ -181,8 +267,14 @@ def verify(
     shortlist=False,
     author_examples=False,
     issue=None,
+    rule=None,
+    guide=False,
+    library=None,
+    deep=False,
 ):
     title = ""
+    if deep and not rule:
+        raise ValueError("Use --deep with an approved --rule.")
     if pr:
         pr = review.pr_name(repo, pr)
         target, candidate = review.fetch_missing(repo, pr)
@@ -200,7 +292,7 @@ def verify(
     original = review.merge_base(repo, target, candidate)
     entry = git(repo, "ls-tree", target, "--", "reprova.json")
     if entry:
-        if shortlist or model or author_examples or issue:
+        if shortlist or model or author_examples or issue or rule or guide or library:
             raise ValueError(
                 "A tracked case takes priority. Use review --author-test for explicit test nodes."
             )
@@ -211,7 +303,11 @@ def verify(
             raise Blocked("Review the custom runner and use reprova review --case explicitly.")
         ensure(case.language)
         return review.run(case, repo, candidate, target, pr)
-    report, source = reports.load_report(issue, pr, target, candidate)
+    if library and issue:
+        raise ValueError("Library profiles use fixed inputs. Omit --issue.")
+    if rule and not issue:
+        raise ValueError("Approve a rule against a reviewed local --issue file.")
+    report, source = reports.load_report(issue, pr if not library else None, target, candidate)
     result = screen(
         repo,
         original,
@@ -221,6 +317,10 @@ def verify(
         shortlist=shortlist,
         author_examples=author_examples,
         report=report,
+        rule=rule,
+        guide=guide,
+        library=library,
+        deep=deep,
     )
     if pr:
         review.freshness(pr, target, candidate)
@@ -239,6 +339,8 @@ def verify(
                     "rows",
                     "issue",
                     "coverage",
+                    "feedback",
+                    "requirement",
                 )
             }
         )

@@ -1,5 +1,7 @@
 # Reprova release readiness
 
+**Local validation only.** See the [130-PR evaluation](../benchmarks/breadth/README.md) and [architecture and trust review](Architecture-review.md). External participants, a fresh hosted run for this revision and independently labeled real-world correctness remain outstanding. Keep publication on hold.
+
 **Issue-driven screening, 30 December** — The [new 54-PR study](../benchmarks/targeted/README.md) measured 21 repeatable differences with changed-line evidence against zero for the fixed probes. These are advisory signals. They have no independent correctness labels. The installed CLI also identified an earlier linked issue on Markdown #1688. There has been no distribution or remote workflow execution of this revision.
 
 **30 December 2026** — The [blind cohort](../benchmarks/blind/README.md) exposed a coverage gap in fixed probe sets. The [automatic screen](Automatic-review.md) remains advisory. The revised workflow includes its Docker tests locally. The previously linked hosted runs predate this work. No new branch push, external invitation or release was made during this evaluation.

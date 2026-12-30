@@ -1,0 +1,416 @@
+{
+  "summary": {
+    "correct": {
+      "examples": 0,
+      "same_inputs": 0,
+      "hypothesis": 0,
+      "SAMPLED_REQUIREMENTS_MET": 7
+    },
+    "alternate": {
+      "examples": 0,
+      "same_inputs": 0,
+      "hypothesis": 0,
+      "SAMPLED_REQUIREMENTS_MET": 7
+    },
+    "partial": {
+      "examples": 0,
+      "same_inputs": 7,
+      "hypothesis": 7,
+      "INCOMPLETE_FIX": 7
+    },
+    "hidden": {
+      "examples": 0,
+      "same_inputs": 1,
+      "hypothesis": 5,
+      "INCOMPLETE_FIX": 1,
+      "SAMPLED_REQUIREMENTS_MET": 6
+    },
+    "unchanged": {
+      "examples": 7,
+      "same_inputs": 7,
+      "hypothesis": 7,
+      "NOT_REPRODUCED": 7
+    }
+  },
+  "times": [
+    {
+      "start_index": 0,
+      "jobs": 1,
+      "seconds": 16.556
+    },
+    {
+      "start_index": 0,
+      "jobs": 2,
+      "seconds": 9.969
+    },
+    {
+      "start_index": 0,
+      "jobs": 2,
+      "seconds": 10.626
+    },
+    {
+      "start_index": 3,
+      "jobs": 2,
+      "seconds": 9.878
+    },
+    {
+      "start_index": 3,
+      "jobs": 1,
+      "seconds": 15.638
+    },
+    {
+      "start_index": 3,
+      "jobs": 2,
+      "seconds": 10.126
+    },
+    {
+      "start_index": 5,
+      "jobs": 1,
+      "seconds": 15.691
+    },
+    {
+      "start_index": 5,
+      "jobs": 2,
+      "seconds": 10.196
+    },
+    {
+      "start_index": 5,
+      "jobs": 2,
+      "seconds": 8.85
+    }
+  ],
+  "versions": {
+    "pytest": "9.2.0",
+    "hypothesis": "6.179.0"
+  },
+  "results": {
+    "case0_correct": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 8
+    },
+    "case0_alternate": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 8
+    },
+    "case0_partial": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        -2,
+        -10
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case0_hidden": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case0_unchanged": {
+      "status": "NOT_REPRODUCED",
+      "counterexamples": [],
+      "examples": true,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case1_correct": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 13
+    },
+    "case1_alternate": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 13
+    },
+    "case1_partial": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        10,
+        18
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 13
+    },
+    "case1_hidden": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": true,
+      "sample_size": 13
+    },
+    "case1_unchanged": {
+      "status": "NOT_REPRODUCED",
+      "counterexamples": [],
+      "examples": true,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 13
+    },
+    "case2_correct": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 8
+    },
+    "case2_alternate": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 8
+    },
+    "case2_partial": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        -2,
+        -10
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case2_hidden": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case2_unchanged": {
+      "status": "NOT_REPRODUCED",
+      "counterexamples": [],
+      "examples": true,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case3_correct": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 10
+    },
+    "case3_alternate": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 10
+    },
+    "case3_partial": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        19,
+        20,
+        28
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 10
+    },
+    "case3_hidden": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        20
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": false,
+      "sample_size": 10
+    },
+    "case3_unchanged": {
+      "status": "NOT_REPRODUCED",
+      "counterexamples": [],
+      "examples": true,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 10
+    },
+    "case4_correct": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 15
+    },
+    "case4_alternate": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 15
+    },
+    "case4_partial": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        "\tAb\n",
+        " a \t",
+        "a\t"
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 15
+    },
+    "case4_hidden": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 15
+    },
+    "case4_unchanged": {
+      "status": "NOT_REPRODUCED",
+      "counterexamples": [],
+      "examples": true,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 15
+    },
+    "case5_correct": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 15
+    },
+    "case5_alternate": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 15
+    },
+    "case5_partial": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        " X ",
+        "Stra\u00dfe",
+        "\u00c9COLE",
+        "Test   "
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 15
+    },
+    "case5_hidden": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": true,
+      "sample_size": 15
+    },
+    "case5_unchanged": {
+      "status": "NOT_REPRODUCED",
+      "counterexamples": [],
+      "examples": true,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 15
+    },
+    "case6_correct": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 8
+    },
+    "case6_alternate": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": false,
+      "sample_size": 8
+    },
+    "case6_partial": {
+      "status": "INCOMPLETE_FIX",
+      "counterexamples": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          2
+        ]
+      ],
+      "examples": false,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case6_hidden": {
+      "status": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": [],
+      "examples": false,
+      "same_inputs": false,
+      "hypothesis": true,
+      "sample_size": 8
+    },
+    "case6_unchanged": {
+      "status": "NOT_REPRODUCED",
+      "counterexamples": [],
+      "examples": true,
+      "same_inputs": true,
+      "hypothesis": true,
+      "sample_size": 8
+    }
+  }
+}

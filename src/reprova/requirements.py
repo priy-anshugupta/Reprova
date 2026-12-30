@@ -1,13 +1,15 @@
 """Translate an original report into reviewable input/output examples."""
 
+import ast
 import json
 import re
 import time
 
 import httpx
 
-from .domain import Blocked, Check, canonical, digest
-from .issue_probes import FENCE, blocks, snippets
+from .discover import literal
+from .domain import Blocked, Check, canonical, digest, parse_json
+from .issue_probes import FENCE, blocks
 
 PATTERNS = {
     "clamp_min": r"clamp\b.*\b(?:negative|minimum|below|lower)",
@@ -28,12 +30,25 @@ def examples(text):
     if not text.strip() or len(text) > 6000:
         raise Blocked("Provide a focused requirement of up to 6000 characters.")
     pairs = []
-    for code, _, _ in blocks(text):
-        for name, args, want in snippets(code, positional_only=True):
-            if want is not None:
-                if len(args) != 1:
-                    raise Blocked("Use one positional argument for requirement rules.")
-                pairs.append((name, args[0], want))
+    for code, label, _ in blocks(text):
+        if label not in {"python", "py", ""} and not re.search(r"\bassert\b", code):
+            continue
+        try:
+            for statement in ast.parse(code).body:
+                match statement:
+                    case ast.Assert(
+                        test=ast.Compare(
+                            left=ast.Call(func=ast.Name(id=name), args=[arg], keywords=[]),
+                            ops=[ast.Eq()],
+                            comparators=[want],
+                        ),
+                        msg=None,
+                    ):
+                        pairs.append((name, literal(arg), literal(want)))
+                    case _:
+                        raise ValueError("Unsupported statement")
+        except (SyntaxError, ValueError, TypeError, RecursionError, OverflowError) as exc:
+            raise Blocked("Use only plain assert function(literal) == literal examples.") from exc
     if len({p[0] for p in pairs}) != 1 or len(pairs) > 16:
         raise Blocked("Include 1–16 fenced Python assertions about one function.")
     return pairs
@@ -51,7 +66,7 @@ def candidates(text):
     ]
 
 
-def expand(text, rule):
+def expand(text, rule, *, deep=False):
     pairs = examples(text)
     if rule not in candidates(text):
         raise Blocked("Unsupported rule or missing threshold. Include the threshold in the report.")
@@ -100,10 +115,31 @@ def expand(text, rule):
             values.extend([x + "\t", " " + x])
         else:
             values.append(x + x)
+    if deep:
+        if key in BOUNDED or key == "absolute":
+            # Widen symmetrically around the approved threshold.
+            values.extend(n + sign * i for i in range(1, 25) for sign in (-1, 1))
+        elif key == "deduplicate":
+            for a in range(-1, 4):
+                values.extend([[a], [a, a], [a, 0, a], [0, a, 0], [a, a, a], [a, 1, 0, 1], [a, 0]])
+        else:
+            values.extend(list(" \t\n\r\v\f\u00a0\u2003\u200b"))
+            values.extend(list("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
     for x in values:
         if valid(x):
             cases.setdefault(canonical(x), dict(input=x, expected=expected(x), origin="generated"))
-    return list(cases.values())[:32]
+    return list(cases.values())[: 40 if deep else 32]
+
+
+def read_local(client, method, path, **kwargs):
+    with client.stream(method, path, **kwargs) as response:
+        response.raise_for_status()
+        data = bytearray()
+        for chunk in response.iter_bytes(chunk_size=16384):
+            data.extend(chunk)
+            if len(data) > 262144:
+                raise ValueError("Local response is too large")
+        return parse_json(data)
 
 
 def local_choice(text, model, options, result):
@@ -125,20 +161,20 @@ def local_choice(text, model, options, result):
         payload["think"] = False
     result["prompt_hash"] = digest(canonical(payload))
     with httpx.Client(base_url="http://127.0.0.1:11434", trust_env=False, timeout=90) as client:
-        tags = client.get("/api/tags").raise_for_status().json()["models"]
+        tags = read_local(client, "GET", "/api/tags")["models"]
         tag = next((t for t in tags if t.get("name") == model), {})
         if not tag or "cloud" in model.lower() or tag.get("remote_host") or tag.get("remote_model"):
             raise ValueError("Install a local model first")
         result["model_digest"] = tag.get("digest")
-        reply = client.post("/api/generate", json=payload).raise_for_status().json()
+        reply = read_local(client, "POST", "/api/generate", json=payload)
         choice = json.loads(reply["response"])
-        if not reply.get("done") or choice not in options:
+        if reply.get("done") is not True or choice not in options:
             raise ValueError("Invalid model response")
         result["tokens"] = reply.get("eval_count", 0) + reply.get("prompt_eval_count", 0)
         return choice
 
 
-def propose(text, model=None, rule=None):
+def propose(text, model=None, rule=None, *, deep=False):
     if model and rule:
         raise ValueError("Choose either model interpretation or a manual rule.")
     start = time.monotonic()
@@ -170,7 +206,7 @@ def propose(text, model=None, rule=None):
                 rule = matches[0] if len(matches) == 1 else None
         if not rule or rule == "unclear":
             raise Blocked("Which exact rule, including any boundary, should be preserved?")
-        cases = expand(text, rule)
+        cases = expand(text, rule, deep=deep)
         result.update(rule=rule, cases=cases)
     except Blocked as exc:
         result["question"] = str(exc)
@@ -188,8 +224,8 @@ def propose(text, model=None, rule=None):
     return result
 
 
-def apply_rule(text, rule, checks):
-    cases = expand(text, rule)
+def apply_rule(text, rule, checks, *, deep=False):
+    cases = expand(text, rule, deep=deep)
     name = examples(text)[0][0]
     targets = {
         c.call
