@@ -1,18 +1,18 @@
 # Try Reprova on a bug
 
-This is an invitation to try a development branch independently. No registration or telemetry is required. Budget 10–15 minutes after installation. Stop if setup takes longer and record where it stopped.
+Try the released alpha independently. No registration or telemetry is required. Budget 10–15 minutes after installation. Stop if setup takes longer and record where it stopped.
 
 ## Start
 
-Use a disposable directory, Git, uv, Python 3.12 and Docker running Linux containers. Review the code first. Use the supplied local checkout at the exact revision being evaluated. The public validation branch may lag the local build.
+Use a disposable directory, Git, uv, Python 3.12 and Docker running Linux containers. Review the [tagged code](https://github.com/priy-anshugupta/Reprova/tree/v0.1.0a1) first. Record the installed version with your results.
 
 ~~~sh
-git rev-parse HEAD
-uv tool install .
+uv tool install "reprova-cli==0.1.0a1"
+uv tool list
 reprova setup
 ~~~
 
-If you already have another tool called reprova, use `uv run --locked reprova` from this checkout instead of installing over it. Do not install the unrelated PyPI project called reprova. The initial runner build can download dependencies.
+If you already have another tool called reprova, install `reprova-cli==0.1.0a1` in a fresh virtual environment. Do not install the unrelated PyPI project called reprova. The initial runner build can download dependencies.
 
 ## Task 1 · Review a patch
 

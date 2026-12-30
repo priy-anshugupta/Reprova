@@ -1,7 +1,6 @@
 name: Publish Reprova CLI
 on:
   push:
-    branches: ["validation/reprova-field-trials"]
     tags: ["v0.1.0a1"]
 permissions:
   contents: read

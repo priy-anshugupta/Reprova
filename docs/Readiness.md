@@ -1,6 +1,6 @@
 # Reprova release readiness
 
-**Alpha 0.1.0a1** is intended for early feedback on trusted repositories. [Hosted checks on the pre-release code](https://github.com/priy-anshugupta/Reprova/actions/runs/52729564593) passed all four jobs. No outside developer feedback or independent security assessment has been received.
+**[Alpha 0.1.0a1](https://pypi.org/project/reprova-cli/0.1.0a1/)** is available for early feedback on trusted repositories. All four [checks on the release tag](https://github.com/priy-anshugupta/Reprova/actions/runs/52734648617) passed. The [publishing workflow](https://github.com/priy-anshugupta/Reprova/actions/runs/52734648638) uploaded the wheel and source archive through PyPI Trusted Publishing. Both downloads matched the tested artifacts byte for byte. No outside developer feedback or independent security assessment has been received.
 
 [Current validation records](../benchmarks/readiness/README.md) cover argument filtering, stateful calls, reviewed policies for historical fixes, agent calibration and a narrow diff timing measurement. The locked dependency audit reported no known advisories in 56 packages.
 
@@ -72,7 +72,7 @@ From the installed SDK in Docker, a candidate that returned `{"flags":[1]}` rece
 3. Run `python -I benchmarks/release.py NEW_RESULTS.jsonl` in that environment. The [v2 run](examples/release-v2.jsonl) recorded nine decisions, including three accepted patches and six rejections. All six rejections replayed. The first-code shortcut has an explicit additional requirement. Every finding must match the expected set.
 4. Exercise native languages, prepared dependencies, API and MCP transport per the [validation guide](Validation.md). Check the [consumer workflow](../src/reprova/review.yml) with a reviewed revision in a test repository before recommending it to maintainers. Local workflow lint cannot verify remote permissions or runner setup.
 
-## Decisions before public distribution
+## Release policy
 
 - **License**. The owner approved the [MIT license](../LICENSE) with copyright 2026 Priyanshu Gupta.
 - **Identity**. The [existing reprova distribution](https://pypi.org/project/reprova/) is another project. The approved distribution name is `reprova-cli`. The command and Python import remain `reprova`. Install in isolation.
