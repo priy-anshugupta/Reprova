@@ -6,7 +6,7 @@ import textwrap
 from pathlib import PurePosixPath
 
 from .discover import literal, neighbors
-from .domain import Check, canonical, digest
+from .domain import Blocked, Check, canonical, digest
 
 # Return JSON instead of the parser's object repr. This adapter is identical on both sides.
 SQL_ADAPTER = b"""def tokens(text):
@@ -59,7 +59,7 @@ def blocks(text):
         yield m[1], "inline", remainder[max(0, m.start() - 60) : m.start()].strip().split("\n")[-1]
 
 
-def snippets(text):
+def snippets(text, *, positional_only=False):
     """Parse literal calls and assignments without evaluating report code."""
     if len(text) > 6000:
         return
@@ -87,6 +87,7 @@ def snippets(text):
             if (
                 not isinstance(call, ast.Call)
                 or not call.args
+                or (positional_only and call.keywords)
                 or call.keywords
                 and any(k.arg is None for k in call.keywords)
             ):
@@ -281,8 +282,9 @@ def issue_checks(text, package, paths, existing=(), limit=19):
             return result
     if package is None:
         # Only calls independently discovered on the original production code.
+        calls = {}
         for source in [text, *[s for s, _, _ in list(blocks(text))[:30]]]:
-            for name, args, want in snippets(source):
+            for name, args, want in snippets(source, positional_only=True):
                 candidates = {
                     c.call
                     for c in existing
@@ -291,8 +293,24 @@ def issue_checks(text, package, paths, existing=(), limit=19):
                 if len(candidates) != 1:
                     continue
                 call = candidates.pop()
-                add(call, args, {}, want)
-                for i, v in enumerate(args):
-                    for alternate in neighbors(v):
-                        add(call, [*args[:i], alternate, *args[i + 1 :]], {})
+                key = canonical([call, args, {}])
+                if key in calls:
+                    prior = calls[key][2]
+                    if (
+                        prior is not None
+                        and want is not None
+                        and canonical(prior) != canonical(want)
+                    ):
+                        raise Blocked("Conflicting issue assertions for the same input")
+                    if want is None:
+                        continue
+                calls[key] = (call, args, want)
+        for key, (call, args, want) in calls.items():
+            if want is not None:
+                seen.discard(key)
+            add(call, args, {}, want)
+        for call, args, _ in calls.values():
+            for i, v in enumerate(args):
+                for alternate in neighbors(v):
+                    add(call, [*args[:i], alternate, *args[i + 1 :]], {})
     return result

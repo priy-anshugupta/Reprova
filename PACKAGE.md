@@ -8,7 +8,7 @@ This preview requires Python 3.12 or newer, Git and Docker running Linux contain
 
 ## Try it
 
-In a Python repository, `reprova verify --pr 123` checks a public open PR using the target branch's tracked contract when available. Without a case it screens selected behaviors and returns an advisory result. Exit 1 means review a change and exit 3 means insufficient evidence. Use `reprova init --auto` to define the expected behavior. The local equivalent is `reprova verify --base main --head HEAD`.
+In a Python repository, `reprova verify --pr 123` checks a public open PR using the target branch's tracked contract when available. Without a case it screens selected behaviors and traces changed lines. An authenticated GitHub CLI can supply an earlier linked report. Use `reprova verify --base main --head HEAD --issue bug.md` for a local report. Advisory exit 1 means review a repeatable change with line evidence. Exit 3 means insufficient evidence. Use `reprova init --auto` to define the expected behavior.
 
 ```sh
 reprova demo --change correct

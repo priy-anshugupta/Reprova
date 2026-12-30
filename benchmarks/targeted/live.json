@@ -1,0 +1,2570 @@
+{
+  "base": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+  "head": "290830bef580bf13ee77ef1f4836828f520c8131",
+  "pr": "Python-Markdown/markdown#1688",
+  "issue": {
+    "source": "Python-Markdown/markdown#1096",
+    "sha256": "0d440c4c255088022ef1fa57642304ea81a87bc949560f9a9ac8d206df67add7"
+  },
+  "target": "a4d442886060b28f5b51458b00c9c48ca27fe82c",
+  "coverage": {
+    "base": {
+      "changed": 6,
+      "hit": 5,
+      "untouched": {
+        "markdown/blockparser.py": [
+          159
+        ]
+      }
+    },
+    "head": {
+      "changed": 272,
+      "hit": 91,
+      "untouched": {
+        "markdown/blockparser.py": [
+          99,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          171,
+          173,
+          176,
+          179,
+          180
+        ],
+        "markdown/blockprocessors.py": [
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200,
+          201,
+          202,
+          203,
+          206,
+          210,
+          211,
+          212,
+          214,
+          215,
+          216,
+          219,
+          220,
+          221,
+          224,
+          225,
+          226,
+          228,
+          231,
+          237,
+          238,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          249,
+          250,
+          251,
+          252,
+          253,
+          254,
+          256,
+          257,
+          258,
+          262,
+          265,
+          266,
+          267,
+          268,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278,
+          279,
+          280,
+          281,
+          282,
+          283,
+          287,
+          288,
+          292,
+          302,
+          303,
+          304,
+          306,
+          307,
+          308,
+          309,
+          310,
+          313,
+          314,
+          315,
+          316,
+          319,
+          320,
+          321,
+          322,
+          323,
+          324,
+          325,
+          326,
+          327,
+          333,
+          335,
+          336,
+          337,
+          338,
+          345,
+          350,
+          351,
+          352,
+          353,
+          354,
+          355,
+          356,
+          357,
+          358,
+          359,
+          360,
+          361,
+          362,
+          363,
+          364,
+          365,
+          366,
+          367,
+          368,
+          369,
+          370,
+          371,
+          372,
+          373,
+          374,
+          375,
+          376,
+          377,
+          378,
+          381,
+          382,
+          383,
+          384,
+          385
+        ],
+        "markdown/extensions/md_in_html.py": [
+          344,
+          345,
+          346,
+          352
+        ]
+      }
+    }
+  },
+  "decision": "BEHAVIOR_CHANGED",
+  "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+  "worker": "fe83323c3728551b278c60e14f9134f03cbdce3aa54f5bc48e5b939292942630",
+  "checks": "200b7bcfcd948744bfea19723f8aa8cdc5daba007b1b1d7a9655d8cc9d951499",
+  "fingerprint": "72a1d9ad9a7583948341a4c92ef2d33ea5030c5160958d084d32cc47d9f5c119",
+  "counts": {
+    "STABLE": 36,
+    "BEHAVIOR_CHANGED": 3
+  },
+  "trials_per_revision": 2,
+  "rows": [
+    {
+      "id": "inline_backtick_code",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "d2dc31f76d492e925f72e936f44895703deb4e33d2d60a1dbbc678b22f6b4a6a"
+    },
+    {
+      "id": "escape_asterisk",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "4ebf5c6f5d62a7d00fffba35b392861a9c39953e54681c07744f44a34d1b9b72"
+    },
+    {
+      "id": "strong_emphasis",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "8946cea4043d4408cf22d922fda2061755b84d3acc2d50a7cfc1c2f4ac72ac3b"
+    },
+    {
+      "id": "intraword_underscore",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "817332eeb773a484f94b220d014e0a52983b25a27e2551e2b74d8abec60eca46"
+    },
+    {
+      "id": "link_parentheses",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "3256f0f13c102223da7349c4230617da4c7dd29041efe7189b0a9ecbeaa30e85"
+    },
+    {
+      "id": "link_title",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "aa3ccf26a0bed25a73de2d3c7a854074ae763c80187a76a3c7aed8bb26fca8ae"
+    },
+    {
+      "id": "image_alt",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "7164297b19b158eb8a938e381cac1c98d77977971168787375a9b93b047a713a"
+    },
+    {
+      "id": "reference_link",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "12e07ba6abcb00b349eae3eab05a1e3b17160489377b4cb5f4310e71e3716324"
+    },
+    {
+      "id": "list_unordered",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            177,
+            178,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            168,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            339,
+            340,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "d5c4d72951fda76d2db39f7843ae3398dec2b55b6e5245fedf1df80f3f17d774"
+    },
+    {
+      "id": "heading_setext",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "de8c6d7bb31e8d3dea646a514c5ac71019cb9d47da2fccc2bde91f5ade4f80c6"
+    },
+    {
+      "id": "blockquote",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            177,
+            178,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            168,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            339,
+            340,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "3f1c45eb45d1d46fd670f53a3bdc7a4130f6607449ed3285fc20123392b55030"
+    },
+    {
+      "id": "raw_html_block",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "44376a85eec34dcbe4bd06ac1fbb1e084a70ca988c997caa5a0f72ccaf607f9e"
+    },
+    {
+      "id": "entity",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "3e363a699650ff191108f90424463124cc3f8dcf363dbd40e743641849cbfb2a"
+    },
+    {
+      "id": "line_break",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "7e358315986ac5525146ecc36c95c67859f5a128ca58329b4d31015645a020bd"
+    },
+    {
+      "id": "empty",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {},
+        "head": {
+          "markdown/blockparser.py": [
+            100
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "df7d24d178505690f87317e8d0d987d9f02977f8bff738dbf8755ae2e55ab502"
+    },
+    {
+      "id": "fenced_code",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "0e6bd8df7ae692c947551290f851bedc0c862092dc426d601ec231a9d8918c81"
+    },
+    {
+      "id": "toc_duplicate_ids",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "9b54da40de3005dd4b155cf8d5afaed51cb1dc7b4e776278bb44d6a834501098"
+    },
+    {
+      "id": "extension_attr_list",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "efe24287e329ba8191f75237ec7be110c399d080931bf4d2111e8ca6d118bb10"
+    },
+    {
+      "id": "extension_nl2br",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "e31a51985de5a2600f83c54d13efec011d31d25d32b7db0069abda06df8f18b1"
+    },
+    {
+      "id": "horizontal_rule",
+      "origin": "baseline",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "5fa1d9755d878c906dd4ea011ce5780737a663e342302960ba5e62d587eac039"
+    },
+    {
+      "id": "observe_issue_9948c559e671",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "9948c559e6718d5aca10a49c996c32baac580687a67f8c5a70c2c1b8b0085d67"
+    },
+    {
+      "id": "observe_issue_6f68f65f1caa",
+      "origin": "issue",
+      "finding": "BEHAVIOR_CHANGED",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            177,
+            178,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            168,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            217,
+            218,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            236,
+            239,
+            246,
+            247,
+            248,
+            255,
+            259,
+            260,
+            261,
+            263,
+            264,
+            269,
+            284,
+            285,
+            286,
+            289,
+            290,
+            291,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            305,
+            311,
+            312,
+            317,
+            318,
+            328,
+            329,
+            330,
+            331,
+            332,
+            334,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            346,
+            347,
+            348,
+            349,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "6f68f65f1caa30a9236030379c116bfcc5e9eb8bcf940e0cc04196074cd20b7a",
+      "before": "d92f552035cde72e0f26a41e57e2332786e5f6e74d2ed8387bafc580ed716e54",
+      "after": "8346d14420c87e97e6a10cb6102826af9f8eb0dbc8fb42464f99fb04fcc9e73c"
+    },
+    {
+      "id": "observe_issue_fa355af2303e",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "fa355af2303e2a08c18ac031b5a218dfd6ed7102c3300bc933f7cf53f72542f1"
+    },
+    {
+      "id": "observe_issue_3fc06333c221",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ],
+          "markdown/extensions/md_in_html.py": [
+            344
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            177,
+            178,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            168,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            339,
+            340,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            347,
+            348,
+            349,
+            350,
+            351,
+            353,
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "3fc06333c2213db5b49834c0c634b33fc5780a117ba5deddfe434a079d494390"
+    },
+    {
+      "id": "observe_issue_fa129d53628b",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            177,
+            178,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            168,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            339,
+            340,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "fa129d53628b1c07a4e7cca86d33857532b56680ce3e406bf66110582dcdb094"
+    },
+    {
+      "id": "observe_issue_38bf4c341087",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "38bf4c3410875ad19a12e0b5a84bec6e858cd8754f7a7d0ed4203e3f38150b3a"
+    },
+    {
+      "id": "observe_issue_b184a3fbe608",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "b184a3fbe60838a3c73f0efd180a375e2cd88c7190e48ac984d7a4fff9f39440"
+    },
+    {
+      "id": "observe_issue_22684eacad6a",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "22684eacad6aae0aa519a6158cf9cda87a3622ef2f95235d69bb78c5e634a648"
+    },
+    {
+      "id": "observe_issue_dd070fbf3872",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "dd070fbf38729a626810f05655178737bfb4de56af0ba6aa1934b39c4de63b34"
+    },
+    {
+      "id": "observe_issue_35b4cc125c5e",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "35b4cc125c5e90251be67c51b4902255160e1f8c3329b6983b7cc4094143446e"
+    },
+    {
+      "id": "observe_issue_ae8cf5195995",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "ae8cf5195995ec0038d7d5cdbfc3a56031daedf060eb29438cfb2e76f0fd05e6"
+    },
+    {
+      "id": "observe_issue_424967140f50",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "424967140f5004fd3e3a39599b4b3cc45477e59d9bb6d3842823c6cfd4aa2c16"
+    },
+    {
+      "id": "observe_issue_df3ed5b469ee",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "df3ed5b469eea78cc832bd6aa4bdecdcefe81cb5145878b8e1ccacdb10548041"
+    },
+    {
+      "id": "observe_issue_d0875aa6d701",
+      "origin": "issue",
+      "finding": "BEHAVIOR_CHANGED",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            177,
+            178,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            168,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            217,
+            218,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            236,
+            239,
+            246,
+            247,
+            248,
+            255,
+            259,
+            260,
+            261,
+            263,
+            264,
+            269,
+            284,
+            285,
+            286,
+            289,
+            290,
+            291,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            305,
+            311,
+            312,
+            317,
+            318,
+            328,
+            329,
+            330,
+            331,
+            332,
+            334,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            346,
+            347,
+            348,
+            349,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "d0875aa6d701a516672fc6fa423f89906cb3b317fa1268f6178df5caea1e9293",
+      "before": "d92f552035cde72e0f26a41e57e2332786e5f6e74d2ed8387bafc580ed716e54",
+      "after": "8346d14420c87e97e6a10cb6102826af9f8eb0dbc8fb42464f99fb04fcc9e73c"
+    },
+    {
+      "id": "observe_issue_0bea31da7b0d",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "0bea31da7b0dfb103d962d34f743c77f771ca8dcf0ce1ba065f23226c363b937"
+    },
+    {
+      "id": "observe_issue_cd13d96a2154",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "cd13d96a2154e4352b3d2814465c72131bb36e094f7fa7f07b015e2d42a17435"
+    },
+    {
+      "id": "observe_issue_fba59f824cae",
+      "origin": "issue",
+      "finding": "BEHAVIOR_CHANGED",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            177,
+            178,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            168,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            217,
+            218,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            236,
+            239,
+            246,
+            247,
+            248,
+            255,
+            259,
+            260,
+            261,
+            263,
+            264,
+            269,
+            284,
+            285,
+            286,
+            289,
+            290,
+            291,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298,
+            299,
+            300,
+            301,
+            305,
+            311,
+            312,
+            317,
+            318,
+            328,
+            329,
+            330,
+            331,
+            332,
+            334,
+            339,
+            340,
+            341,
+            342,
+            343,
+            344,
+            346,
+            347,
+            348,
+            349,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "fba59f824caefd5134a1066115a0bab4e5c55ae20222daf917d940e6c03bee28",
+      "before": "0f666c93c809041cdc0e3b864a85a9c48a478578f1a3bd2f34eecef9a0966573",
+      "after": "0e06e6fe99692f3d4ff36d550b0efef21d40fe36ce71373233fd0c2c418e6383"
+    },
+    {
+      "id": "observe_issue_f67c2c07e62d",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "f67c2c07e62d7f021a513c5d5d93197635b790e97d1c21c95b039c74e4f51de7"
+    },
+    {
+      "id": "observe_issue_28a625548c37",
+      "origin": "issue",
+      "finding": "STABLE",
+      "hits": {
+        "base": {
+          "markdown/blockparser.py": [
+            155,
+            157,
+            158,
+            160
+          ]
+        },
+        "head": {
+          "markdown/blockparser.py": [
+            100,
+            118,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            172,
+            174,
+            175,
+            182
+          ],
+          "markdown/blockprocessors.py": [
+            46,
+            159,
+            204,
+            205,
+            207,
+            208,
+            209,
+            213,
+            222,
+            223,
+            227,
+            229,
+            230,
+            232,
+            233,
+            234,
+            235,
+            239,
+            379,
+            380
+          ],
+          "markdown/extensions/md_in_html.py": [
+            458
+          ]
+        }
+      },
+      "covered": true,
+      "input_hash": "28a625548c37db06ad0da52984c347447ad27ef3be3cb083ee93f3419e8e3219"
+    }
+  ]
+}

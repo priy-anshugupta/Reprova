@@ -11,9 +11,30 @@ For a local branch, replace the PR number with the branch it targets. Both commi
 
 ~~~sh
 reprova verify --base main --head HEAD
+reprova verify --base main --head HEAD --issue bug.md --json
 ~~~
 
 The live command checks both GitHub SHAs, fetches missing objects without switching branches, finds the merge base and rechecks freshness after execution. A moved PR or failed freshness check blocks the result. A shallow checkout may need more history. Live checks require a public open PR. Use pinned local commits for merged work. The first Docker image build requires network access. Do not run untrusted code on a sensitive machine. Use a disposable runner for unfamiliar patches.
+
+## Independent issue probes
+
+Without a tracked case, `--pr` uses an authenticated GitHub CLI when available to read up to five linked closing issues. It chooses the first same-repository issue that predates the PR and has no later edit. A moved PR blocks the result. Missing access or no qualifying issue leaves the ordinary probes active. Use `--issue bug.md` with `--pr` or `--base` to supply original text yourself. A local report takes precedence and has no independently established date. The report is limited to 64 KB and generation uses up to 16,000 characters.
+
+For example, put this literal assertion in a Python code block in the report.
+
+~~~python
+assert fee(-5) == 0
+~~~
+
+For a uniquely identified public function on the original revision, Reprova can check the assertion and try nearby arguments. It never imports report code in the CLI. Reported calls are matched by function name and positional argument count. Literal arguments are data. An explicit non-null equality expectation becomes an advisory assertion. Neighboring calls are comparisons only. A test for the reported case and a probe for an adjacent input need not have the same correct answer.
+
+Markdown, SQL and dotenv profiles extract fenced, indented or inline input examples and vary their context. The Markdown profile tries relevant bundled extensions. SQL probes can compare token structure, splitting and formatting. An extracted snippet can be ambiguous, especially if the report mixes examples of input and output. Read the proposed calls before treating a difference as a bug. Automatic generation uses no language model or candidate tests. The [paired study](../benchmarks/targeted/README.md) compares the two previously supported Markdown and SQL profiles with their issue probes.
+
+### What counts as a hit
+
+After selecting calls, Reprova obtains zero-context Git hunk coordinates. Each Python call records the changed lines reached in its own revision. Runtime calls during import, module initialization and collection are excluded. The original side can show removed lines and the candidate side can show added lines. The denominator includes changed comments and other lines Python may never execute. This is a trace of Python line events in the test thread. It cannot establish branch coverage, reach into subprocesses, or prove a changed line caused an output.
+
+The JSON includes `issue`, `coverage` with untouched coordinates, and per-row `origin`, `hits.base`, `hits.head` and `covered`. A behavior difference needs repeatable line evidence on at least one side to be actionable. Read the head hits separately when checking a new branch. For untrusted code, tracing inside the same worker is advisory. Updates to the Python worker change its identity. Earlier sealed runs may need their original checkout for exact replay.
 
 ## Two levels of evidence
 
@@ -31,6 +52,7 @@ The Docker worker runs the same checks once per revision. A changed observation 
 | BEHAVIOR_CHANGED | 1 | A probe changed or a previously failing example now matches. Inspect the actual input before deciding. |
 | REVIEW_REQUIRED | 3 | An example failed on both revisions. It may be an incorrect expectation. |
 | NO_CHANGE_OBSERVED | 3 | These probes found no change. This is insufficient evidence to approve the fix. |
+| NO_COVERAGE | 3 | No comparable check reached the changed lines, or only untraced observations differed. Expand the test inputs or provide a contract. |
 | INCONCLUSIVE or blocked | 3 | A runtime error, unsupported case, unstable result or missing dependency prevents a conclusion. |
 
 Only comparisons with an explicit contract can return a successful verification. A clean advisory screen cannot turn a CI gate green. A probe without an expected result compares typed JSON observations across revisions. The implementation uses the assertion worker's null comparison to capture non-null results and treats matching nulls as observations. The assertion status of that internal comparison never counts as evidence of a defect.

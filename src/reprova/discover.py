@@ -121,7 +121,7 @@ def boundaries(fn, parameter):
                     yield from (number - 1, number, number + 1)
 
 
-def discover(files, changed, tests, root):
+def discover(files, changed, tests, root, report=""):
     functions = {}
     seeds = []
     for path in sorted(changed):
@@ -199,7 +199,29 @@ def discover(files, changed, tests, root):
                 args = list(anchor.args)
                 args[i] = v
                 add(anchor.call, args, None, True)
-    if len(probes) < 2:
+    if report:
+        from .issue_probes import blocks, snippets
+
+        # An unannotated base function can be selected by a literal report
+        # even if there are no tests or doctests. Resolve only unique names.
+        for source in [report, *[s for s, _, _ in list(blocks(report))[:30]]]:
+            for name, args, _ in snippets(source, positional_only=True):
+                matches = [
+                    (call, fn)
+                    for call, fn in functions.items()
+                    if call.split(".")[-1] == name
+                    and len(fn.args.args) + len(fn.args.posonlyargs) == len(args)
+                ]
+                if len(matches) != 1 or not args:
+                    continue
+                call = matches[0][0]
+                if not any(c.call == call and len(c.args) == len(args) for c in probes):
+                    for i, x in enumerate(args):
+                        other = next(neighbors(x), None)
+                        if other is not None and other != x:
+                            add(call, [*args[:i], other, *args[i + 1 :]], None, True)
+                            break
+    if len(probes) < (1 if report else 2):
         raise Blocked(
             "NEEDS_INFO: No usable pair of base examples or typed inputs. Run reprova init --auto."
         )
@@ -219,7 +241,7 @@ def production(repo, revision, root):
     return read_files(repo, revision, names)
 
 
-def generic(repo, base, changed):
+def generic(repo, base, changed, report=""):
     paths = [safe(p) for p in changed if p.endswith(".py") and not is_test(p)]
     if not paths:
         raise Blocked("NEEDS_INFO: No Python production changes. Use a reviewed case.")
@@ -227,4 +249,4 @@ def generic(repo, base, changed):
     files = production(repo, base, root)
     names = [p for p in inventory(repo, base) if is_test(p) and not p.startswith(".")][:100]
     tests = read_files(repo, base, names, tree_limit=8_000_000) if names else {}
-    return discover(files, paths, tests, root), root, files
+    return discover(files, paths, tests, root, report), root, files

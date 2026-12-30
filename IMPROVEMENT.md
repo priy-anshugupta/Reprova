@@ -4,6 +4,10 @@
 
 ## Implementation status
 
+**30 December · [54 new PRs with independent issue probes](benchmarks/targeted/README.md)** — Issue-derived tests exposed a repeatable output change and reached the edit on 21/54 PRs. The existing checks did so on 0/54 of the same PRs. Reach on either side improved from 23 to 35 PRs. The combined screen reached 36. Keep the fixed examples alongside the new probes and keep the advisory result separate from verification. Two historical runtime failures remain in the primary denominator. No AI model was involved in the new gain.
+
+**Next validation** — Independently label the intended behavior on the 21 differences before estimating bug detection. Inspect the remaining coverage gaps, especially module-level data changes and unsupported extensions. Expand to more projects and languages before generalizing from the Markdown-heavy sample.
+
 **30 December · [66-PR blind comparison](benchmarks/blind/README.md)** — No independent probe changed from pass to fail or fail to pass. The single local AI selector added 494 seconds and demonstrated no advantage over the rule. Leave selection optional. The follow-up extracted 27 author examples across seven PRs, including 19 that failed before and passed after. These are separate from independent verification.
 
 **[Zero-configuration PR screening](docs/Automatic-review.md)** — Run `reprova verify --pr 123`. Favor the tracked target contract. Otherwise report observed changes and insufficient evidence without approving the patch. The next priority is independent input generation grounded in issue examples and measured changed-line coverage. Do not enable automatic merge approval from the advisory result.

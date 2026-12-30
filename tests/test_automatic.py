@@ -200,13 +200,18 @@ def test_live_auto_pinned_uses_base_only(project, monkeypatch):
         return base, head
 
     monkeypatch.setattr(review, "github", pins)
+    monkeypatch.setattr(automatic.reports, "linked", lambda *args: ("", "none"))
     monkeypatch.setattr(automatic, "ensure", lambda: dict(image="image", worker="worker"))
 
-    def fake(files, checks, root, backend):
+    def fake(files, checks, root, backend, *, targets):
         assert "test_fees.py" not in files
         assert b"worktree" not in files["fees.py"]
         assert checks[0].expected == 1
-        return dict(test="same", tree="digest", checks={c.id: dict(status="PASS") for c in checks})
+        return dict(
+            test="same",
+            tree="digest",
+            checks={c.id: dict(status="PASS", hits=targets) for c in checks},
+        )
 
     monkeypatch.setattr(automatic, "execute", fake)
     out = CliRunner().invoke(app, ["verify", "--pr", "123", "--repo", str(repo), "--json"])
@@ -225,9 +230,10 @@ def test_order_instability_blocks(project, monkeypatch):
     repo, base, head = project
     monkeypatch.setattr(automatic, "ensure", lambda: dict(image="image", worker="worker"))
 
-    def fake(files, checks, *_):
+    def fake(files, checks, *_, targets):
         changed = b"max" in files["fees.py"] or checks[0].role != "control"
         item = dict(status="FAIL", actual=999) if changed else dict(status="PASS")
+        item["hits"] = targets
         return dict(test="same", tree="digest", checks={c.id: item for c in checks})
 
     monkeypatch.setattr(automatic, "execute", fake)

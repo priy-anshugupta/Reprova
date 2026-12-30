@@ -218,6 +218,12 @@ def verify(
     author_examples: Annotated[
         bool, typer.Option(help="Separately compare supported examples from changed tests.")
     ] = False,
+    issue: Annotated[
+        Path | None,
+        typer.Option(
+            exists=True, dir_okay=False, help="Original issue report for independent probes."
+        ),
+    ] = None,
     case: CasePath | None = None,
     run_id: Annotated[str | None, typer.Argument()] = None,
     repo: Repo | None = None,
@@ -244,7 +250,7 @@ def verify(
                 "Automatic checks require Docker. Use an explicit case for preservation-only."
             )
         result = automatic_verify(
-            repo or Path("."), pr, base, head, model, shortlist, author_examples
+            repo or Path("."), pr, base, head, model, shortlist, author_examples, issue
         )
         if result.get("mode") != "advisory":
             show(result, as_json)
@@ -254,6 +260,13 @@ def verify(
         else:
             console.print(f"Advisory screen · {len(result['rows'])} checks · {result['profile']}")
             console.print(f"{result['base'][:12]} → {result['head'][:12]}")
+            if result.get("issue"):
+                n = sum(r["origin"] == "issue" for r in result["rows"])
+                console.print(f"{n} issue probes · {result['issue']['source']}")
+            for side, counts in result["coverage"].items():
+                console.print(
+                    f"{side} · {counts['hit']} of {counts['changed']} changed lines executed"
+                )
             if (result.get("selection") or {}).get("fallback"):
                 console.print("Local model unavailable. Used the rule-based pair.")
             for row in result["rows"]:
@@ -265,6 +278,10 @@ def verify(
                         console.print("  before", repr(row["before"]), "after", repr(row["after"]))
                     if "errors" in row:
                         console.print("  errors", row["errors"])
+                    if row["covered"]:
+                        console.print("  changed lines", row["hits"])
+                    else:
+                        console.print("  No confirmed changed-line hit")
             if result["excluded_paths"]:
                 console.print(
                     f"{len(result['excluded_paths'])} changed paths outside the snapshot. See --json."
@@ -278,8 +295,10 @@ def verify(
                 if "author_error" in result:
                     console.print("Author examples inconclusive", result["author_error"])
         raise typer.Exit(result["exit_code"])
-    if shortlist or author_examples:
-        raise ValueError("Use --shortlist or --author-examples with automatic --pr or --base.")
+    if shortlist or author_examples or issue:
+        raise ValueError(
+            "Use --shortlist, --issue or --author-examples with automatic --pr or --base."
+        )
     if not case and not run_id:
         case = case_path(repo or Path("."))
         if not (patch or head or pr or preservation_only or trusted_local):

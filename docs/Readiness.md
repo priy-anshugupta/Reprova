@@ -1,5 +1,7 @@
 # Reprova release readiness
 
+**Issue-driven screening, 30 December** — The [new 54-PR study](../benchmarks/targeted/README.md) measured 21 repeatable differences with changed-line evidence against zero for the fixed probes. These are advisory signals. They have no independent correctness labels. The installed CLI also identified an earlier linked issue on Markdown #1688. There has been no distribution or remote workflow execution of this revision.
+
 **30 December 2026** — The [blind cohort](../benchmarks/blind/README.md) exposed a coverage gap in fixed probe sets. The [automatic screen](Automatic-review.md) remains advisory. The revised workflow includes its Docker tests locally. The previously linked hosted runs predate this work. No new branch push, external invitation or release was made during this evaluation.
 
 **Decision on 29 December 2026 — validate on a separate branch.** The CLI and Python API can be tested from an installed wheel. PyPI publication remains on hold. The main branch and release tags are unchanged.
