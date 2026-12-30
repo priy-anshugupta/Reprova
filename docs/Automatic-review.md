@@ -34,6 +34,8 @@ Markdown, SQL and dotenv profiles extract fenced, indented or inline input examp
 
 ## Finding a public call that reaches the change
 
+Base tests can now supply simple pytest fixtures from the test module and parent `conftest.py` files. Reprova reads direct returns of literals and public project constructors, follows fixture dependencies and reuses the same object within a call. Only the selected constructors and API run in Docker. Fixture bodies, setup hooks, arbitrary factories and teardown code are never run. Inspect `route.fixtures` and `route.objects` in JSON. The stored discovery benchmark predates this enhancement.
+
 Discovery runs automatically on ordinary Python advisory screens, including fixed library profiles. You can compare the default with a second run using `--no-discovery`. Use `--guide` to try more inputs when lines remain uncovered. Tracked cases, approved rules and two-check shortlists retain their own checks.
 
 ~~~sh

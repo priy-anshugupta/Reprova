@@ -39,7 +39,9 @@ def stage(item):
     insertions = {}
     scopes = changed_lines(repo, item["base"], item["head"], item["paths"], insertions)
     tests = test_sources(repo, item["base"], item["paths"])
-    probes, details = discover_routes(original, root, scopes[0], insertions, tests, initial)
+    probes, details = discover_routes(
+        original, root, scopes[0], insertions, tests, initial, fixtures=False
+    )
     if probes:
         attach([adapters])
     lock = dict(

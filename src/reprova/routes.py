@@ -5,6 +5,7 @@ import itertools
 from collections import defaultdict
 from pathlib import Path
 
+from . import fixture_plans
 from .call_graph import Graph, dotted, imports
 from .discover import boundaries, is_test, literal, neighbors, parse
 from .domain import Blocked, Check, canonical, digest, safe
@@ -15,7 +16,7 @@ EMPTY = ([], {})
 BAD = (ValueError, TypeError, OverflowError, RecursionError, SyntaxError)
 
 
-def test_sources(repo, base, paths):
+def test_sources(repo, base, paths, *, fixtures=False):
     """Read a bounded sample of base test blobs. A large file cannot crowd out the others."""
     raw = git(repo, "ls-tree", "-rlz", base, "--", ".")
     stems = {Path(p).stem for p in paths}
@@ -30,7 +31,7 @@ def test_sources(repo, base, paths):
             path = safe(name.decode())
         except ValueError:
             continue
-        if is_test(path):
+        if is_test(path) or (fixtures and path == "conftest.py"):
             size = int(meta.split()[-1])
             if size <= 250000:
                 stem = Path(path).stem.removeprefix("test_").removesuffix("_test")
@@ -84,7 +85,7 @@ def parameters(fn):
                 continue
 
 
-def mine(graph, tests, routes):
+def mine(graph, trees, routes):
     found = defaultdict(list)
     constructors = defaultdict(list)
 
@@ -95,10 +96,7 @@ def mine(graph, tests, routes):
         raw = names[first] + ("." + rest if rest else "")
         return graph.resolve(raw) or graph.resolve("src." + raw)
 
-    for path, raw in tests.items():
-        tree = parse(raw)
-        if tree is None:
-            continue
+    for path, tree in trees.items():
         aliases = imports(tree)
         for fn in ast.walk(tree):
             if not isinstance(fn, ast.FunctionDef) or not fn.name.startswith("test"):
@@ -260,14 +258,17 @@ def inputs(graph, name, found, constructors):
                 yield ctor, ([*args[:i], v, *args[i + 1 :]], kwargs), "neighbor"
 
 
-def discover_routes(files, root, scope, insertions, tests, existing=(), budget=12):
+def discover_routes(
+    files, root, scope, insertions, tests, existing=(), budget=12, *, fixtures=True
+):
     if not 1 <= budget <= 16:
         raise ValueError("Choose a discovery budget of 1–16")
     graph = Graph(files, root)
     routes = graph.routes(scope, insertions)
     if not routes:
         return [], {}
-    found, ctors = mine(graph, tests, routes)
+    trees = {p: t for p, raw in tests.items() if (t := parse(raw)) is not None}
+    found, ctors = mine(graph, trees, routes)
 
     def rank(name):
         d = graph.defs[name]
@@ -277,6 +278,13 @@ def discover_routes(files, root, scope, insertions, tests, existing=(), budget=1
     seen = {canonical([c.call, c.args, c.kwargs]) for c in existing}
     probes = []
     details = {}
+    if fixtures:
+        for check, info in fixture_plans.proposals(graph, trees, routes):
+            if check.id not in details:
+                probes.append(check)
+                details[check.id] = info
+            if len(probes) >= min(6, budget):
+                break
     while streams and len(probes) < budget:
         for name, stream in list(streams.items()):
             d = graph.defs[name]
@@ -315,15 +323,19 @@ def discover_routes(files, root, scope, insertions, tests, existing=(), budget=1
     return probes, details
 
 
-def attach(trees):
+def attach(trees, *, fixtures=False):
     reserved = {
         ADAPTER,
         "src/" + ADAPTER,
         "rv_discovered/__init__.py",
         "src/rv_discovered/__init__.py",
     }
+    if fixtures:
+        reserved.update([p.replace("rv_discovered", "rv_fixtures") for p in reserved])
     if any(reserved.intersection(tree) for tree in trees):
         raise Blocked("Reserved discovery adapter path")
     adapter = Path(__file__).with_name("_route_worker.py").read_bytes()
     for tree in trees:
         tree[ADAPTER] = adapter
+        if fixtures:
+            tree["rv_fixtures.py"] = Path(__file__).with_name("_fixture_worker.py").read_bytes()

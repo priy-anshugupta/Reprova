@@ -247,10 +247,13 @@ def generic(repo, base, changed, report="", route_tests=None):
         raise Blocked("NEEDS_INFO: No Python production changes. Use a reviewed case.")
     root = "src" if all(p.startswith("src/") for p in paths) else "."
     files = production(repo, base, root)
-    names = [p for p in inventory(repo, base) if is_test(p) and not p.startswith(".")][:100]
+    candidates = inventory(repo, base)
+    names = [p for p in candidates if is_test(p) and not p.startswith(".")][:100]
     tests = read_files(repo, base, names, tree_limit=8_000_000) if names else {}
     if route_tests is not None:
         route_tests.update(tests)
+        if "conftest.py" in candidates:
+            route_tests.update(read_files(repo, base, ["conftest.py"]))
     return (
         discover(files, paths, tests, root, report, allow_sparse=route_tests is not None),
         root,

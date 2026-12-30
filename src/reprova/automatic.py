@@ -145,12 +145,14 @@ def screen(
     details = {}
     if explore:
         if folder:
-            route_tests = routes.test_sources(repo, base, paths)
+            route_tests = routes.test_sources(repo, base, paths, fixtures=True)
         probes, details = routes.discover_routes(
             original, root, scopes[0], insertions, route_tests, checks
         )
         if probes:
-            routes.attach((original, candidate))
+            routes.attach(
+                (original, candidate), fixtures=any("fixtures" in r for r in details.values())
+            )
             checks.extend(probes)
     if len(checks) < 2:
         raise Blocked("NEEDS_INFO: Supply an independent example or run reprova init --auto.")

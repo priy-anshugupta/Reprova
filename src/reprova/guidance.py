@@ -144,6 +144,8 @@ def follow_up(files, checks, rows, missing, details, budget=8):
         if check.id not in details:
             continue
         info = details[check.id]
+        if "fixtures" in info:
+            continue
         if len(info["chain"]) == 1 and info["chain"][0] in ordinary_calls:
             continue
         args, kwargs = check.args[6]
