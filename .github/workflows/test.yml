@@ -57,7 +57,7 @@ jobs:
           uv run ruff format --check src tests benchmarks scripts
           uv run pytest -q
           docker build -t reprova-runner:local runner
-          REPROVA_TEST_DOCKER=1 REPROVA_TEST_MCP=1 uv run --locked --all-extras pytest -q tests/test_ci.py tests/test_mcp_stdio.py tests/test_local_api.py tests/test_phase_one.py::test_import_preflight tests/test_upgrade.py::test_mixed_docker tests/test_package.py tests/test_automatic.py tests/test_targeted.py tests/test_requirements.py
+          REPROVA_TEST_DOCKER=1 REPROVA_TEST_MCP=1 uv run --locked --all-extras pytest -q tests/test_ci.py tests/test_mcp_stdio.py tests/test_local_api.py tests/test_phase_one.py::test_import_preflight tests/test_upgrade.py::test_mixed_docker tests/test_package.py tests/test_automatic.py tests/test_targeted.py tests/test_requirements.py tests/test_routes.py
           uv build
           uv venv --python 3.12 "$RUNNER_TEMP/check"
           uv pip install --python "$RUNNER_TEMP/check/bin/python" dist/*.whl

@@ -2,6 +2,7 @@
 
 import json
 import re
+import sys
 from collections import defaultdict
 
 from collect import HERE, ROOT, command, location
@@ -14,7 +15,10 @@ issue(number:$number){number title body createdAt lastEditedAt repository{nameWi
 
 
 def main():
-    lock = json.loads((HERE / "pins.json").read_bytes())
+    holdout = "--holdout" in sys.argv
+    source = HERE.parent / "routes" / "holdout" if holdout else HERE
+    target = ROOT / "routes" if holdout else ROOT
+    lock = json.loads((source / "pins.json").read_bytes())
     groups = defaultdict(set)
     raw = []
     for pin in lock["items"]:
@@ -65,7 +69,8 @@ def main():
             f"https://github.com/{project}.git",
             *sorted(commits),
         )
-    (ROOT / "pins.json").write_bytes(canonical(raw))
+    target.mkdir(exist_ok=True, parents=True)
+    (target / "pins.json").write_bytes(canonical(raw))
 
 
 if __name__ == "__main__":

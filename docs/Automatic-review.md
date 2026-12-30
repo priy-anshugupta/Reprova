@@ -32,9 +32,25 @@ For a uniquely identified public function on the original revision, Reprova can 
 
 Markdown, SQL and dotenv profiles extract fenced, indented or inline input examples and vary their context. The Markdown profile tries relevant bundled extensions. SQL probes can compare token structure, splitting and formatting. An extracted snippet can be ambiguous, especially if the report mixes examples of input and output. Read the proposed calls before treating a difference as a bug. Automatic generation uses no language model or candidate tests. The [paired study](../benchmarks/targeted/README.md) compares the two previously supported Markdown and SQL profiles with their issue probes.
 
+## Finding a public call that reaches the change
+
+Discovery runs automatically on ordinary Python advisory screens, including fixed library profiles. You can compare the default with a second run using `--no-discovery`. Use `--guide` to try more inputs when lines remain uncovered. Tracked cases, approved rules and two-check shortlists retain their own checks.
+
+~~~sh
+reprova verify --base main --head HEAD --guide --json
+~~~
+
+Suppose `shop.fees._fee` changed and an unchanged function `shop.api.total` calls it through an import alias. Reprova follows imports, explicit re-exports and callers up to three edges back in the original Python tree. A literal argument from an earlier test of `total` can now reach the private helper. A comparison in the helper can supply another boundary input when guidance is enabled.
+
+The planner adds up to 12 observational calls from earlier tests, simple parameter lists, constructors, method calls and signatures. It does not run the source of the tests. The worker runs the selected API in each isolated snapshot. It samples only the first 12 items of an iterator, checking a thirteenth to record truncation. The optional feedback pass shares eight extra inputs across strategies and varies arguments only for calls with valid paired results.
+
+In JSON, `discovery.added` counts extra calls, `discovery.invalid` counts unusable pairs and `discovery.new_head_lines` counts candidate lines reached exclusively by these calls. For each discovered row, inspect `route.chain` for the inferred path, `route.source` for the input source, `constructor` for instance setup where applicable, and `hits.head` for the lines actually executed on the candidate. The chain is a static estimate. A line hit cannot confirm every inferred edge. Ambiguous aliases, dynamic dispatch, complex setup, unsupported outputs and dependencies can prevent useful comparisons. A missing or failed call cannot establish a fix.
+
+See [the 130-PR replay and 26-PR held-out check](../benchmarks/routes/README.md).
+
 ### What counts as a hit
 
-After selecting calls, Reprova obtains zero-context Git hunk coordinates. Each Python call records the changed lines reached in its own revision. Runtime calls during import, module initialization and collection are excluded. The original side can show removed lines and the candidate side can show added lines. The denominator includes changed comments and other lines Python may never execute. This is a trace of Python line events in the test thread. It cannot establish branch coverage, reach into subprocesses, or prove a changed line caused an output.
+Reprova obtains zero-context Git hunk coordinates. An insertion's preceding base line can locate a function for discovery but earns no coverage credit. Each Python call records the changed lines reached in its own revision. Runtime calls during import, module initialization and collection are excluded. The original side can show removed lines and the candidate side can show added lines. The denominator includes changed comments and other lines Python may never execute. This is a trace of Python line events in the test thread. It cannot establish branch coverage, reach into subprocesses, or prove a changed line caused an output.
 
 The JSON includes `issue`, `coverage` with untouched coordinates, and per-row `origin`, `hits.base`, `hits.head` and `covered`. A behavior difference needs repeatable line evidence on at least one side to be actionable. Read the head hits separately when checking a new branch. For untrusted code, tracing inside the same worker is advisory. Updates to the Python worker change its identity. Earlier sealed runs may need their original checkout for exact replay.
 
@@ -42,7 +58,7 @@ The JSON includes `issue`, `coverage` with untouched coordinates, and per-row `o
 
 **Tracked contract.** When `reprova.json` is tracked on the target, the ordinary scoped review uses that contract and the merge base. The PR cannot supply a replacement. The normal verification report and exit codes apply. Custom runner images require an explicit review. The local uncommitted case is ignored in automatic mode. Keep using `--case` and `--head` for explicit, pinned workflows.
 
-**Advisory screen.** Without a contract, the tool can look for behavioral changes but cannot decide the intended fix. It reads only file names changed by the PR before selecting inputs. The Python discovery pass reads original source files and the first 100 conventional test files in Git order. It recognizes literal equality asserts on imported public functions, direct doctest examples, simple integer comparisons and single arguments annotated as int, str or bool. It tries adjacent numbers, string and list variations, or both boolean values. Up to 24 distinct calls are considered. Unannotated functions with no suitable examples or integer comparisons may need `reprova init --auto`.
+**Advisory screen.** Without a contract, the tool can look for behavioral changes but cannot decide the intended fix. The generic Python baseline uses changed file names, original source and the first 100 conventional base test files in Git order. It recognizes literal equality assertions on imported public functions, direct doctest examples, simple integer comparisons and single arguments annotated as int, str or bool. It tries adjacent numbers, string and list variations, or both boolean values. This baseline is limited to 24 calls. Additional discovery uses base hunk locations to prioritize functions and their callers. For library profiles, discovery reads up to 80 earlier test files within a 4 MB budget. Complex projects may need `reprova init --auto`.
 
 Three package layouts have built-in check sets that take priority when the corresponding package changes. These are sqlparse, markdown and src/dotenv. Each set contains 20 examples. If multiple such packages change, the first matching profile in this order is used. These expectations are hypotheses about library behavior. Versions and formatting conventions may differ.
 

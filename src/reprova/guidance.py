@@ -96,7 +96,9 @@ def generate(files, checks, missing, budget=8):
         )
 
     streams = [
-        (c, variations(files, c, paths)) for c in sorted(checks, key=priority) if c.call and c.args
+        (c, variations(files, c, paths))
+        for c in sorted(checks, key=priority)
+        if c.call and c.args and not c.id.startswith("observe_route_")
     ]
     result = []
     while streams and len(result) < budget:
@@ -126,3 +128,49 @@ def generate(files, checks, missing, budget=8):
                 break
         streams = more
     return result
+
+
+def follow_up(files, checks, rows, missing, details, budget=8):
+    """Vary only values, never module names, constructors, or adapter instructions."""
+    if not any(missing):
+        return [], {}
+    paths = {p for group in missing for p, _ in group}
+    valid = {r["id"] for r in rows if r["finding"] != "INCONCLUSIVE"}
+    available = [c for c in checks if c.id in valid]
+    ordinary = generate(files, available, missing, budget)
+    streams = []
+    ordinary_calls = {c.call for c in available if c.id not in details}
+    for check in available:
+        if check.id not in details:
+            continue
+        info = details[check.id]
+        if len(info["chain"]) == 1 and info["chain"][0] in ordinary_calls:
+            continue
+        args, kwargs = check.args[6]
+        # A helper's cutoffs are hypotheses about public arguments, never an oracle.
+        exposed = check.model_copy(update=dict(call=info["chain"][-1], args=args, kwargs=kwargs))
+        streams.append((check, variations(files, exposed, paths)))
+    seen = {canonical([c.call, c.args, c.kwargs]) for c in checks}
+    added = []
+    metadata = {}
+    # Reserve half the slots for ordinary feedback when both strategies are available.
+    quota = budget - min(len(ordinary), budget // 2)
+    while streams and len(added) < quota:
+        for c, stream in streams.copy():
+            for i, v in stream:
+                args, kwargs = c.args[6]
+                varied = [*args[:i], v, *args[i + 1 :]]
+                data = [*c.args[:6], [varied, kwargs]]
+                key = canonical([c.call, data, {}])
+                if key in seen or len(key) > 2200:
+                    continue
+                seen.add(key)
+                ident = "observe_route_guided_" + digest(key)[:14]
+                added.append(c.model_copy(update={"args": data, "id": ident, "role": "preserve"}))
+                metadata[ident] = dict(details[c.id], source="coverage", seed=c.id)
+                break
+            else:
+                streams.remove((c, stream))
+            if len(added) >= quota:
+                break
+    return ordinary[: budget - len(added)] + added, metadata

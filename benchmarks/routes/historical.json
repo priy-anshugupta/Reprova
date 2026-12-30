@@ -1,0 +1,1242 @@
+[
+  {
+    "base": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+    "head": "62929f50269e6cc3bcb2d5de3dcab4c7fcf7e215",
+    "decision": "INCONCLUSIVE",
+    "profile": "src/packaging",
+    "coverage": {
+      "base": {
+        "changed": 9,
+        "hit": 6,
+        "untouched": {
+          "src/packaging/tags.py": [
+            344,
+            349,
+            350
+          ]
+        }
+      },
+      "head": {
+        "changed": 5,
+        "hit": 4,
+        "untouched": {
+          "src/packaging/tags.py": [
+            344
+          ]
+        }
+      }
+    },
+    "discovery": {
+      "enabled": true,
+      "added": 10,
+      "reached": 7,
+      "invalid": 3,
+      "new_head_lines": 1
+    },
+    "fingerprint": "766ce382ebf030631d77bd2b9327fe911c59ef74a616865d5daea995578c8403",
+    "trials_per_revision": 1,
+    "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+    "worker": "fe83323c3728551b278c60e14f9134f03cbdce3aa54f5bc48e5b939292942630",
+    "pr": 1555,
+    "revision": "earlier",
+    "reviewed": "CHANGES_REQUIRED",
+    "rows": [
+      {
+        "id": "observe_api_0",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_1",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_2",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_3",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_4",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_5",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_6",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_7",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_route_797ac9309f38a8",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              351
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_e050a2212f2e04",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.sys_tags"
+      },
+      {
+        "id": "observe_route_65baf93bf48a43",
+        "base": "INVALID",
+        "head": "INVALID",
+        "finding": "INCONCLUSIVE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "discovery",
+        "call": "src.packaging.pylock.Pylock.select"
+      },
+      {
+        "id": "observe_route_4a38847b83655c",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_27b655abf39a23",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.sys_tags"
+      },
+      {
+        "id": "observe_route_c244286d2e313d",
+        "base": "INVALID",
+        "head": "INVALID",
+        "finding": "INCONCLUSIVE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_9200e02cca5c2a",
+        "base": "INVALID",
+        "head": "INVALID",
+        "finding": "INCONCLUSIVE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_e4ac337ce7e420",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_a9c0a685e2b262",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_d907a9ae047039",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      }
+    ]
+  },
+  {
+    "base": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+    "head": "ae1487b6ef0b24cf468f78444c84dbe08d9875c1",
+    "decision": "INCONCLUSIVE",
+    "profile": "src/packaging",
+    "coverage": {
+      "base": {
+        "changed": 11,
+        "hit": 6,
+        "untouched": {
+          "src/packaging/tags.py": [
+            11,
+            344,
+            346,
+            349,
+            350
+          ]
+        }
+      },
+      "head": {
+        "changed": 12,
+        "hit": 5,
+        "untouched": {
+          "src/packaging/tags.py": [
+            341,
+            342,
+            343,
+            346,
+            348,
+            349,
+            353
+          ]
+        }
+      }
+    },
+    "discovery": {
+      "enabled": true,
+      "added": 10,
+      "reached": 7,
+      "invalid": 3,
+      "new_head_lines": 1
+    },
+    "fingerprint": "5a8726906ab3610def976d1f7f26c23d309cce1d250d9a816791da49dca587ce",
+    "trials_per_revision": 1,
+    "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+    "worker": "fe83323c3728551b278c60e14f9134f03cbdce3aa54f5bc48e5b939292942630",
+    "pr": 1555,
+    "revision": "later",
+    "reviewed": "VERIFIED_FOR_SCOPE",
+    "rows": [
+      {
+        "id": "observe_api_0",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_1",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_2",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_3",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_4",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_5",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_6",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_7",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_route_797ac9309f38a8",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              356
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_e050a2212f2e04",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.sys_tags"
+      },
+      {
+        "id": "observe_route_65baf93bf48a43",
+        "base": "INVALID",
+        "head": "INVALID",
+        "finding": "INCONCLUSIVE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "discovery",
+        "call": "src.packaging.pylock.Pylock.select"
+      },
+      {
+        "id": "observe_route_4a38847b83655c",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_27b655abf39a23",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.sys_tags"
+      },
+      {
+        "id": "observe_route_c244286d2e313d",
+        "base": "INVALID",
+        "head": "INVALID",
+        "finding": "INCONCLUSIVE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_9200e02cca5c2a",
+        "base": "INVALID",
+        "head": "INVALID",
+        "finding": "INCONCLUSIVE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_e4ac337ce7e420",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_a9c0a685e2b262",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      },
+      {
+        "id": "observe_route_d907a9ae047039",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "origin": "discovery",
+        "call": "src.packaging.tags.cpython_tags"
+      }
+    ]
+  },
+  {
+    "base": "713d0d78924ab2686c513dde058ce6aafc63e766",
+    "head": "44e3a65b0757bbe19ea8fe2d4b0440e7fa2fad9e",
+    "decision": "NO_COVERAGE",
+    "profile": "src/packaging",
+    "coverage": {
+      "base": {
+        "changed": 0,
+        "hit": 0,
+        "untouched": {}
+      },
+      "head": {
+        "changed": 72,
+        "hit": 0,
+        "untouched": {
+          "src/packaging/ranges.py": [
+            437,
+            438,
+            439,
+            440,
+            441,
+            442,
+            443,
+            444,
+            445,
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            452,
+            453,
+            454,
+            455,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            471,
+            472,
+            1174,
+            1175,
+            1176,
+            1177,
+            1178,
+            1179,
+            1180,
+            1181,
+            1182,
+            1183,
+            1184,
+            1185,
+            1186,
+            1187,
+            2376,
+            2377,
+            2378,
+            2379,
+            2380,
+            2381,
+            2382,
+            2383,
+            2384,
+            2385,
+            2386,
+            2387,
+            2388,
+            2389,
+            2390,
+            2391,
+            2392,
+            2393,
+            2394,
+            2395,
+            2396,
+            2397
+          ]
+        }
+      }
+    },
+    "discovery": {
+      "enabled": true,
+      "added": 0,
+      "reached": 0,
+      "invalid": 0,
+      "new_head_lines": 0
+    },
+    "fingerprint": "27ee07c0ff8993aea43781a84b2dc08323ac52e99a86611414f36e7eeb9dbe58",
+    "trials_per_revision": 1,
+    "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+    "worker": "fe83323c3728551b278c60e14f9134f03cbdce3aa54f5bc48e5b939292942630",
+    "pr": 1504,
+    "revision": "earlier",
+    "reviewed": "CHANGES_REQUIRED",
+    "rows": [
+      {
+        "id": "observe_api_0",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_1",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_2",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_3",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_4",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_5",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_6",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_7",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      }
+    ]
+  },
+  {
+    "base": "713d0d78924ab2686c513dde058ce6aafc63e766",
+    "head": "500765619f4dec70449550b4a381e9493b4120e8",
+    "decision": "NO_COVERAGE",
+    "profile": "src/packaging",
+    "coverage": {
+      "base": {
+        "changed": 0,
+        "hit": 0,
+        "untouched": {}
+      },
+      "head": {
+        "changed": 86,
+        "hit": 0,
+        "untouched": {
+          "src/packaging/ranges.py": [
+            23,
+            438,
+            439,
+            440,
+            441,
+            442,
+            443,
+            444,
+            445,
+            446,
+            447,
+            448,
+            449,
+            450,
+            451,
+            452,
+            453,
+            454,
+            455,
+            456,
+            457,
+            458,
+            459,
+            460,
+            461,
+            462,
+            463,
+            464,
+            465,
+            466,
+            467,
+            468,
+            469,
+            470,
+            471,
+            472,
+            473,
+            1175,
+            1176,
+            1177,
+            1178,
+            1179,
+            1180,
+            1181,
+            1182,
+            1183,
+            1184,
+            1185,
+            1186,
+            1187,
+            1188,
+            1189,
+            1190,
+            1191,
+            1192,
+            1193,
+            1194,
+            1195,
+            1196,
+            1197,
+            1198,
+            1199,
+            1200,
+            1201,
+            2390,
+            2391,
+            2392,
+            2393,
+            2394,
+            2395,
+            2396,
+            2397,
+            2398,
+            2399,
+            2400,
+            2401,
+            2402,
+            2403,
+            2404,
+            2405,
+            2406,
+            2407,
+            2408,
+            2409,
+            2410,
+            2411
+          ]
+        }
+      }
+    },
+    "discovery": {
+      "enabled": true,
+      "added": 0,
+      "reached": 0,
+      "invalid": 0,
+      "new_head_lines": 0
+    },
+    "fingerprint": "7efd4f687d9a4302702ce660fdf6d53238c210b3767e8e07def175d3a66c7a14",
+    "trials_per_revision": 1,
+    "image": "sha256:fe73f9a26cfe597b6f6192ff12b58a21fff5fb1c6d308fff944edc5c74962b42",
+    "worker": "fe83323c3728551b278c60e14f9134f03cbdce3aa54f5bc48e5b939292942630",
+    "pr": 1504,
+    "revision": "later",
+    "reviewed": "VERIFIED_FOR_SCOPE",
+    "rows": [
+      {
+        "id": "observe_api_0",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_1",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_2",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_3",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_4",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_5",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_6",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      },
+      {
+        "id": "observe_api_7",
+        "base": "OBSERVED",
+        "head": "OBSERVED",
+        "finding": "STABLE",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "origin": "baseline",
+        "call": "rv_library.probe"
+      }
+    ]
+  }
+]

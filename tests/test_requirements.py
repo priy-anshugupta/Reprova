@@ -154,7 +154,8 @@ def test_real_requirement_and_guidance(tmp_path, monkeypatch):
         assert result["trials_per_revision"] == 2
         if state == "INCOMPLETE_FIX":
             assert result["requirement"]["counterexamples"]
-    head = commit("if n == 2:\n        return 10\n    return n")
+    # Input 2 is now covered by automatic discovery before the feedback pass.
+    head = commit("if n == 10:\n        return 99\n    return n")
     result = automatic.verify(tmp_path, base=base, head=head, guide=True)
     assert result["feedback"]["added"] > 0
     assert result["feedback"]["initial"]["head"]["hit"] < result["coverage"]["head"]["hit"]

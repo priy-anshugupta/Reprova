@@ -316,7 +316,13 @@ def discover_routes(files, root, scope, insertions, tests, existing=(), budget=1
 
 
 def attach(trees):
-    if any(ADAPTER in tree for tree in trees):
+    reserved = {
+        ADAPTER,
+        "src/" + ADAPTER,
+        "rv_discovered/__init__.py",
+        "src/rv_discovered/__init__.py",
+    }
+    if any(reserved.intersection(tree) for tree in trees):
         raise Blocked("Reserved discovery adapter path")
     adapter = Path(__file__).with_name("_route_worker.py").read_bytes()
     for tree in trees:

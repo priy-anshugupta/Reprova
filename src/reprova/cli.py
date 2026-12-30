@@ -254,6 +254,13 @@ def verify(
     deep: Annotated[
         bool, typer.Option(help="Expand an approved rule to up to 40 examples.")
     ] = False,
+    discovery: Annotated[
+        bool,
+        typer.Option(
+            "--discovery/--no-discovery",
+            help="Trace changed definitions back to public Python calls automatically.",
+        ),
+    ] = True,
     guide: Annotated[
         bool, typer.Option(help="Try up to eight more inputs when changed lines remain uncovered.")
     ] = False,
@@ -313,6 +320,7 @@ def verify(
             guide=guide,
             library=library,
             deep=deep,
+            discovery=discovery,
         )
         if result.get("mode") != "advisory":
             show(result, as_json)
@@ -322,6 +330,16 @@ def verify(
         else:
             console.print(f"Advisory screen · {len(result['rows'])} checks · {result['profile']}")
             console.print(f"{result['base'][:12]} → {result['head'][:12]}")
+            discovered = result["discovery"]
+            if discovered["enabled"]:
+                console.print(
+                    f"Discovered calls · {discovered['reached']} of {discovered['added']} reached changed lines"
+                    f" · {discovered['new_head_lines']} additional candidate lines"
+                )
+                if discovered["invalid"]:
+                    console.print(
+                        f"{discovered['invalid']} inconclusive discovery calls excluded from coverage. See --json."
+                    )
             if guide:
                 console.print("Guided probes added", result["feedback"]["added"])
             if rule:
@@ -336,7 +354,19 @@ def verify(
             if (result.get("selection") or {}).get("fallback"):
                 console.print("Local model unavailable. Used the rule-based pair.")
             for row in result["rows"]:
+                # Preserve asymmetric errors for review. A return value on the base
+                # followed by a candidate exception can matter to a caller.
+                if (
+                    row["origin"] == "discovery"
+                    and row["finding"] == "INCONCLUSIVE"
+                    and row["errors"][0] == row["errors"][1]
+                ):
+                    continue
                 if row["finding"] != "STABLE":
+                    if "route" in row:
+                        console.print("  Inferred path", " → ".join(row["route"]["chain"]))
+                    if "constructor" in row:
+                        console.print("  Construct with", repr(row["constructor"]))
                     console.print(
                         row["finding"], row["call"], repr(row["args"]), repr(row["kwargs"])
                     )
@@ -363,7 +393,7 @@ def verify(
                 if "author_error" in result:
                     console.print("Author examples inconclusive", result["author_error"])
         raise typer.Exit(result["exit_code"])
-    if shortlist or author_examples or issue or rule or guide or library or deep:
+    if shortlist or author_examples or issue or rule or guide or library or deep or not discovery:
         raise ValueError("Use advisory options with automatic --pr or --base.")
     if not case and not run_id:
         case = case_path(repo or Path("."))

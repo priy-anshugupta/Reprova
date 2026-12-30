@@ -1,0 +1,366 @@
+{
+  "cohort": "5ef95f8dc917e8223cff67651be3b8c29694bab9b352029d5cd43f7f3b510fa6",
+  "items": [
+    {
+      "project": "pallets/click",
+      "package": "src/click",
+      "base": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+      "number": 3896,
+      "head": "90a2973f85fffc4d8a20effb2bcdff3f394c5e62",
+      "target": "ac0e297ec2d7d78455a7d18ce306996e668c4a85",
+      "paths": [
+        "src/click/testing.py"
+      ],
+      "issue": 2110,
+      "issue_hash": "4b10da9c1b615bc00325aea3da6d5a6f6ac1e815d988e46de7fa1f9900d582db"
+    },
+    {
+      "project": "pallets/click",
+      "package": "src/click",
+      "base": "bb695aaecdef95832d167fc1d508921745aa824e",
+      "number": 3884,
+      "head": "c53d3732b98c764932e146c007146ad402acb229",
+      "target": "bb695aaecdef95832d167fc1d508921745aa824e",
+      "paths": [
+        "src/click/core.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "base": "ceafee8ce96f4bc1eb74c528bc247c91d648a0bb",
+      "number": 1363,
+      "head": "5f87eb4316aa11877963fca1a755257c39a2b70a",
+      "target": "ceafee8ce96f4bc1eb74c528bc247c91d648a0bb",
+      "paths": [
+        "more_itertools/more.py",
+        "more_itertools/recipes.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "more-itertools/more-itertools",
+      "package": "more_itertools",
+      "base": "e3f79f4fde5f7c107f70a20730b17240a05ba99b",
+      "number": 1359,
+      "head": "50c9b147c9e69f3b27b6ab43306f3639da6a681e",
+      "target": "e3f79f4fde5f7c107f70a20730b17240a05ba99b",
+      "paths": [
+        "more_itertools/recipes.py"
+      ],
+      "issue": 1358,
+      "issue_hash": "ad812aa3017466fa424d230ad52740d9fa065654e9a59c55978ef33e6d63ec31"
+    },
+    {
+      "project": "pypa/packaging",
+      "package": "src/packaging",
+      "base": "a1527f8bed98d3faa41a83048564d02e56d20a76",
+      "number": 1638,
+      "head": "a12a6de5658e69ee2742db9a84d8d8a53e8ac3aa",
+      "target": "a1527f8bed98d3faa41a83048564d02e56d20a76",
+      "paths": [
+        "src/packaging/specifiers.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "pypa/packaging",
+      "package": "src/packaging",
+      "base": "425291b989abca4e01e429e6ff08c8cc378b6a66",
+      "number": 1617,
+      "head": "c5c7050ac36eb6ec5ef297ca0e7fefc1b97f9c79",
+      "target": "425291b989abca4e01e429e6ff08c8cc378b6a66",
+      "paths": [
+        "src/packaging/metadata.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "mahmoud/boltons",
+      "package": "boltons",
+      "base": "967864f89791509f9eb36b22b4579d36b72a6df2",
+      "number": 467,
+      "head": "4118012d17f31f81e050c4f5270b83efad4c4b3b",
+      "target": "967864f89791509f9eb36b22b4579d36b72a6df2",
+      "paths": [
+        "boltons/statsutils.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "mahmoud/boltons",
+      "package": "boltons",
+      "base": "967864f89791509f9eb36b22b4579d36b72a6df2",
+      "number": 465,
+      "head": "2971d39047cd1262f35c5844e41f8b8e6405e5cd",
+      "target": "967864f89791509f9eb36b22b4579d36b72a6df2",
+      "paths": [
+        "boltons/jsonutils.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "tqdm/tqdm",
+      "package": "tqdm",
+      "base": "53d096e77c28005b4f9fe1e9d6274ae311bf87e7",
+      "number": 1776,
+      "head": "651be40e7747d2d01e839730fd399eabe22237de",
+      "target": "53d096e77c28005b4f9fe1e9d6274ae311bf87e7",
+      "paths": [
+        "tqdm/asyncio.py"
+      ],
+      "issue": 1286,
+      "issue_hash": "c1b0e9a0c2fafc8dda693960f963982ea14eefd597d364ff403b4c57d65ea04b"
+    },
+    {
+      "project": "tqdm/tqdm",
+      "package": "tqdm",
+      "base": "6ab24dcc5df910044f1f6e0685f95dbf9cd424f3",
+      "number": 1775,
+      "head": "b78624a9eacffcefa566e1bc6e476f6a03c6ec0a",
+      "target": "6ab24dcc5df910044f1f6e0685f95dbf9cd424f3",
+      "paths": [
+        "tqdm/contrib/logging.py"
+      ],
+      "issue": 1581,
+      "issue_hash": "d3814c4d56893a14ff1046de976117418d96b2777a4ee955c6165bc041fff34c"
+    },
+    {
+      "project": "pallets/markupsafe",
+      "package": "src/markupsafe",
+      "base": "c5fa23ba96336160204ed1376d60693b0d65e18d",
+      "number": 424,
+      "head": "fbba4acd0312826cec9cfe18371c7df07962cb65",
+      "target": "c5fa23ba96336160204ed1376d60693b0d65e18d",
+      "paths": [
+        "src/markupsafe/__init__.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "pallets/markupsafe",
+      "package": "src/markupsafe",
+      "base": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+      "number": 418,
+      "head": "0b6bee071fbd8d3171fb1ac4fb669baace808438",
+      "target": "73e6a4886564a554c4a19983d29c97f9fc95457d",
+      "paths": [
+        "src/markupsafe/__init__.py"
+      ],
+      "issue": 417,
+      "issue_hash": "945a2f38c970dee86054aaec9bfdacf1953e40c2ca13cb1a8fa6718ff9517af9"
+    },
+    {
+      "project": "python-attrs/attrs",
+      "package": "src/attr",
+      "base": "bf47028ae4ec31975de7dfd389148756f15ee525",
+      "number": 1625,
+      "head": "6483af066ea2706eee075ef48449da5a173d7658",
+      "target": "bf47028ae4ec31975de7dfd389148756f15ee525",
+      "paths": [
+        "src/attr/_make.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "python-attrs/attrs",
+      "package": "src/attr",
+      "base": "f38b8a3f1625060aa4245930822c34c11c252f83",
+      "number": 1606,
+      "head": "0bc217f8f4cdf0477da96b5ffec4a137d1e3489a",
+      "target": "f38b8a3f1625060aa4245930822c34c11c252f83",
+      "paths": [
+        "src/attr/_make.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "python-hyper/h11",
+      "package": "h11",
+      "base": "fe249c9b76338f34d8b751eec5469970f7bc9958",
+      "number": 141,
+      "head": "e52318fe4463b8ac964806f1f1ba0e092803e915",
+      "target": "fe249c9b76338f34d8b751eec5469970f7bc9958",
+      "paths": [
+        "h11/_events.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "python-hyper/h11",
+      "package": "h11",
+      "base": "6578c26465f836f64c9a8a6b4edc1920038ee8ff",
+      "number": 140,
+      "head": "f20dfca0d593568e5f938edf52c4043efa22add1",
+      "target": "6578c26465f836f64c9a8a6b4edc1920038ee8ff",
+      "paths": [
+        "h11/_events.py"
+      ],
+      "issue": 134,
+      "issue_hash": "d877a947d67b8cc213089fb78b83a132fbbfe3ada03d603112935f4181b86e6d"
+    },
+    {
+      "project": "python-semver/python-semver",
+      "package": "src/semver",
+      "base": "7568bec38be37eee8b2c1756915d2a7e39132316",
+      "number": 549,
+      "head": "055b7e352cfb6a542e16ea8c7f29bb6a8a486f4f",
+      "target": "7568bec38be37eee8b2c1756915d2a7e39132316",
+      "paths": [
+        "src/semver/cli.py"
+      ],
+      "issue": 546,
+      "issue_hash": "09355ea94bb6786227f9e8f57be45f699d536cb60e06ec79b79e57e641203cf6"
+    },
+    {
+      "project": "python-semver/python-semver",
+      "package": "src/semver",
+      "base": "011d37aced80bd24b6744717132b0126aa537967",
+      "number": 548,
+      "head": "37e69f14664bae52f035048ceb567c4f760f76e7",
+      "target": "011d37aced80bd24b6744717132b0126aa537967",
+      "paths": [
+        "src/semver/_types.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "theskumar/python-dotenv",
+      "package": "src/dotenv",
+      "base": "cadf4fc60a0c2a6de0a743a225cd9b2c48e1426a",
+      "number": 439,
+      "head": "fef23667ade8bd5d36e0bf052e2b404e7a3858b6",
+      "target": "cadf4fc60a0c2a6de0a743a225cd9b2c48e1426a",
+      "paths": [
+        "src/dotenv/__init__.py",
+        "src/dotenv/cli.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "theskumar/python-dotenv",
+      "package": "src/dotenv",
+      "base": "cedd36d395b772adb556ba4635ab42d59ad27567",
+      "number": 437,
+      "head": "ab04c5277b15408f79a4e3e30818173b2de6afd8",
+      "target": "cedd36d395b772adb556ba4635ab42d59ad27567",
+      "paths": [
+        "src/dotenv/__init__.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "Python-Markdown/markdown",
+      "package": "markdown",
+      "base": "86d1e46b40673a85b68b75bb88a96d553647d07c",
+      "number": 1701,
+      "head": "c9d389068215aa27f6925f9a4765181b5a011516",
+      "target": "86d1e46b40673a85b68b75bb88a96d553647d07c",
+      "paths": [
+        "markdown/extensions/def_list.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "Python-Markdown/markdown",
+      "package": "markdown",
+      "base": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+      "number": 1692,
+      "head": "668b2022367e503f39e60a4d58d3e259a82fef06",
+      "target": "a198bb39b2cfd0c6a976bc5498a31224fe3f05a0",
+      "paths": [
+        "markdown/__meta__.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "andialbrecht/sqlparse",
+      "package": "sqlparse",
+      "base": "44965c2d155c312662ede94cab4b355d4eab6a5c",
+      "number": 553,
+      "head": "6a02ed19fa7f5c8dc08f54ff89fbbc4ba8b5bebd",
+      "target": "44965c2d155c312662ede94cab4b355d4eab6a5c",
+      "paths": [
+        "sqlparse/__init__.py",
+        "sqlparse/__main__.py",
+        "sqlparse/cli.py",
+        "sqlparse/compat.py",
+        "sqlparse/engine/__init__.py",
+        "sqlparse/engine/filter_stack.py",
+        "sqlparse/engine/grouping.py",
+        "sqlparse/engine/statement_splitter.py",
+        "sqlparse/exceptions.py",
+        "sqlparse/filters/__init__.py",
+        "sqlparse/filters/aligned_indent.py",
+        "sqlparse/filters/others.py",
+        "sqlparse/filters/output.py",
+        "sqlparse/filters/reindent.py",
+        "sqlparse/filters/right_margin.py",
+        "sqlparse/filters/tokens.py",
+        "sqlparse/formatter.py",
+        "sqlparse/keywords.py",
+        "sqlparse/lexer.py",
+        "sqlparse/sql.py",
+        "sqlparse/tokens.py",
+        "sqlparse/utils.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "andialbrecht/sqlparse",
+      "package": "sqlparse",
+      "base": "6e39e02e3898b77415c558a822079a1f885524d5",
+      "number": 540,
+      "head": "4d5ed47d6d560178cc8ec87b88d2f664f3ff6101",
+      "target": "6e39e02e3898b77415c558a822079a1f885524d5",
+      "paths": [
+        "sqlparse/engine/grouping.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "hukkin/tomli",
+      "package": "src/tomli",
+      "base": "63820dfc5e148feca7079e93fadbec3d059c2e7a",
+      "number": 275,
+      "head": "1262cffed1d2655bd31911d8a68f03caa541ff38",
+      "target": "63820dfc5e148feca7079e93fadbec3d059c2e7a",
+      "paths": [
+        "src/tomli/_parser.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "project": "hukkin/tomli",
+      "package": "src/tomli",
+      "base": "0bc66fcab1f766fe410ffeebfe9ec1ec646f1681",
+      "number": 266,
+      "head": "3fccd16450d0f1d87c042473d95a07f60955206e",
+      "target": "0bc66fcab1f766fe410ffeebfe9ec1ec646f1681",
+      "paths": [
+        "src/tomli/__init__.py"
+      ],
+      "issue": null,
+      "issue_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    }
+  ]
+}

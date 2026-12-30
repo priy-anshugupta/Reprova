@@ -95,6 +95,13 @@ def run(item, stage, backend):
 def fresh():
     OUT.mkdir(exist_ok=True)
     original = json.loads((HERE / "pins.json").read_bytes())["items"]
+    if (OUT / "pins.json").exists():
+        raw = (CACHE / "pins.json").read_bytes()
+        pins = json.loads((OUT / "pins.json").read_bytes())
+        items = json.loads(raw)
+        if digest(raw) != pins["cohort"] or [public(item) for item in items] != pins["items"]:
+            raise ValueError("Held-out inputs changed")
+        return items
 
     def group(project):
         return draw(project, exclude=original, limit=2, cache_name="routes-selection.json")
@@ -106,13 +113,9 @@ def fresh():
     raw = canonical(items)
     pins = dict(cohort=digest(raw), items=[public(item) for item in items])
     path = OUT / "pins.json"
-    if path.exists():
-        if pins != json.loads(path.read_bytes()):
-            raise ValueError("Held-out cohort changed")
-    else:
-        with path.open("x", encoding="utf8") as stream:
-            json.dump(pins, stream, indent=2)
-        (CACHE / "pins.json").write_bytes(raw)
+    with path.open("x", encoding="utf8") as stream:
+        json.dump(pins, stream, indent=2)
+    (CACHE / "pins.json").write_bytes(raw)
     return items
 
 

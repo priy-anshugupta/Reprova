@@ -4,6 +4,8 @@ Scope covers the Python advisory CLI, local requirements model, evidence scoring
 
 ## Decisions and controls
 
+The entry point planner reads base Python syntax and Git line coordinates. A fixed adapter resolves public members and checks that the imported module comes from the selected source path. The same adapter and arguments run in both containers. Coverage feedback cannot change routing instructions, class constructors or module names. These checks limit unintended execution but cannot authenticate arbitrary Python code running in the same process. See the [discovery study](../benchmarks/routes/README.md).
+
 | Boundary | Failure to prevent | Current control and check |
 | --- | --- | --- |
 | Original report → expected outputs | An unsupported assumption silently becomes a rejection | The requirements path accepts literal single-argument equality examples and rejects unsupported statements. A local model can propose a compatible enum entry. Verification requires an explicit rule and a local report. The CLI cannot execute a model response. |

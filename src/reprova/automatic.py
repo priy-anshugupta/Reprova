@@ -5,7 +5,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 
-from . import ci, guidance, reports, requirements, review
+from . import ci, guidance, reports, requirements, review, routes
 from .author_examples import added
 from .batteries import current_battery
 from .bootstrap import ensure
@@ -87,6 +87,7 @@ def screen(
     guide=False,
     library=None,
     deep=False,
+    discovery=True,
 ):
     if deep and not rule:
         raise ValueError("Use --deep with an approved --rule.")
@@ -105,6 +106,9 @@ def screen(
         None,
     )
     adapters = {}
+    # Keep fixed shortlists and reviewed rule checks independent of speculative calls.
+    explore = discovery and not (shortlist or rule)
+    route_tests = {} if explore else None
     if library:
         folder = library
         checks, adapters = prepare(folder, paths, "")
@@ -117,7 +121,7 @@ def screen(
         root = "src" if folder.startswith("src/") else "."
         original = package_tree(repo, base, folder)
     else:
-        checks, root, original = generic(repo, base, paths, report)
+        checks, root, original = generic(repo, base, paths, report, route_tests)
     extra = issue_checks(report, folder, paths, checks) if report and not library else []
     if folder is None and extra:
         # A literal assertion in the report carries more information than a
@@ -131,6 +135,23 @@ def screen(
     checks = checks + extra
     if rule:
         checks = requirements.apply_rule(report, rule, checks, deep=deep)
+    candidate = package_tree(repo, head, folder) if folder else production(repo, head, root)
+    if library == "src/attr":
+        candidate.update(package_tree(repo, head, "src/attrs"))
+    insertions = {}
+    scopes = changed_lines(
+        repo, base, head, sorted(set(paths) & (original.keys() | candidate.keys())), insertions
+    )
+    details = {}
+    if explore:
+        if folder:
+            route_tests = routes.test_sources(repo, base, paths)
+        probes, details = routes.discover_routes(
+            original, root, scopes[0], insertions, route_tests, checks
+        )
+        if probes:
+            routes.attach((original, candidate))
+            checks.extend(probes)
     if len(checks) < 2:
         raise Blocked("NEEDS_INFO: Supply an independent example or run reprova init --auto.")
     if shortlist and extra:
@@ -140,17 +161,10 @@ def screen(
         checks = [c for c in checks if c.id in selection["selected"]]
     if not any(c.role == "control" for c in checks):
         checks[0] = checks[0].model_copy(update={"role": "control"})
-    # Generation is complete. Only now obtain changed line coordinates.
-    candidate = package_tree(repo, head, folder) if folder else production(repo, head, root)
-    if library == "src/attr":
-        candidate.update(package_tree(repo, head, "src/attrs"))
     for tree in (original, candidate):
         if adapters.keys() & tree.keys():
             raise Blocked("Reserved library probe path")
         tree.update(adapters)
-    scopes = changed_lines(
-        repo, base, head, sorted(set(paths) & (original.keys() | candidate.keys()))
-    )
     if any(c.call == "rv_sql.tokens" for c in checks):
         for tree in (original, candidate):
             if "rv_sql.py" in tree:
@@ -162,7 +176,10 @@ def screen(
     rows = paired(first, second, checks)
     feedback = dict(enabled=guide, added=0, initial=summary(rows, scopes))
     if guide:
-        additional = guidance.generate(original, checks, guidance.gaps(rows, scopes))
+        additional, more = guidance.follow_up(
+            original, checks, rows, guidance.gaps(rows, scopes), details
+        )
+        details.update(more)
         if additional:
             expanded = checks + additional
             pair = compare(trees, expanded, root, backend, scopes)
@@ -193,11 +210,23 @@ def screen(
             row["origin"] = "requirement"
         elif c.id.startswith("observe_guided_"):
             row["origin"] = "guided"
+        elif c.id in details:
+            route = details[c.id]
+            row.update(
+                origin="discovery",
+                route=route,
+                call=route["chain"][0],
+                args=c.args[6][0],
+                kwargs=c.args[6][1],
+            )
+            if route["kind"] in {"instance", "property"}:
+                row["constructor"] = dict(args=c.args[5][0], kwargs=c.args[5][1])
         row["covered"] = row["finding"] != "INCONCLUSIVE" and any(row["hits"].values())
         if not c.id.startswith("observe_"):
             row["expected"] = c.expected
     counts = dict(Counter(r["finding"] for r in rows))
     reach = summary(rows, scopes)
+    without_routes = summary([r for r in rows if r["id"] not in details], scopes)
     covered_changes = [r for r in rows if r["covered"] and r["finding"] in differences]
     if any(r["finding"] == "NEW_MISMATCH" for r in covered_changes):
         decision, code = "NEW_MISMATCH", 1
@@ -243,6 +272,13 @@ def screen(
         rows=rows,
         coverage=reach,
         feedback=feedback,
+        discovery=dict(
+            enabled=explore,
+            added=len(details),
+            reached=sum(r["covered"] and r["id"] in details for r in rows),
+            invalid=sum(r["finding"] == "INCONCLUSIVE" and r["id"] in details for r in rows),
+            new_head_lines=reach["head"]["hit"] - without_routes["head"]["hit"],
+        ),
         requirement=assessment,
         counts=counts,
         trials_per_revision=1 + int(repeat) + int(bool(feedback["added"])),
@@ -271,6 +307,7 @@ def verify(
     guide=False,
     library=None,
     deep=False,
+    discovery=True,
 ):
     title = ""
     if deep and not rule:
@@ -292,7 +329,16 @@ def verify(
     original = review.merge_base(repo, target, candidate)
     entry = git(repo, "ls-tree", target, "--", "reprova.json")
     if entry:
-        if shortlist or model or author_examples or issue or rule or guide or library:
+        if (
+            shortlist
+            or model
+            or author_examples
+            or issue
+            or rule
+            or guide
+            or library
+            or not discovery
+        ):
             raise ValueError(
                 "A tracked case takes priority. Use review --author-test for explicit test nodes."
             )
@@ -321,6 +367,7 @@ def verify(
         guide=guide,
         library=library,
         deep=deep,
+        discovery=discovery,
     )
     if pr:
         review.freshness(pr, target, candidate)
@@ -340,6 +387,7 @@ def verify(
                     "issue",
                     "coverage",
                     "feedback",
+                    "discovery",
                     "requirement",
                 )
             }

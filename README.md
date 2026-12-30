@@ -2,6 +2,8 @@
 
 **Reproduce a bug, compare a patch, and see exactly which behaviors changed.**
 
+Automatic Python review can now follow callers from a changed helper back to a public API and try inputs from earlier tests. [See how discovery works](docs/Automatic-review.md#finding-a-public-call-that-reaches-the-change) and [where it still misses changes](benchmarks/routes/README.md).
+
 Try the [requirements walkthrough](docs/Requirements.md) to catch a fix that handles one example but misses a related input. Start with `reprova requirements --issue bug.md` and inspect the proposed outputs. An optional local model can interpret the wording. [See the results on 130 PRs and the comparison with pytest and Hypothesis](benchmarks/breadth/README.md).
 
 In a Python checkout, try `reprova verify --pr 123` with an open GitHub PR number. Without a tracked case, Reprova looks for an earlier linked issue, generates [independent probes](docs/Automatic-review.md) and shows the changed lines each call reached. It needs an approved specification to verify a fix. Use `reprova verify --base main --head HEAD --issue bug.md` to compare local commits with your original report.

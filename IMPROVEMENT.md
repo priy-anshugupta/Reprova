@@ -4,6 +4,8 @@
 
 ## Implementation status
 
+**Entry point discovery implemented.** Reprova now traces Python callers, imports and simple method calls in the base revision. [Paired results](benchmarks/routes/README.md) show candidate reach rising from 35 to 55 of 130 earlier PRs and from 6 to 10 of 26 held-out PRs. Automatic discovery alone missed the distinction between the earlier and corrected revisions in both known CI-green cases. Next prioritize object and fixture setup, especially where signature guesses failed. Keep independent requirements and external validation as release criteria.
+
 **Requirements and coverage update.** [Reviewed expected outputs](docs/Requirements.md), incomplete-fix evidence, optional wider sampling, feedback on missed lines, a local requirements agent and parallel advisory execution are implemented. The [130-PR study](benchmarks/breadth/README.md) found a larger bottleneck. Only 35 comparisons reached an edit. Invest next in project-specific entry points, independent correctness labels and [external trials](docs/Independent-test.md). Keep model suggestions review-only. See the [internal architecture review](docs/Architecture-review.md) before release.
 
 **30 December · [54 new PRs with independent issue probes](benchmarks/targeted/README.md)** — Issue-derived tests exposed a repeatable output change and reached the edit on 21/54 PRs. The existing checks did so on 0/54 of the same PRs. Reach on either side improved from 23 to 35 PRs. The combined screen reached 36. Keep the fixed examples alongside the new probes and keep the advisory result separate from verification. Two historical runtime failures remain in the primary denominator. No AI model was involved in the new gain.
