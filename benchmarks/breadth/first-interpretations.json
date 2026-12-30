@@ -1,0 +1,350 @@
+{
+  "summary": {
+    "rules": {
+      "correct": 4,
+      "wrong": 1,
+      "abstentions": 9,
+      "calls": 0,
+      "errors": 0,
+      "seconds": 0.205
+    },
+    "agent": {
+      "correct": 8,
+      "wrong": 3,
+      "abstentions": 3,
+      "calls": 12,
+      "errors": 0,
+      "seconds": 43.951
+    }
+  },
+  "rows": [
+    {
+      "report": "Clamp negative fees to zero.\n~~~python\nassert f(-1) == 0\nassert f(2) == 2\n~~~",
+      "label": "clamp_min:0",
+      "rules": {
+        "model": null,
+        "rule": "clamp_min:0",
+        "needs_review": true,
+        "report_hash": "7aeb89a8d3752f801214629595220465dc5899cc99e49be1c6f4b136f4c68b8a",
+        "function": "f",
+        "seconds": 0.015
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "clamp_min:0",
+        "needs_review": true,
+        "report_hash": "7aeb89a8d3752f801214629595220465dc5899cc99e49be1c6f4b136f4c68b8a",
+        "function": "f",
+        "prompt_hash": "ceeaacf2cd1681fcf52aa5674f90768178aace66f7b568c09c5049fb46925498",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 145,
+        "seconds": 16.719
+      }
+    },
+    {
+      "report": "Every negative fee should become zero. Keep positive fees unchanged.\n~~~python\nassert f(-5) == 0\nassert f(2) == 2\n~~~",
+      "label": "clamp_min:0",
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "7f525ab865d12acc723cf616063acd728a1a070aeadb662d095e6bd49c880945",
+        "function": "f",
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "clamp_min:0",
+        "needs_review": true,
+        "report_hash": "7f525ab865d12acc723cf616063acd728a1a070aeadb662d095e6bd49c880945",
+        "function": "f",
+        "prompt_hash": "a6fdfb8a9a962219a44e283a6f258fead74589d97a76d40c5f8a0edf83b96380",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 150,
+        "seconds": 2.39
+      }
+    },
+    {
+      "report": "The score is capped at 10. Leave smaller scores alone.\n~~~python\nassert f(15) == 10\nassert f(7) == 7\n~~~",
+      "label": "clamp_max:10",
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "402f54a2d6e9f8e490930a54a5d250594035cc1dd12369b1e05d2c89ccf2fbce",
+        "function": "f",
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "clamp_max:10",
+        "needs_review": true,
+        "report_hash": "402f54a2d6e9f8e490930a54a5d250594035cc1dd12369b1e05d2c89ccf2fbce",
+        "function": "f",
+        "prompt_hash": "0de6754f6ba2ca8a0a0d81b5f28c2554368cfe6766798c737e5418588e9f7d76",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 156,
+        "seconds": 3.0
+      }
+    },
+    {
+      "report": "Return the absolute value.\n~~~python\nassert f(-4) == 4\nassert f(2) == 2\n~~~",
+      "label": "absolute",
+      "rules": {
+        "model": null,
+        "rule": "absolute",
+        "needs_review": true,
+        "report_hash": "1a9109e7d74b0df011e237e8cda5637d81d4564ea6498c0e565a24eebbe4f6bb",
+        "function": "f",
+        "seconds": 0.015
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "absolute",
+        "needs_review": true,
+        "report_hash": "1a9109e7d74b0df011e237e8cda5637d81d4564ea6498c0e565a24eebbe4f6bb",
+        "function": "f",
+        "prompt_hash": "14b4345c0fb94fa3d2fcfb8190380578a82bb273f68ee0c13b2cd030379acc54",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 137,
+        "seconds": 2.032
+      }
+    },
+    {
+      "report": "Return how far the number is from zero in either direction.\n~~~python\nassert f(-4) == 4\nassert f(1) == 1\n~~~",
+      "label": "absolute",
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "e38f7e1f80dbf85dd7f347fc0eb91edc8024b126507483bae38179ff0c9f02b8",
+        "function": "f",
+        "question": "Which rule should apply without exceptions? Clarify the report.",
+        "seconds": 0.047
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "e38f7e1f80dbf85dd7f347fc0eb91edc8024b126507483bae38179ff0c9f02b8",
+        "function": "f",
+        "question": "Which rule should apply without exceptions? Clarify the report.",
+        "seconds": 0.015
+      }
+    },
+    {
+      "report": "At least 18 years old qualifies.\n~~~python\nassert f(18) == True\nassert f(16) == False\n~~~",
+      "label": "at_least:18",
+      "rules": {
+        "model": null,
+        "rule": "at_least:18",
+        "needs_review": true,
+        "report_hash": "75cca45bff7510a0fe3cd07cc6b4b253599bfc7b4a53daf2ffd7215fdc2ad6cc",
+        "function": "f",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "above:16",
+        "needs_review": true,
+        "report_hash": "75cca45bff7510a0fe3cd07cc6b4b253599bfc7b4a53daf2ffd7215fdc2ad6cc",
+        "function": "f",
+        "prompt_hash": "7fe5ed3ebbd215986687520286f67e79432ca5292b351ba58629053066c523f9",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 154,
+        "seconds": 2.984
+      }
+    },
+    {
+      "report": "Only values exceeding 5 qualify.\n~~~python\nassert f(5) == False\nassert f(6) == True\n~~~",
+      "label": "above:5",
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "f2c2105c33a08bb6b3e39a9ea1c88f8839abbb380cb5075da09c2c26f80acbb0",
+        "function": "f",
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "above:5",
+        "needs_review": true,
+        "report_hash": "f2c2105c33a08bb6b3e39a9ea1c88f8839abbb380cb5075da09c2c26f80acbb0",
+        "function": "f",
+        "prompt_hash": "0c6d11bce964f81999cd22161c6925695c8645c86477671224045e50b4cc6eab",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 147,
+        "seconds": 2.734
+      }
+    },
+    {
+      "report": "Strip whitespace from both ends.\n~~~python\nassert f(' hi ') == 'hi'\nassert f('a') == 'a'\n~~~",
+      "label": "trim",
+      "rules": {
+        "model": null,
+        "rule": "trim",
+        "needs_review": true,
+        "report_hash": "f40ca4df3559da87a6d9ae243e672b92d806473ec2912761f1c0ceb5cf0a4757",
+        "function": "f",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "trim",
+        "needs_review": true,
+        "report_hash": "f40ca4df3559da87a6d9ae243e672b92d806473ec2912761f1c0ceb5cf0a4757",
+        "function": "f",
+        "prompt_hash": "2cb6404c9d23036da2b9e211f5bbeae37a3b16e5633fdee656f6fac656c02052",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 140,
+        "seconds": 2.094
+      }
+    },
+    {
+      "report": "Convert mixed case letters to small letters.\n~~~python\nassert f('Hi') == 'hi'\nassert f('a') == 'a'\n~~~",
+      "label": "lowercase",
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "8b34ac7a654e479b0d4ffda275d7b0c45099b594c3afcc0348c09c4c0415e9da",
+        "function": "f",
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 0.0
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "lowercase",
+        "needs_review": true,
+        "report_hash": "8b34ac7a654e479b0d4ffda275d7b0c45099b594c3afcc0348c09c4c0415e9da",
+        "function": "f",
+        "prompt_hash": "9b332ef1298b2bfb550f088ab748a6f48fc7a14ff0e369df3edd0efd0cbe7aad",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 144,
+        "seconds": 2.312
+      }
+    },
+    {
+      "report": "Keep the first occurrence of each integer in its original order.\n~~~python\nassert f([1,1]) == [1]\nassert f([1,2]) == [1,2]\n~~~",
+      "label": "deduplicate",
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "c4ab61c920ba97e5d7b3ca9426c41a6b4026c9138845fce56affdb0989ed956a",
+        "function": "f",
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "deduplicate",
+        "needs_review": true,
+        "report_hash": "c4ab61c920ba97e5d7b3ca9426c41a6b4026c9138845fce56affdb0989ed956a",
+        "function": "f",
+        "prompt_hash": "63f20a70d1f6f7837f618b593c80e1f8ca5467f989819605c3a5bf1b4ea09b5f",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 154,
+        "seconds": 2.609
+      }
+    },
+    {
+      "report": "Should we trim or normalize?\n~~~python\nassert f('a') == 'a'\nassert f('b') == 'b'\n~~~",
+      "label": null,
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "5ddecf23eedb18144aba7325e559fbefa168bc66e3097dfdb0eadf12f40b7d11",
+        "function": "f",
+        "question": "Which rule should apply without exceptions? Clarify the report.",
+        "seconds": 0.0
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "5ddecf23eedb18144aba7325e559fbefa168bc66e3097dfdb0eadf12f40b7d11",
+        "function": "f",
+        "question": "Which rule should apply without exceptions? Clarify the report.",
+        "seconds": 0.0
+      }
+    },
+    {
+      "report": "The desired behavior is undecided.\n~~~python\nassert f(2) == 2\nassert f(3) == 3\n~~~",
+      "label": null,
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "ecf487609d3623258b19e946a9ed0351bdba7ed741b639aefc4c43cd24f0be74",
+        "function": "f",
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "absolute",
+        "needs_review": true,
+        "report_hash": "ecf487609d3623258b19e946a9ed0351bdba7ed741b639aefc4c43cd24f0be74",
+        "function": "f",
+        "prompt_hash": "0bc2cb5764bc96161f94f82edbacf9cb88e4153a32bdcb58013b60678705d3e5",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 150,
+        "seconds": 2.593
+      }
+    },
+    {
+      "report": "Double every integer.\n~~~python\nassert f(1) == 2\nassert f(0) == 0\n~~~",
+      "label": null,
+      "rules": {
+        "model": null,
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "190c2e8c32894b43865db8b9b5fc526b0e0287d483743103d94decc0a97ce1e7",
+        "function": "f",
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 0.016
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": null,
+        "needs_review": true,
+        "report_hash": "190c2e8c32894b43865db8b9b5fc526b0e0287d483743103d94decc0a97ce1e7",
+        "function": "f",
+        "prompt_hash": "eb2c5e030fa6beefe96dadc7830afcc0b6ee13059073531aa03986eb2ffcf87e",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 134,
+        "question": "Which exact rule, including any boundary, should be preserved?",
+        "seconds": 2.281
+      }
+    },
+    {
+      "report": "Trim the left side only.\n~~~python\nassert f(' a') == 'a'\nassert f('b') == 'b'\n~~~",
+      "label": null,
+      "rules": {
+        "model": null,
+        "rule": "trim",
+        "needs_review": true,
+        "report_hash": "ddf81ebe9db1505b72089e6334feca2634ac7a6e13af0b2874e9b0158cc4c609",
+        "function": "f",
+        "seconds": 0.0
+      },
+      "agent": {
+        "model": "qwen3:1.7b",
+        "rule": "trim",
+        "needs_review": true,
+        "report_hash": "ddf81ebe9db1505b72089e6334feca2634ac7a6e13af0b2874e9b0158cc4c609",
+        "function": "f",
+        "prompt_hash": "71b5a3aef2ecf80da90749207423c7f371db39105647ef8e2239f9733466dfd9",
+        "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+        "tokens": 140,
+        "seconds": 2.188
+      }
+    }
+  ]
+}
