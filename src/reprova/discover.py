@@ -228,10 +228,10 @@ def discover(files, changed, tests, root, report="", *, allow_sparse=False):
     return probes
 
 
-def production(repo, revision, root):
+def production(repo, revision, root, *, paths=None):
     names = [
         p
-        for p in inventory(repo, revision, root)
+        for p in (inventory(repo, revision, root) if paths is None else paths)
         if production_path(p)
         and not p.startswith(".")
         and p.split("/")[-1] not in {"conftest.py", "setup.py"}
@@ -246,8 +246,13 @@ def generic(repo, base, changed, report="", route_tests=None):
     if not paths:
         raise Blocked("NEEDS_INFO: No Python production changes. Use a reviewed case.")
     root = "src" if all(p.startswith("src/") for p in paths) else "."
-    files = production(repo, base, root)
     candidates = inventory(repo, base)
+    files = production(
+        repo,
+        base,
+        root,
+        paths=candidates if root == "." else [p for p in candidates if p.startswith("src/")],
+    )
     names = [p for p in candidates if is_test(p) and not p.startswith(".")][:100]
     tests = read_files(repo, base, names, tree_limit=8_000_000) if names else {}
     if route_tests is not None:

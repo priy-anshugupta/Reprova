@@ -1,5 +1,6 @@
 """Install bundled Docker runners from fixed resources, never from the user's project."""
 
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,16 @@ def resources(profile):
     if profile == "node":
         names += ["package.json", "package-lock.json"]
     return {name: (folder / name).read_bytes() for name in names}
+
+
+def dependency_runner(image):
+    """Use only an explicitly selected, locally installed Python runtime."""
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
+        raise ValueError("Supply a full local Docker image ID, starting with sha256:.")
+    selected = runtime(SimpleNamespace(language="python", runner_image=image), False)
+    if selected["image"] != image:
+        raise Blocked("The installed image ID differs from the approved dependency runner.")
+    return selected
 
 
 def ensure(language="python", *, rebuild=False):

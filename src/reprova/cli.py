@@ -249,11 +249,20 @@ def verify(
     ] = None,
     rule: Annotated[
         str | None,
-        typer.Option(help="Approve an exact requirement for this issue, e.g. clamp_min:0."),
+        typer.Option(
+            help="Reviewed rule such as clamp_min:0 or examples. Packaging also supports abi_compatibility and copy_preserves_state."
+        ),
     ] = None,
     deep: Annotated[
         bool, typer.Option(help="Expand an approved rule to up to 40 examples.")
     ] = False,
+    image: Annotated[
+        str | None,
+        typer.Option(
+            "--dependency-image",
+            help="Full local sha256 ID of a reviewed Python runner containing project dependencies.",
+        ),
+    ] = None,
     discovery: Annotated[
         bool,
         typer.Option(
@@ -321,6 +330,7 @@ def verify(
             library=library,
             deep=deep,
             discovery=discovery,
+            image=image,
         )
         if result.get("mode") != "advisory":
             show(result, as_json)
@@ -353,7 +363,10 @@ def verify(
                 )
             if (result.get("selection") or {}).get("fallback"):
                 console.print("Local model unavailable. Used the rule-based pair.")
-            for row in result["rows"]:
+            if result.get("next_step"):
+                console.print(result["decision"], result["next_step"])
+            misses = set((result.get("requirement") or {}).get("counterexamples", []))
+            for row in sorted(result["rows"], key=lambda r: r["id"] not in misses):
                 # Preserve asymmetric errors for review. A return value on the base
                 # followed by a candidate exception can matter to a caller.
                 if (
@@ -363,6 +376,8 @@ def verify(
                 ):
                     continue
                 if row["finding"] != "STABLE":
+                    if row["id"] in misses:
+                        console.print("Counterexample", row["id"])
                     if "route" in row:
                         console.print("  Inferred path", " → ".join(row["route"]["chain"]))
                     if "constructor" in row:
@@ -384,7 +399,7 @@ def verify(
                 console.print(
                     f"{len(result['excluded_paths'])} changed paths outside the snapshot. See --json."
                 )
-            console.print(result["decision"], result["limitation"])
+            console.print(result["limitation"])
             if author_examples:
                 evidence = result.get("author_examples", [])
                 console.print("Separate author examples", len(evidence), "· excluded from verdict")
@@ -393,7 +408,17 @@ def verify(
                 if "author_error" in result:
                     console.print("Author examples inconclusive", result["author_error"])
         raise typer.Exit(result["exit_code"])
-    if shortlist or author_examples or issue or rule or guide or library or deep or not discovery:
+    if (
+        shortlist
+        or author_examples
+        or issue
+        or rule
+        or guide
+        or library
+        or deep
+        or not discovery
+        or image is not None
+    ):
         raise ValueError("Use advisory options with automatic --pr or --base.")
     if not case and not run_id:
         case = case_path(repo or Path("."))

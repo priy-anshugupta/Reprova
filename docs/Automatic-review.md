@@ -34,7 +34,11 @@ Markdown, SQL and dotenv profiles extract fenced, indented or inline input examp
 
 ## Finding a public call that reaches the change
 
-Base tests can now supply simple pytest fixtures from the test module and parent `conftest.py` files. Reprova reads direct returns of literals and public project constructors, follows fixture dependencies and reuses the same object within a call. Only the selected constructors and API run in Docker. Fixture bodies, setup hooks, arbitrary factories and teardown code are never run. Inspect `route.fixtures` and `route.objects` in JSON. The stored discovery benchmark predates this enhancement.
+Base tests can supply pytest fixtures from the test module and parent `conftest.py` files. Reprova follows dependencies, reads literal assignments and public constructors, and can replay up to eight public setup methods on known objects. It supports a final return or yield without teardown. Each call gets fresh state, including for module-scoped fixtures. The original tests and fixture bodies are never imported. Inspect `route.fixtures`, `route.objects` and `route.setup` in JSON. Branches, arbitrary factories, plugins and teardown are unsupported.
+
+For projects with additional Python dependencies, prepare a trusted local image derived from the Reprova Python runner with your approved dependencies already installed. Obtain its full content ID using `docker image inspect --format '{{.Id}}' your-runner:local`. Pass that ID with `--dependency-image sha256:…` on an advisory comparison. The CLI validates the local ID and uses the same image on both sides. It never pulls or installs dependencies from the candidate.
+
+The planner rejects obvious signature, primitive type and literal-option mismatches. Library profiles can exercise additional stateful operations, such as two HTTP request cycles in h11 or updating an indexed collection in Boltons. Use `--no-discovery` to disable the extra operations. Reports put counterexamples first and include a `next_step` field.
 
 Discovery runs automatically on ordinary Python advisory screens, including fixed library profiles. You can compare the default with a second run using `--no-discovery`. Use `--guide` to try more inputs when lines remain uncovered. Tracked cases, approved rules and two-check shortlists retain their own checks.
 

@@ -4,6 +4,8 @@ Scope covers the Python advisory CLI, local requirements model, evidence scoring
 
 ## Decisions and controls
 
+The fixture planner accepts up to six objects and eight setup operations on known public methods. It rejects unknown calls, cycles and teardown. Inside Docker these methods can still have side effects, so use a disposable machine and trusted image. The optional dependency image must already exist locally and match the full content ID typed by the operator. No project-controlled package installation was introduced. Tests cover source selection, unsupported fixture operations, isolation across calls and mismatched runner IDs. This review did not involve an outside assessor.
+
 The entry point planner reads base Python syntax and Git line coordinates. A fixed adapter resolves public members and checks that the imported module comes from the selected source path. The same adapter and arguments run in both containers. Coverage feedback cannot change routing instructions, class constructors or module names. These checks limit unintended execution but cannot authenticate arbitrary Python code running in the same process. See the [discovery study](../benchmarks/routes/README.md).
 
 | Boundary | Failure to prevent | Current control and check |

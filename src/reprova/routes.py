@@ -258,6 +258,83 @@ def inputs(graph, name, found, constructors):
                 yield ctor, ([*args[:i], v, *args[i + 1 :]], kwargs), "neighbor"
 
 
+def accepts(fn, arguments, skip=False):
+    """Reject impossible bindings and primitive type mismatches before Docker."""
+    if fn is None:
+        return True
+    args, kwargs = arguments
+    spec = fn.args
+    pos = [*spec.posonlyargs, *spec.args][int(skip) :]
+    if len(args) > len(pos) and not spec.vararg:
+        return False
+    bound = {p.arg: v for p, v in zip(pos, args, strict=False)}
+    legal = {p.arg for p in [*spec.args, *spec.kwonlyargs]}
+    if bound.keys() & kwargs.keys() or (not spec.kwarg and kwargs.keys() - legal):
+        return False
+    bound.update(kwargs)
+    required = pos[: max(0, len(pos) - len(spec.defaults))]
+    required.extend(p for p, v in zip(spec.kwonlyargs, spec.kw_defaults, strict=True) if v is None)
+    if any(p.arg not in bound for p in required):
+        return False
+    types = {
+        "bool": (bool,),
+        "int": (int,),
+        "float": (float, int),
+        "str": (str,),
+        "list": (list,),
+        "dict": (dict,),
+        "bytes": (bytes,),
+    }
+    for p in [*pos, *spec.kwonlyargs]:
+        if p.arg not in bound:
+            continue
+        hint = p.annotation
+        if isinstance(hint, ast.Subscript):
+            if dotted(hint.value).split(".")[-1] == "Literal":
+                choices = hint.slice.elts if isinstance(hint.slice, ast.Tuple) else [hint.slice]
+                if all(isinstance(v, ast.Constant) for v in choices) and not any(
+                    type(v.value) is type(bound[p.arg]) and v.value == bound[p.arg] for v in choices
+                ):
+                    return False
+            hint = hint.value
+        typ = dotted(hint)
+        if typ in types and type(bound[p.arg]) not in types[typ]:
+            return False
+    return True
+
+
+def viable(graph, name, ctor, args, source, found):
+    d = graph.defs[name]
+    if d.kind in {"instance", "constructor", "property"}:
+        cls = name if d.kind == "constructor" else name.rsplit(".", 1)[0]
+        init = graph.defs.get(cls + ".__init__")
+        if not accepts(
+            init.node if init else None, args if d.kind == "constructor" else ctor, True
+        ):
+            return False
+    if d.kind != "constructor":
+        skip = d.kind in {"instance", "property"} or any(
+            dotted(dec) == "classmethod" for dec in d.node.decorator_list
+        )
+        if not accepts(d.node, args, skip):
+            return False
+    if source != "signature":
+        return True
+    # Prefer concrete test examples for object-heavy APIs and decorated functions.
+    if found[name] or d.module.split(".")[-1] in {"cli", "__main__"}:
+        return False
+    if d.kind == "constructor" and not any(
+        k in graph.defs for k in (name + ".__str__", name + ".__iter__")
+    ):
+        return False
+    if any(
+        dotted(dec).split(".")[-1] in {"command", "group", "contextmanager"}
+        for dec in d.node.decorator_list
+    ):
+        return False
+    return True
+
+
 def discover_routes(
     files, root, scope, insertions, tests, existing=(), budget=12, *, fixtures=True
 ):
@@ -278,6 +355,7 @@ def discover_routes(
     seen = {canonical([c.call, c.args, c.kwargs]) for c in existing}
     probes = []
     details = {}
+    guesses = defaultdict(int)
     if fixtures:
         for check, info in fixture_plans.proposals(graph, trees, routes):
             if check.id not in details:
@@ -294,6 +372,13 @@ def discover_routes(
                     continue
                 if d.kind == "function" and canonical([name, *args]) in seen:
                     continue
+                if fixtures:
+                    if not viable(graph, name, ctor, args, source, found):
+                        continue
+                    if source in {"signature", "neighbor"}:
+                        if guesses[name] >= 3:
+                            continue
+                        guesses[name] += 1
                 seen.add(key)
                 ident = "observe_route_" + digest(key)[:14]
                 probes.append(

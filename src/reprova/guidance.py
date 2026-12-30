@@ -98,7 +98,7 @@ def generate(files, checks, missing, budget=8):
     streams = [
         (c, variations(files, c, paths))
         for c in sorted(checks, key=priority)
-        if c.call and c.args and not c.id.startswith("observe_route_")
+        if c.call and c.args and not c.id.startswith(("observe_route_", "observe_scenario_"))
     ]
     result = []
     while streams and len(result) < budget:

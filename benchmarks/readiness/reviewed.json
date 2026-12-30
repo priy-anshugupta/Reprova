@@ -1,0 +1,814 @@
+[
+  {
+    "pr": 1555,
+    "stage": "earlier",
+    "base": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+    "head": "62929f50269e6cc3bcb2d5de3dcab4c7fcf7e215",
+    "decision": "INCOMPLETE_FIX",
+    "rows": [
+      {
+        "id": "req_example_297b05443ff405",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": true,
+        "after": false,
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "none",
+            "cp316t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      },
+      {
+        "id": "req_example_ccfa5ee8432b50",
+        "base": "PASS",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "finding": "STABLE",
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "cp316"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      },
+      {
+        "id": "req_generated_eed5b7cc7704bb",
+        "base": "FAIL",
+        "head": "FAIL",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              351
+            ]
+          }
+        },
+        "finding": "PERSISTENT_MISMATCH",
+        "before": true,
+        "after": true,
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "abi3t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      },
+      {
+        "id": "req_generated_c99c47bf6aabdc",
+        "base": "PASS",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              350
+            ]
+          }
+        },
+        "finding": "STABLE",
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "cp316t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      },
+      {
+        "id": "req_generated_95de629bae712a",
+        "base": "FAIL",
+        "head": "FAIL",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              348,
+              349,
+              351
+            ]
+          }
+        },
+        "finding": "PERSISTENT_MISMATCH",
+        "before": true,
+        "after": true,
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "none",
+            "abi3t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      }
+    ],
+    "fingerprint": "7a1f805053b77838a6d254dfb381522371a2ff132c7f92a5a6072bc05a258fb0",
+    "requirement": {
+      "rule": "abi_compatibility",
+      "deep": false,
+      "state": "INCOMPLETE_FIX",
+      "counterexamples": [
+        "req_generated_eed5b7cc7704bb",
+        "req_generated_95de629bae712a"
+      ]
+    },
+    "trials_per_revision": 2
+  },
+  {
+    "pr": 1555,
+    "stage": "later",
+    "base": "f91ea7931fa551eb498ca2cdf5644dbbf20bcbc6",
+    "head": "ae1487b6ef0b24cf468f78444c84dbe08d9875c1",
+    "decision": "SAMPLED_REQUIREMENTS_MET",
+    "rows": [
+      {
+        "id": "req_example_297b05443ff405",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": true,
+        "after": false,
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "none",
+            "cp316t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      },
+      {
+        "id": "req_example_ccfa5ee8432b50",
+        "base": "PASS",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "finding": "STABLE",
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "cp316"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      },
+      {
+        "id": "req_generated_eed5b7cc7704bb",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              353
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": true,
+        "after": false,
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "abi3t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      },
+      {
+        "id": "req_generated_c99c47bf6aabdc",
+        "base": "PASS",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              354,
+              355
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              354,
+              355
+            ]
+          }
+        },
+        "finding": "STABLE",
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "cp316t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      },
+      {
+        "id": "req_generated_95de629bae712a",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {
+            "src/packaging/tags.py": [
+              348,
+              351,
+              352,
+              353
+            ]
+          },
+          "head": {
+            "src/packaging/tags.py": [
+              351,
+              352,
+              353,
+              354
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": true,
+        "after": false,
+        "call": "rv_scenario.abi_compatibility",
+        "args": [
+          [
+            "none",
+            "abi3t"
+          ]
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": false
+      }
+    ],
+    "fingerprint": "c0d657f76dd0bb6b801ea6b2827f326e257e8b1a3f3369ef0f2d9b38d08953f4",
+    "requirement": {
+      "rule": "abi_compatibility",
+      "deep": false,
+      "state": "SAMPLED_REQUIREMENTS_MET",
+      "counterexamples": []
+    },
+    "trials_per_revision": 2
+  },
+  {
+    "pr": 1504,
+    "stage": "earlier",
+    "base": "713d0d78924ab2686c513dde058ce6aafc63e766",
+    "head": "44e3a65b0757bbe19ea8fe2d4b0440e7fa2fad9e",
+    "decision": "INCOMPLETE_FIX",
+    "rows": [
+      {
+        "id": "req_example_99a372934212a3",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {},
+          "head": {
+            "src/packaging/ranges.py": [
+              442,
+              444,
+              448,
+              450,
+              454,
+              455,
+              456,
+              457,
+              459,
+              464,
+              465,
+              466,
+              467,
+              469,
+              1176,
+              1177,
+              1178,
+              1179,
+              1180,
+              1181,
+              1182,
+              1185,
+              1186,
+              2389,
+              2390,
+              2391,
+              2392,
+              2393,
+              2394,
+              2395,
+              2396
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": false,
+        "after": true,
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "plain"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      },
+      {
+        "id": "req_example_c4e4a96af50a49",
+        "base": "PASS",
+        "head": "PASS",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "finding": "STABLE",
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "membership"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": false,
+        "expected": true
+      },
+      {
+        "id": "req_generated_02cd49bc2ec350",
+        "base": "FAIL",
+        "head": "FAIL",
+        "hits": {
+          "base": {},
+          "head": {
+            "src/packaging/ranges.py": [
+              442,
+              444,
+              448,
+              450,
+              454,
+              455,
+              456,
+              457,
+              459,
+              464,
+              465,
+              466,
+              467,
+              469,
+              1176,
+              1177,
+              1178,
+              1179,
+              1180,
+              1181,
+              1182,
+              1185,
+              1186,
+              2389,
+              2390,
+              2391,
+              2392,
+              2393,
+              2394,
+              2395,
+              2396
+            ]
+          }
+        },
+        "finding": "PERSISTENT_MISMATCH",
+        "before": false,
+        "after": false,
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "slot"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      },
+      {
+        "id": "req_generated_5685338ade4e9e",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {},
+          "head": {
+            "src/packaging/ranges.py": [
+              442,
+              444,
+              448,
+              450,
+              454,
+              455,
+              456,
+              457,
+              459,
+              464,
+              465,
+              466,
+              467,
+              469,
+              1176,
+              1177,
+              1178,
+              1179,
+              1180,
+              1181,
+              1182,
+              1185,
+              1186,
+              2389,
+              2390,
+              2391,
+              2392,
+              2393,
+              2394,
+              2395,
+              2396
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": false,
+        "after": true,
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "dictionary"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      }
+    ],
+    "fingerprint": "014bde85c15416b994f99f84d1e3f0e249c1a4de961905f71fba5aef27c4b286",
+    "requirement": {
+      "rule": "copy_preserves_state",
+      "deep": false,
+      "state": "INCOMPLETE_FIX",
+      "counterexamples": [
+        "req_generated_02cd49bc2ec350"
+      ]
+    },
+    "trials_per_revision": 2
+  },
+  {
+    "pr": 1504,
+    "stage": "later",
+    "base": "713d0d78924ab2686c513dde058ce6aafc63e766",
+    "head": "500765619f4dec70449550b4a381e9493b4120e8",
+    "decision": "INSUFFICIENT_COVERAGE",
+    "rows": [
+      {
+        "id": "req_example_99a372934212a3",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {},
+          "head": {
+            "src/packaging/ranges.py": [
+              443,
+              445,
+              449,
+              451,
+              455,
+              456,
+              457,
+              458,
+              460,
+              465,
+              466,
+              467,
+              468,
+              470,
+              1177,
+              1178,
+              1179,
+              1180,
+              1181,
+              1182,
+              1183,
+              1186,
+              1187,
+              1188,
+              1192,
+              1193,
+              1194,
+              1195,
+              1196,
+              1198,
+              1200,
+              2403,
+              2404,
+              2405,
+              2406,
+              2407,
+              2408,
+              2409,
+              2410
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": false,
+        "after": true,
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "plain"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      },
+      {
+        "id": "req_example_c4e4a96af50a49",
+        "base": "PASS",
+        "head": "PASS",
+        "hits": {
+          "base": {},
+          "head": {}
+        },
+        "finding": "STABLE",
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "membership"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": false,
+        "expected": true
+      },
+      {
+        "id": "req_generated_02cd49bc2ec350",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {},
+          "head": {
+            "src/packaging/ranges.py": [
+              443,
+              445,
+              449,
+              451,
+              455,
+              456,
+              457,
+              458,
+              460,
+              465,
+              466,
+              467,
+              468,
+              470,
+              1177,
+              1178,
+              1179,
+              1180,
+              1181,
+              1182,
+              1183,
+              1186,
+              1187,
+              1188,
+              1192,
+              1193,
+              1194,
+              1195,
+              1196,
+              1198,
+              1199,
+              1200,
+              2403,
+              2404,
+              2405,
+              2406,
+              2407,
+              2408,
+              2409,
+              2410
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": false,
+        "after": true,
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "slot"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      },
+      {
+        "id": "req_generated_5685338ade4e9e",
+        "base": "FAIL",
+        "head": "PASS",
+        "hits": {
+          "base": {},
+          "head": {
+            "src/packaging/ranges.py": [
+              443,
+              445,
+              449,
+              451,
+              455,
+              456,
+              457,
+              458,
+              460,
+              465,
+              466,
+              467,
+              468,
+              470,
+              1177,
+              1178,
+              1179,
+              1180,
+              1181,
+              1182,
+              1183,
+              1186,
+              1187,
+              1188,
+              1192,
+              1193,
+              1194,
+              1195,
+              1196,
+              1198,
+              1200,
+              2403,
+              2404,
+              2405,
+              2406,
+              2407,
+              2408,
+              2409,
+              2410
+            ]
+          }
+        },
+        "finding": "NOW_MATCHES",
+        "before": false,
+        "after": true,
+        "call": "rv_scenario.copy_preserves_state",
+        "args": [
+          "dictionary"
+        ],
+        "kwargs": {},
+        "origin": "requirement",
+        "covered": true,
+        "expected": true
+      }
+    ],
+    "fingerprint": "826420c349c14c468a24286bf898598af22fe1830ed33509af3b41fff39a92a8",
+    "requirement": {
+      "rule": "copy_preserves_state",
+      "deep": false,
+      "state": "INSUFFICIENT_COVERAGE",
+      "counterexamples": []
+    },
+    "trials_per_revision": 2
+  }
+]

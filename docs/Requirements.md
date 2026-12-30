@@ -33,6 +33,17 @@ An implementation that returns zero only for `-1` passes both examples. Reprova 
 
 ## Rule catalog
 
+If the intended behavior depends on a special case, use `--rule examples` with a local `--issue`. Include at least three distinct literal inputs to one public function, covering a reported failure, a working control and a different edge case. This mode checks exactly those examples. Omit `--deep`. The requirements agent now asks for clarification when it sees conflicting thresholds, unchanged examples alone or unsupported wording such as consecutive-only deduplication.
+
+Two additional rules are explicitly scoped to the PyPA packaging library. They run an in-memory scenario without an issue file. Use them only when the stated policy applies to the revisions being reviewed.
+
+~~~sh
+reprova verify --base main --head HEAD --rule abi_compatibility
+reprova verify --base main --head HEAD --rule copy_preserves_state
+~~~
+
+`abi_compatibility` checks whether CPython 3.16 tags avoid the GIL-only ABI when free-threaded markers appear alone or after another entry, with a regular interpreter as control. `copy_preserves_state` checks plain ranges and subclasses with slots or dictionaries. It uses in-range membership as control. In both modes a positive outcome is restricted to the samples. Run `--library src/packaging` without a rule for observations alone.
+
 | Rule | Exact meaning |
 | --- | --- |
 | `clamp_min:N`, `clamp_max:N` | Return the larger or smaller of integer input and N respectively |

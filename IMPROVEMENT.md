@@ -4,6 +4,8 @@
 
 ## Implementation status
 
+**Consolidated readiness work.** The planner now filters speculative arguments, reconstructs stateful fixtures, supports pinned local dependency images, and skips unrelated diff paths. Explicit examples and two reviewed packaging policies extend incomplete-fix detection. See [the regression study](benchmarks/readiness/README.md). External testing remains open and PyPI publication remains on hold.
+
 **Fixture support.** Automatic review now reconstructs simple base-test fixtures, nested constructors and shared objects inside the isolated runner. Complex setup and yield fixtures remain unsupported. The prior PR benchmark is unchanged.
 
 **Entry point discovery implemented.** Reprova now traces Python callers, imports and simple method calls in the base revision. [Paired results](benchmarks/routes/README.md) show candidate reach rising from 35 to 55 of 130 earlier PRs and from 6 to 10 of 26 held-out PRs. Automatic discovery alone missed the distinction between the earlier and corrected revisions in both known CI-green cases. Next prioritize object and fixture setup, especially where signature guesses failed. Keep independent requirements and external validation as release criteria.

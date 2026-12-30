@@ -54,10 +54,15 @@ def examples(text):
     return pairs
 
 
-def candidates(text):
+def prose(text):
     text = FENCE.sub("", text.replace("\r\n", "\n"))
     for code, _, _ in blocks(text):
         text = text.replace(code, "")
+    return text.strip()
+
+
+def candidates(text):
+    text = prose(text)
     numbers = set(re.findall(r"(?<![\w.])-?\d{1,6}(?!\w|\.\d)", text))
     if re.search(r"\bzero\b", text, re.I):
         numbers.add("0")
@@ -68,6 +73,18 @@ def candidates(text):
 
 def expand(text, rule, *, deep=False):
     pairs = examples(text)
+    if rule == "examples":
+        if deep:
+            raise Blocked("Omit --deep when checking only the specified examples.")
+        cases = {}
+        for _, x, y in pairs:
+            key = canonical(x)
+            if key in cases and canonical(y) != canonical(cases[key]["expected"]):
+                raise Blocked("Two examples disagree on the same input.")
+            cases[key] = dict(input=x, expected=y, origin="example")
+        if len(cases) < 3:
+            raise Blocked("Include a bug example, a working control and a different edge case.")
+        return list(cases.values())
     if rule not in candidates(text):
         raise Blocked("Unsupported rule or missing threshold. Include the threshold in the report.")
     key, _, param = rule.partition(":")
@@ -174,6 +191,28 @@ def local_choice(text, model, options, result):
         return choice
 
 
+def guard(text, pairs):
+    """Prevent unsupported qualifications from turning into unconditional rules."""
+    description = prose(text)
+    if not description or all(canonical(x) == canonical(y) for _, x, y in pairs):
+        raise Blocked(
+            "Add a sentence describing the rule and an example where it changes the input."
+        )
+    if re.search(
+        r"\b(?:unless|except|unclear|maybe|either|sometimes|or|not|undecided|left|right|only if|only the|consecutive|adjacent|sorted|sorting|sort|ascending|descending|prefix|suffix|beginning|first few|first occurrence only)\b|\?",
+        description,
+        re.I,
+    ):
+        raise Blocked(
+            "The wording may require a special case. Give three exact examples and use --rule examples."
+        )
+    if re.search(r"\b(?:leading|trailing)\b", description, re.I) and not all(
+        re.search(rf"\b{x}\b", description, re.I) for x in ("leading", "trailing")
+    ):
+        raise Blocked("Is whitespace removed on both ends? For one side, use --rule examples.")
+    return description
+
+
 def propose(text, model=None, rule=None, *, deep=False):
     if model and rule:
         raise ValueError("Choose either model interpretation or a manual rule.")
@@ -193,16 +232,25 @@ def propose(text, model=None, rule=None, *, deep=False):
             possible.append(option)
         result["compatible"] = possible
         if not rule:
-            if re.search(
-                r"\b(?:unless|except|unclear|maybe|either|sometimes|or|not|undecided|left|right|only if)\b|\?",
-                text,
-                re.I,
-            ):
-                raise Blocked("Which rule should apply without exceptions? Clarify the report.")
+            description = guard(text, pairs)
+            if not possible:
+                raise Blocked(
+                    "No built-in rule fits. Add a control and edge case, then use --rule examples."
+                )
+            if len({v.split(":")[1] for v in possible if ":" in v}) > 1:
+                raise Blocked(
+                    "Several thresholds fit. State just one threshold in the description."
+                )
+            matches = [
+                k for k in possible if re.search(PATTERNS[k.split(":")[0]], description, re.I)
+            ]
             if model:
                 rule = local_choice(text, model, ["unclear", *possible], result)
+                if matches and rule not in matches:
+                    raise Blocked(
+                        "The model and the stated rule disagree. Check the boundary manually."
+                    )
             else:
-                matches = [k for k in possible if re.search(PATTERNS[k.split(":")[0]], text, re.I)]
                 rule = matches[0] if len(matches) == 1 else None
         if not rule or rule == "unclear":
             raise Blocked("Which exact rule, including any boundary, should be preserved?")

@@ -5,10 +5,10 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from contextvars import copy_context
 
-from . import ci, guidance, reports, requirements, review, routes
+from . import ci, guidance, reports, requirements, review, routes, scenarios
 from .author_examples import added
 from .batteries import current_battery
-from .bootstrap import ensure
+from .bootstrap import dependency_runner, ensure
 from .discover import generic, production
 from .domain import Blocked, canonical, digest
 from .issue_probes import SQL_ADAPTER, issue_checks
@@ -88,12 +88,18 @@ def screen(
     library=None,
     deep=False,
     discovery=True,
+    image=None,
 ):
     if deep and not rule:
         raise ValueError("Use --deep with an approved --rule.")
     if shortlist and (guide or rule):
         raise ValueError("Shortlisting cannot discard approved checks or guided probes.")
-    if library and (library not in PROFILES or rule or report):
+    scenario_rule = rule in scenarios.REVIEWED
+    if scenario_rule:
+        if library not in {None, "src/packaging"} or report or deep or guide or author_examples:
+            raise ValueError("Use this reviewed packaging rule on its own with --base or --pr.")
+        library = "src/packaging"
+    if library and (library not in PROFILES or (rule and not scenario_rule) or report):
         raise ValueError("Choose a supported observational library profile without --rule.")
     paths = changed_paths(repo, base, head)
     folder = next(
@@ -112,6 +118,12 @@ def screen(
     if library:
         folder = library
         checks, adapters = prepare(folder, paths, "")
+        if scenario_rule:
+            checks, adapters = scenarios.plan(folder, paths, rule)
+        elif explore:
+            additional, workers = scenarios.plan(folder, paths)
+            checks.extend(additional)
+            adapters.update(workers)
         root = "src" if folder.startswith("src/") and folder != "src/packaging" else "."
         original = package_tree(repo, base, folder)
         if folder == "src/attr":
@@ -133,7 +145,7 @@ def screen(
             if not (c.id.startswith("observe_") and canonical([c.call, c.args]) in explicit)
         ]
     checks = checks + extra
-    if rule:
+    if rule and not scenario_rule:
         checks = requirements.apply_rule(report, rule, checks, deep=deep)
     candidate = package_tree(repo, head, folder) if folder else production(repo, head, root)
     if library == "src/attr":
@@ -164,7 +176,13 @@ def screen(
     if not any(c.role == "control" for c in checks):
         checks[0] = checks[0].model_copy(update={"role": "control"})
     for tree in (original, candidate):
-        if adapters.keys() & tree.keys():
+        if any(
+            p in tree
+            or "src/" + p in tree
+            or p[:-3] + "/__init__.py" in tree
+            or "src/" + p[:-3] + "/__init__.py" in tree
+            for p in adapters
+        ):
             raise Blocked("Reserved library probe path")
         tree.update(adapters)
     if any(c.call == "rv_sql.tokens" for c in checks):
@@ -172,7 +190,7 @@ def screen(
             if "rv_sql.py" in tree:
                 raise Blocked("Reserved SQL probe helper path")
             tree["rv_sql.py"] = SQL_ADAPTER
-    backend = ensure()
+    backend = dependency_runner(image) if image is not None else ensure()
     trees = (original, candidate)
     first, second = compare(trees, checks, root, backend, scopes)
     rows = paired(first, second, checks)
@@ -210,6 +228,8 @@ def screen(
         row["origin"] = "issue" if "_issue_" in c.id else "baseline"
         if c.id.startswith("req_"):
             row["origin"] = "requirement"
+        elif c.id.startswith("observe_scenario_"):
+            row["origin"] = "scenario"
         elif c.id.startswith("observe_guided_"):
             row["origin"] = "guided"
         elif c.id in details:
@@ -255,6 +275,19 @@ def screen(
                 decision, code = "REVIEW_REQUIRED", 3
             else:
                 decision, code = state, 3
+    advice = {
+        "NO_COVERAGE": "No usable call reached an edit. Supply an example with --issue or select a library profile.",
+        "INCONCLUSIVE": "Inspect failed calls with --json. Check input types and missing dependencies.",
+        "NEEDS_CONTROL": "Add an example that already works on both revisions.",
+        "NOT_REPRODUCED": "Check that the example fails on the base and reaches the fix on the candidate.",
+        "INSUFFICIENT_COVERAGE": "Inspect coverage.head.untouched and add a case that executes the missed branch.",
+        "INCOMPLETE_FIX": "Review the counterexamples below before merging.",
+        "SAMPLED_REQUIREMENTS_MET": "All sampled cases matched. Use a tracked case for merge approval.",
+        "BEHAVIOR_CHANGED": "Check the differing inputs against the intended behavior before merging.",
+        "NEW_MISMATCH": "A previously matching output changed. Confirm the expectation is still valid.",
+        "NO_CHANGE_OBSERVED": "Try --guide or provide an issue example that reproduces the bug.",
+        "REVIEW_REQUIRED": "Inspect persistent mismatches and the original expectations.",
+    }
     author = {}
     if author_examples:
         try:
@@ -266,6 +299,7 @@ def screen(
         **author,
         mode="advisory",
         decision=decision,
+        next_step=advice.get(decision),
         exit_code=code,
         base=base,
         head=head,
@@ -310,6 +344,7 @@ def verify(
     library=None,
     deep=False,
     discovery=True,
+    image=None,
 ):
     title = ""
     if deep and not rule:
@@ -340,6 +375,7 @@ def verify(
             or guide
             or library
             or not discovery
+            or image is not None
         ):
             raise ValueError(
                 "A tracked case takes priority. Use review --author-test for explicit test nodes."
@@ -353,9 +389,11 @@ def verify(
         return review.run(case, repo, candidate, target, pr)
     if library and issue:
         raise ValueError("Library profiles use fixed inputs. Omit --issue.")
-    if rule and not issue:
+    if rule and not issue and rule not in scenarios.REVIEWED:
         raise ValueError("Approve a rule against a reviewed local --issue file.")
-    report, source = reports.load_report(issue, pr if not library else None, target, candidate)
+    report, source = reports.load_report(
+        issue, pr if not library and rule not in scenarios.REVIEWED else None, target, candidate
+    )
     result = screen(
         repo,
         original,
@@ -370,6 +408,7 @@ def verify(
         library=library,
         deep=deep,
         discovery=discovery,
+        image=image,
     )
     if pr:
         review.freshness(pr, target, candidate)

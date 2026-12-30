@@ -17,7 +17,12 @@ def fixture_defs(path, tree):
             continue
         deco = fn.decorator_list[0]
         if isinstance(deco, ast.Call):
-            if deco.args or deco.keywords:
+            if deco.args or any(
+                k.arg != "scope"
+                or not isinstance(k.value, ast.Constant)
+                or k.value.value not in ("function", "module", "class", "session", "package")
+                for k in deco.keywords
+            ):
                 continue
             deco = deco.func
         name = dotted(deco)
@@ -42,6 +47,7 @@ class Setup:
         self.objects = []
         self.cache = {}
         self.sources = {}
+        self.actions = []
 
     def load(self, name, depth=0):
         if name in self.cache:
@@ -58,10 +64,33 @@ class Setup:
         body = fn.body
         if ast.get_docstring(fn) is not None:
             body = body[1:]
-        if len(body) != 1 or not isinstance(body[0], ast.Return) or fn.args.vararg or fn.args.kwarg:
-            raise ValueError("Only a direct fixture return is supported")
+        if not body or len(body) > 9 or fn.args.vararg or fn.args.kwarg or fn.args.posonlyargs:
+            raise ValueError("Unsupported fixture signature or setup size")
         values = {a.arg: self.load(a.arg, depth + 1) for a in [*fn.args.args, *fn.args.kwonlyargs]}
-        self.cache[name] = self.value(body[0].value, names, values)
+        for stmt in body[:-1]:
+            match stmt:
+                case ast.Assign(targets=[ast.Name(id=key)], value=expr):
+                    values[key] = self.value(expr, names, values)
+                case ast.Expr(
+                    value=ast.Call(func=ast.Attribute(value=ast.Name(id=key), attr=method)) as call
+                ):
+                    ref = values.get(key)
+                    if not isinstance(ref, dict) or "$object" not in ref or len(self.actions) >= 8:
+                        raise ValueError("Unknown setup receiver")
+                    index = ref["$object"]
+                    module, _, cls, _ = self.objects[index]
+                    definition = self.graph.defs.get(f"{module}.{cls}.{method}")
+                    if not definition or not definition.public or definition.kind != "instance":
+                        raise ValueError("Setup needs a known public instance method")
+                    args = self.arguments(call, names, values)
+                    self.actions.append([len(self.objects), index, method, args])
+                case _:
+                    raise ValueError("Unsupported fixture setup")
+        match body[-1]:
+            case ast.Return(value=expr) | ast.Expr(value=ast.Yield(value=expr)) if expr is not None:
+                self.cache[name] = self.value(expr, names, values)
+            case _:
+                raise ValueError("Fixture must end with a return or yield without teardown")
         return self.cache[name]
 
     def arguments(self, node, names, values, depth=0):
@@ -122,6 +151,8 @@ class Setup:
         if not self.sources and not self.objects:
             return
         data = [d.module, d.path, d.owner, d.node.name, d.kind, ctor, args, self.objects, receiver]
+        if self.actions:
+            data.append(self.actions)
         raw = canonical(data)
         if len(raw) > 1900:
             return
@@ -141,6 +172,7 @@ class Setup:
             fixtures=self.sources,
             objects=self.objects,
             receiver=receiver,
+            setup=self.actions,
         )
         return check, info
 
@@ -161,6 +193,10 @@ def proposals(graph, trees, routes):
             aliases = {**names, **imports(fn)}
             for call in ast.walk(fn):
                 if not isinstance(call, ast.Call):
+                    continue
+                if not fixtures and not any(
+                    isinstance(n, ast.Call) and n is not call for n in ast.walk(call)
+                ):
                     continue
                 try:
                     result = Setup(graph, fixtures).plan(call, fn, aliases, routes, path)

@@ -10,6 +10,12 @@ HUNK = re.compile(rb"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 def changed_lines(repo, base, head, paths, insertions=None):
     """Match Git's zero-context hunk coordinates, including additions and deletions."""
+    if not paths:
+        return {}, {}
+    # Avoid materializing unrelated assets and generated diffs. Use literal Git paths.
+    selected = [":(literal)" + p for p in paths]
+    if sum(len(p.encode()) + 1 for p in selected) > 14000:
+        selected = []
     raw = git(
         repo,
         "diff",
@@ -24,6 +30,7 @@ def changed_lines(repo, base, head, paths, insertions=None):
         base,
         head,
         "--",
+        *selected,
     )
     return coordinates(raw, paths, insertions)
 
