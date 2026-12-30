@@ -17,6 +17,22 @@ The [model record](agent.json) reuses the 16 previously labeled [reports](../bre
 
 ## Coverage and inputs
 
+| Development measurement | Previous | After updates |
+| --- | ---: | ---: |
+| PRs reaching an edited candidate line | 55/130 (42.3%) | 58/130 (44.6%) |
+| Edited candidate lines reached across PRs | 319 | 333 |
+| Valid additional calls | 297 | 453 |
+| Invalid additional calls | 568 | 416 |
+| Invalid fraction of additional calls | 65.7% | 47.9% |
+
+Of the 130 comparisons, 41 reused earlier unchanged plans. The correction changed nine plans relative to the initial measurement. Neither comparison estimates the probability of catching a bug.
+
+The [initial measurements](initial.json) showed the cost of filtering. Candidate reach fell from 55 PRs to 53, with fewer invalid calls. We restored missing contexts through normal API examples for Click options, iterator combinations, semantic version comparisons and dotenv defaults, selected only when those public operations were connected to a touched definition. The [updated records](coverage.json) include per-PR counts. We reused unchanged observations. Because these changes used the observed misses, this is a development result on known projects.
+
 Run `uv run --locked python benchmarks/breadth/release_check.py` after restoring the [original cohort](../breadth/README.md). This uses the 130 known PRs as a development comparison, excludes unusable outputs, and checks whether at least one comparable call reached an edited candidate line. It uses the earlier [route study](../routes/README.md) as the comparison point. Unchanged plans with identical checks, original snapshot, scope, adapters and runner reuse the earlier observations. Changed plans run in Docker. The input count covers new API scenarios and discovered calls beyond the original fixed profiles. A smaller count of failures can reflect fewer attempts, so check both the valid and invalid counts.
+
+## Large diffs
+
+On a synthetic Git change containing one Python file and 500 unrelated text files, the median elapsed time for finding the selected hunk coordinates fell from 2.219 seconds to 0.172 seconds over three trials per mode. Both modes produced identical target lines. The [timings](diff_speed.json) cover only this Git step on one Windows machine. Run `uv run --locked python benchmarks/readiness/diff_speed.py` for a local comparison.
 
 No contacted developer, independent audit or release to PyPI is represented by these measurements.

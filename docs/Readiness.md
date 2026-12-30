@@ -1,5 +1,7 @@
 # Reprova release readiness
 
+[Current validation records](../benchmarks/readiness/README.md) cover argument filtering, stateful calls, reviewed policies for historical fixes, agent calibration and a narrow diff timing measurement. The locked dependency audit reported no known advisories in 56 packages. No outside developer feedback or independent security assessment has been received. Distribution is on hold.
+
 The [entry point study](../benchmarks/routes/README.md) adds 26 held-out PRs and replays the original 130 with unchanged baseline observations. The results support using discovery for review. A change may still be untested, and a reached line does not establish correct behavior.
 
 **Local validation only.** See the [130-PR evaluation](../benchmarks/breadth/README.md) and [architecture and trust review](Architecture-review.md). External participants, a fresh hosted run for this revision and independently labeled real-world correctness remain outstanding. Keep publication on hold.

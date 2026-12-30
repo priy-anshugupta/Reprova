@@ -336,12 +336,23 @@ def viable(graph, name, ctor, args, source, found):
 
 
 def discover_routes(
-    files, root, scope, insertions, tests, existing=(), budget=12, *, fixtures=True
+    files,
+    root,
+    scope,
+    insertions,
+    tests,
+    existing=(),
+    budget=12,
+    *,
+    fixtures=True,
+    entry_points=None,
 ):
     if not 1 <= budget <= 16:
         raise ValueError("Choose a discovery budget of 1–16")
     graph = Graph(files, root)
     routes = graph.routes(scope, insertions)
+    if entry_points is not None:
+        entry_points.update(routes)
     if not routes:
         return [], {}
     trees = {p: t for p, raw in tests.items() if (t := parse(raw)) is not None}

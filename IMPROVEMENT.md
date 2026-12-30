@@ -4,6 +4,8 @@
 
 ## Implementation status
 
+**Updated comparison.** On the original 130 development PRs, the current checks reached candidate edits on 58 PRs (44.6%), up from 55. The invalid fraction of additional calls fell from 65.7% to 47.9%. This is a tuned comparison. A fresh independent cohort and external developers remain outstanding.
+
 **Consolidated readiness work.** The planner now filters speculative arguments, reconstructs stateful fixtures, supports pinned local dependency images, and skips unrelated diff paths. Explicit examples and two reviewed packaging policies extend incomplete-fix detection. See [the regression study](benchmarks/readiness/README.md). External testing remains open and PyPI publication remains on hold.
 
 **Fixture support.** Automatic review now reconstructs simple base-test fixtures, nested constructors and shared objects inside the isolated runner. Complex setup and yield fixtures remain unsupported. The prior PR benchmark is unchanged.

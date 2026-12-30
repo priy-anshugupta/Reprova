@@ -148,6 +148,69 @@ def update(values):
 }
 
 
+CONTEXT = {
+    "src/click": (
+        "click.core.Option.get_error_hint",
+        "option_hint",
+        ["--verbose", "--file"],
+        """def option_hint(flag):
+    import click
+    option=click.Option(["-x",flag])
+    command=click.Command("example",params=[option])
+    with click.Context(command) as context:
+        return option.get_error_hint(context)
+""",
+    ),
+    "more_itertools": (
+        "more_itertools.more.combination_with_replacement_index",
+        "combination_rank",
+        [[], [1], [1, 1], [1, 2]],
+        """def combination_rank(sequence):
+    from more_itertools import combination_with_replacement_index
+    return combination_with_replacement_index(sequence,[1,2,3])
+""",
+    ),
+    "src/semver": (
+        "semver.version.Version.match",
+        "version_match",
+        ["1.2.3", ">=1.2.3", "<2.0.0"],
+        """def version_match(expression):
+    from semver.version import Version
+    return Version.parse("1.2.3").match(expression)
+""",
+    ),
+    "src/dotenv": (
+        "dotenv.main.load_dotenv",
+        "lookup",
+        [False, True],
+        """def lookup(override):
+    from dotenv import load_dotenv
+    return load_dotenv(override=override)
+""",
+    ),
+}
+
+
+def contextual(package, entries):
+    """Select operations connected to a touched base API, including indirect callers."""
+    if package not in CONTEXT:
+        return [], {}
+    name, operation, values, source = CONTEXT[package]
+    if name not in entries:
+        return [], {}
+    return [
+        Check(
+            id="observe_scenario_" + digest(canonical([operation, x]))[:14],
+            role="preserve",
+            call="rv_context." + operation,
+            args=[x],
+            expected=None,
+            rule="Exercise " + name + " with a valid context",
+        )
+        for x in values
+    ], {"rv_context.py": source.encode()}
+
+
 def plan(package, paths, rule=None):
     if rule and (rule not in REVIEWED or package != "src/packaging"):
         raise Blocked("This library has no matching reviewed scenario.")

@@ -1,0 +1,1968 @@
+{
+  "totals": {
+    "previous": {
+      "lines": 319,
+      "invalid": 568,
+      "valid": 297,
+      "reached": 55
+    },
+    "current": {
+      "lines": 319,
+      "invalid": 416,
+      "valid": 431,
+      "reached": 53
+    }
+  },
+  "records": [
+    {
+      "pr": "pallets/click#3941",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 0
+      },
+      "key": "353ffd719be917ab409b2525cdc157683881726d3de947159b8159cfc6270677"
+    },
+    {
+      "pr": "pallets/click#3940",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 6
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 9
+      },
+      "key": "161bc7fd63449f825c26454e7d47eab196d03101e34b61d80b673b8f2492aa14"
+    },
+    {
+      "pr": "pallets/click#3929",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 7,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 3
+      },
+      "key": "5da8e2feeb4bdfcc391f5e8cbb6ca384f52eb374259c9e79437e530a8969e3c1"
+    },
+    {
+      "pr": "pallets/click#3924",
+      "reused": false,
+      "previous": {
+        "lines": 122,
+        "invalid": 11,
+        "valid": 1
+      },
+      "current": {
+        "lines": 121,
+        "invalid": 12,
+        "valid": 3
+      },
+      "key": "47bfb7e86dc4000dfed704d999982ded214de32caa0fc197230717b6dc9b3e98"
+    },
+    {
+      "pr": "pallets/click#3921",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 3
+      },
+      "key": "494e7db8ae1365bc8bc06a4322e543e71f3f7ff99ff42cd35a364b167db55cda"
+    },
+    {
+      "pr": "pallets/click#3920",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 3
+      },
+      "key": "3ea82c8bf19887696f44bfbbdbf4430b9340aefbb57de9c56d6d9feb44fd0c2e"
+    },
+    {
+      "pr": "pallets/click#3910",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 8,
+        "valid": 4
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 10,
+        "valid": 5
+      },
+      "key": "1d91c9540963d9856abdfa85c74f957c154ecef1d0d36e424351965b2745d46c"
+    },
+    {
+      "pr": "pallets/click#3905",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 11,
+        "valid": 1
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 11,
+        "valid": 4
+      },
+      "key": "980b1e6e9ddb55406c0ad713786059ac16916fb6a1929c15a877d68a2a6f7eb0"
+    },
+    {
+      "pr": "pallets/click#3902",
+      "reused": false,
+      "previous": {
+        "lines": 3,
+        "invalid": 3,
+        "valid": 9
+      },
+      "current": {
+        "lines": 3,
+        "invalid": 3,
+        "valid": 9
+      },
+      "key": "6d8a2e6547e7c98c6ae46b92f3335d20af6f1906dc859fdcae4ba300816ace23"
+    },
+    {
+      "pr": "pallets/click#3901",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 6
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 9
+      },
+      "key": "b19bf6391c4f54230dc9b15e480706340777fdb00ccbe20e89f11cf2437d8b23"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1420",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 8
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 14
+      },
+      "key": "3856d1f025ebbac513c86e81509f3393b18f7163aa9da072e8748cbb1b7dfbbc"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1415",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 8
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 14
+      },
+      "key": "b97c5b7e1c5fbf179df7679b5b5f9694f720c57725a1cf8cfcdb625f49782e5e"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1403",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 8
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 14
+      },
+      "key": "5c66efe16c825d1514099522363691fee3bff9ebce41383ecac91e0a1b8786a1"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1401",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 5,
+        "valid": 5
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 3,
+        "valid": 11
+      },
+      "key": "884bb9cb6719f0761d9e6d84f1b2b5ba115ad299902a3df83360515f4c0d78ea"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1399",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 4,
+        "valid": 4
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 2,
+        "valid": 4
+      },
+      "key": "03889737d039c11595fdc007f0cc17904c020b70be5a66bdfe69b3859badca8f"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1393",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 8
+      },
+      "key": "26dce762b6ceb6c56427eff0b3882aa9142ff105b17310d9dc3604684b5c13e0"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1392",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 8
+      },
+      "key": "81e695b3b5353204a32614d68626bbdc8a040e7056a2c953beafc9e8f5d69de0"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1391",
+      "reused": false,
+      "previous": {
+        "lines": 6,
+        "invalid": 2,
+        "valid": 3
+      },
+      "current": {
+        "lines": 6,
+        "invalid": 2,
+        "valid": 9
+      },
+      "key": "5397c519fdb275603a66f05b5dcabe295773549f1c8376a95b551c832802fb02"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1383",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 1,
+        "valid": 8
+      },
+      "key": "d5173c89d7e1ed94ab7ca755b15b9c34cae3931f74997c288b8b1b52d464b6c5"
+    },
+    {
+      "pr": "more-itertools/more-itertools#1366",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 2,
+        "valid": 4
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 10
+      },
+      "key": "dbda77fc1850dc13fa62208e8ebc1ee17b74bdef1a311e74c66d846921b0048e"
+    },
+    {
+      "pr": "pypa/packaging#1664",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 1
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 6
+      },
+      "key": "f552a933a0706155b6f221539704593ba17c9c20e5755f4c882a775bbb21a4f0"
+    },
+    {
+      "pr": "pypa/packaging#1660",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 4,
+        "valid": 5
+      },
+      "key": "b37d5486daece7d9e7a304305a7cda7d71ca129499c8e3671a2c9df5aed07c27"
+    },
+    {
+      "pr": "pypa/packaging#1658",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 4,
+        "invalid": 0,
+        "valid": 3
+      },
+      "key": "c90db430de982767902448f6fadac9c003a184077193348b67e6ae9b590290c2"
+    },
+    {
+      "pr": "pypa/packaging#1656",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "89d8ff356816d66bec12a3e64dd7861c79a01e35a25a16313d756757d5f57b31"
+    },
+    {
+      "pr": "pypa/packaging#1653",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 0
+      },
+      "key": "6dc97093bfe28559c592bc00616b388ce16bb6a4b75a567e2f7cb03231271ad2"
+    },
+    {
+      "pr": "pypa/packaging#1652",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "feb925ade404157401be7faff13a52f375df794baf2a3497a799d01a7dfb1f3c"
+    },
+    {
+      "pr": "pypa/packaging#1650",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "b81900b3cdf9233c6c34063891eaafe39eea92fc9274759e74b248e366677877"
+    },
+    {
+      "pr": "pypa/packaging#1647",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 3,
+        "valid": 9
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 2,
+        "valid": 15
+      },
+      "key": "5629d0845c364f83f64db73b6b33e818dd8421d1e4e089a9a514d4b29199b0f0"
+    },
+    {
+      "pr": "pypa/packaging#1642",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "903e892131d7b08fb32c5e67c76f9e082973847af613bf1cc9aeb8832b2a1e0a"
+    },
+    {
+      "pr": "pypa/packaging#1640",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 4,
+        "valid": 5
+      },
+      "key": "ea0f2340157316737d260c72937a5304d36b0ceacad78ac593064ac2f3782b5f"
+    },
+    {
+      "pr": "mahmoud/boltons#610",
+      "reused": true,
+      "previous": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 6
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 6
+      },
+      "key": "cb03a711f0abc577819f3d85dc21009647034890fdcd7c21198dbdc0085c7034"
+    },
+    {
+      "pr": "mahmoud/boltons#609",
+      "reused": false,
+      "previous": {
+        "lines": 22,
+        "invalid": 4,
+        "valid": 8
+      },
+      "current": {
+        "lines": 25,
+        "invalid": 5,
+        "valid": 13
+      },
+      "key": "bd1272e061e8460aad6b222343e5ab8bbf10d0b8fcd22c163c785c1e53ed0361"
+    },
+    {
+      "pr": "mahmoud/boltons#513",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 6,
+        "valid": 6
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 5,
+        "valid": 7
+      },
+      "key": "63d067c2600c56882e152fcedde73bc54603689b8d244ed352c7e04ac1743787"
+    },
+    {
+      "pr": "mahmoud/boltons#481",
+      "reused": false,
+      "previous": {
+        "lines": 3,
+        "invalid": 6,
+        "valid": 6
+      },
+      "current": {
+        "lines": 3,
+        "invalid": 6,
+        "valid": 6
+      },
+      "key": "2398acd2cef228c00430e848b56427d913367de6703100f0f6a9fb33067534da"
+    },
+    {
+      "pr": "mahmoud/boltons#475",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "7f4cf3cc59e171c31cbc7e5b0f6d79b4845fca2a9a622557b94abde14ef0b4cc"
+    },
+    {
+      "pr": "mahmoud/boltons#474",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 11,
+        "valid": 1
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 11,
+        "valid": 4
+      },
+      "key": "2cc8fe780b1efc174a9a72425e124d259fb01040ef5f303399c94df16374e1ab"
+    },
+    {
+      "pr": "mahmoud/boltons#472",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 5,
+        "valid": 1
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 2,
+        "valid": 4
+      },
+      "key": "e582004b78aad67fd33980b5583bf66b0836f74d62e643ebc0d12e1ac2b54c77"
+    },
+    {
+      "pr": "mahmoud/boltons#471",
+      "reused": false,
+      "previous": {
+        "lines": 4,
+        "invalid": 6,
+        "valid": 4
+      },
+      "current": {
+        "lines": 4,
+        "invalid": 3,
+        "valid": 6
+      },
+      "key": "7396d296daedb26fa716a1db25da347fe284de5b39b88ad83dd90db3c386d92e"
+    },
+    {
+      "pr": "mahmoud/boltons#469",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "5b4093973b4ee02dad914e3a70b596b8aab14615c1aadbf2cefca0cc7850bb9c"
+    },
+    {
+      "pr": "mahmoud/boltons#468",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 4,
+        "valid": 8
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 5,
+        "valid": 7
+      },
+      "key": "4c4a4fa47a503f3146ad67a1d1bb502b8f88d22b3ec4e5786e28f741a743a696"
+    },
+    {
+      "pr": "tqdm/tqdm#1989",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 5,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "7dd19c662a4efefc9ef993bb3ce9bdfbdd7679b690c68cf3f33a66bda0548cc6"
+    },
+    {
+      "pr": "tqdm/tqdm#1984",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 8,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 2
+      },
+      "key": "11dea0c8d709758f2350a296f6360409c74f491028131d9b6f5a3307efa07f5f"
+    },
+    {
+      "pr": "tqdm/tqdm#1982",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 8,
+        "valid": 4
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 6
+      },
+      "key": "7daf8b72e6898a68379e799f885f0b19ca088b78d7806d838da5c825dcb7a824"
+    },
+    {
+      "pr": "tqdm/tqdm#1976",
+      "reused": false,
+      "previous": {
+        "lines": 8,
+        "invalid": 7,
+        "valid": 5
+      },
+      "current": {
+        "lines": 8,
+        "invalid": 7,
+        "valid": 7
+      },
+      "key": "0b7f6162d8ad61649a12bc6edf65020cac2354f35d6e9385a78c0dc3a3894022"
+    },
+    {
+      "pr": "tqdm/tqdm#1830",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 9,
+        "valid": 0
+      },
+      "key": "5e8fdf9d6264e671b86aa7d98346718da42e3ed6b3960013279b7a1df6563097"
+    },
+    {
+      "pr": "tqdm/tqdm#1819",
+      "reused": true,
+      "previous": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "348b30f01c17abcc58e559584a79da783eddedb47bc5704cbd23aa3067cca334"
+    },
+    {
+      "pr": "tqdm/tqdm#1783",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 2,
+        "valid": 10
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 9
+      },
+      "key": "4dd3baa8bf747f42a03d31453f3a37b3fe5774e34db25df06dca97f206be86b9"
+    },
+    {
+      "pr": "tqdm/tqdm#1781",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 6
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 5,
+        "valid": 5
+      },
+      "key": "56e437565ad1ef796525bad26f29afb9e597c35c2674f5abec3d165c9970bb74"
+    },
+    {
+      "pr": "tqdm/tqdm#1778",
+      "reused": true,
+      "previous": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 1
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 1
+      },
+      "key": "08fa78f9622c44be7426a06406230527ebcfce2c96d1ac72e95eddbc01dd9c3c"
+    },
+    {
+      "pr": "tqdm/tqdm#1777",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "17e81ba474f85cd7062b78ab14a6aa9a55ac459a46fed4545f27ce0c51a93127"
+    },
+    {
+      "pr": "pallets/markupsafe#522",
+      "reused": false,
+      "previous": {
+        "lines": 13,
+        "invalid": 0,
+        "valid": 2
+      },
+      "current": {
+        "lines": 13,
+        "invalid": 0,
+        "valid": 1
+      },
+      "key": "fc912b7fb1ae8d28f2c0facd578cab2226f76fdd294dddddef8469855630437c"
+    },
+    {
+      "pr": "pallets/markupsafe#499",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "bc43e90204af9fb2d4f005e3e41e0186120b3248522d4c49d83a56ff80588787"
+    },
+    {
+      "pr": "pallets/markupsafe#497",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "b746effdfb6e7165d4953d091cc511185a2ea0ef930b3fe0dc6dcbae140b3a49"
+    },
+    {
+      "pr": "pallets/markupsafe#496",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 0,
+        "valid": 2
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 0,
+        "valid": 1
+      },
+      "key": "32aca965435c03efa16c0933fb2c4cb6fc32d7cf16e7359d236de7add472b7fa"
+    },
+    {
+      "pr": "pallets/markupsafe#469",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 12
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 0,
+        "valid": 12
+      },
+      "key": "348e6a02e65389de63948460dfee7f334dd961aa0c49167dbd6bff06cacebff0"
+    },
+    {
+      "pr": "pallets/markupsafe#464",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 3,
+        "valid": 9
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 2,
+        "valid": 8
+      },
+      "key": "5ff5f2837a9c78ef8e0fc14748d3174ea439cb3ebe19f781b7f4b536bc4053bf"
+    },
+    {
+      "pr": "pallets/markupsafe#437",
+      "reused": false,
+      "previous": {
+        "lines": 4,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 4,
+        "invalid": 9,
+        "valid": 0
+      },
+      "key": "e16dbc1b78630dd70246891bd1f1be0d294fcf667599d802e163207203e2fd5c"
+    },
+    {
+      "pr": "pallets/markupsafe#435",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "fa98d41eb36f0b28ebe7447c49c393734ecea01cc94c77209d679c1d413dd59e"
+    },
+    {
+      "pr": "pallets/markupsafe#428",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "02118e1ecdc45ea7026f88756fb1b6737817ebffa44b1dbd149a30ff38167812"
+    },
+    {
+      "pr": "pallets/markupsafe#425",
+      "reused": false,
+      "previous": {
+        "lines": 4,
+        "invalid": 2,
+        "valid": 10
+      },
+      "current": {
+        "lines": 4,
+        "invalid": 2,
+        "valid": 4
+      },
+      "key": "0d85a6cc0e974656d5f29f942c6c06524cae3a38fcccc5e5c70f0d746535ffcb"
+    },
+    {
+      "pr": "python-attrs/attrs#1690",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "703cb3935fb0c4ba4154bef58f5fa4283e43e2345787ae945e6e28d52105d4fa"
+    },
+    {
+      "pr": "python-attrs/attrs#1688",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "7b2548d0c78ef2f54981c8e267f3cce7cb20377fe3d34e9aad543ba94dee1a20"
+    },
+    {
+      "pr": "python-attrs/attrs#1687",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 12,
+        "valid": 0
+      },
+      "key": "79fbb35d5e8b1e9ccd005b977635e8a5078f810e4f015fdc5745d7470503d28a"
+    },
+    {
+      "pr": "python-attrs/attrs#1685",
+      "reused": true,
+      "previous": {
+        "lines": 9,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 9,
+        "invalid": 12,
+        "valid": 0
+      },
+      "key": "5bc4e4ae7db5725c7f3ba98f5da6bb5eb8746c11d9c91a2b7afbab7013b2468a"
+    },
+    {
+      "pr": "python-attrs/attrs#1682",
+      "reused": true,
+      "previous": {
+        "lines": 4,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 4,
+        "invalid": 12,
+        "valid": 0
+      },
+      "key": "11c4c64e5618c9b01c46844e256c489c7c97fa6d2ce56463aaf060ca00d9a12e"
+    },
+    {
+      "pr": "python-attrs/attrs#1681",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "d0824bf5419ab492d62a9f45496ff4c53e042685540c03e9201c617295f9dcfe"
+    },
+    {
+      "pr": "python-attrs/attrs#1679",
+      "reused": false,
+      "previous": {
+        "lines": 13,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 13,
+        "invalid": 12,
+        "valid": 0
+      },
+      "key": "6f12b981a71d36455a3d468d83f826af59c77583738299ad8a8af1f27758fb59"
+    },
+    {
+      "pr": "python-attrs/attrs#1678",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "aa77cc0a7bc63773823c79878d25873df704ccb52d3c5309b37a5e610aaa8f0b"
+    },
+    {
+      "pr": "python-attrs/attrs#1646",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "2ad150d750d349a965d426001de2d07b656795495c2c841e2dd517532af72ab5"
+    },
+    {
+      "pr": "python-attrs/attrs#1636",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 10,
+        "valid": 0
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 0
+      },
+      "key": "bf7c084ea33093e703a8e5a91a4c6c678f6434786eb7cef7e7ea5013bf065dc1"
+    },
+    {
+      "pr": "python-hyper/h11#181",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 11,
+        "valid": 3
+      },
+      "key": "ccd54dc78c391431a1b972443b0d5d4c669e4c9b76786a64f83e3947c277e7ff"
+    },
+    {
+      "pr": "python-hyper/h11#172",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 3
+      },
+      "key": "8c0aebce4bc5f1895ea8df489f454c8ac6108be92f6acc7ee6f8ea1f45fa8709"
+    },
+    {
+      "pr": "python-hyper/h11#168",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 5,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 3,
+        "valid": 3
+      },
+      "key": "6cee4fdd42198bfae4d9c8dd2371c0070a4e2fd9f412f9bfc346bc3f2e1696db"
+    },
+    {
+      "pr": "python-hyper/h11#166",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 3
+      },
+      "key": "0bae7dc06db2951e27a59a62a2f7327c091958ed99eb23a92b655beb179e2458"
+    },
+    {
+      "pr": "python-hyper/h11#163",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 3
+      },
+      "key": "81acc38567130c9d20c99a665fc2c2df55d9ff874475418176e793a9225fe184"
+    },
+    {
+      "pr": "python-hyper/h11#162",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 3
+      },
+      "key": "efd752b1578a9671a306a4db732ed9ef5b04be3deb0cd4d329e4acbc3330d31d"
+    },
+    {
+      "pr": "python-hyper/h11#161",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 3
+      },
+      "key": "a2ee354df2c92eff621fe767a0acdaff84b18a59481547788e140ecb88182362"
+    },
+    {
+      "pr": "python-hyper/h11#151",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 7,
+        "valid": 5
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 7,
+        "valid": 8
+      },
+      "key": "51167b0ffb29186fcdc4afe57576c5c3f3f575b4531394012f8bcba637c8d7d0"
+    },
+    {
+      "pr": "python-hyper/h11#145",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 3
+      },
+      "key": "8137110660da6d8d40b0c17afcce2d4250e9868dcad3d09f0dff8438426b91f9"
+    },
+    {
+      "pr": "python-hyper/h11#144",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 3
+      },
+      "key": "a6fe8740177e848da93c7f832407a5ec01b958f2b871fd5ddd6d7ec1b13b5229"
+    },
+    {
+      "pr": "python-semver/python-semver#575",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 1,
+        "valid": 11
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 4,
+        "valid": 8
+      },
+      "key": "1b3c535ff954da38b3e2e4da505f64405b6891619cec2670d2fea07eb0c933e8"
+    },
+    {
+      "pr": "python-semver/python-semver#563",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 5,
+        "valid": 1
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 3,
+        "valid": 0
+      },
+      "key": "95335c5e80985ef458a339a2d74d9f74f1ea0d7a1acf522a015a76ea59c8ab86"
+    },
+    {
+      "pr": "python-semver/python-semver#562",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "8211c3c8364ad9fbaf1a48ee5f8305983a7c4b6f53d4a8df4e8e8e4e0e9ecefc"
+    },
+    {
+      "pr": "python-semver/python-semver#561",
+      "reused": false,
+      "previous": {
+        "lines": 10,
+        "invalid": 0,
+        "valid": 12
+      },
+      "current": {
+        "lines": 10,
+        "invalid": 6,
+        "valid": 6
+      },
+      "key": "ec889c177d6c6b083a1d5e11a6e6dd2195122af1a1a2bf5a03e45d34cc19a484"
+    },
+    {
+      "pr": "python-semver/python-semver#560",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 0,
+        "valid": 12
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 0,
+        "valid": 12
+      },
+      "key": "1bff381e241b3bde9880f0fda0409e35050afe58031a6eb4fc173ff48a3555d5"
+    },
+    {
+      "pr": "python-semver/python-semver#559",
+      "reused": false,
+      "previous": {
+        "lines": 6,
+        "invalid": 0,
+        "valid": 12
+      },
+      "current": {
+        "lines": 6,
+        "invalid": 0,
+        "valid": 12
+      },
+      "key": "04da18ef13317c255d496a0622f27b7ec66dbf37f3dc3724c6f80b3247b4e1a1"
+    },
+    {
+      "pr": "python-semver/python-semver#555",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "54a6a76b274b97f9ac7afd98eb2fb25d17040d7d2ffb045620926649c7f915d5"
+    },
+    {
+      "pr": "python-semver/python-semver#552",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 1,
+        "valid": 11
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 4,
+        "valid": 8
+      },
+      "key": "32843f196407acd764394ec349c7ff014d3dceada4381ad7d4db8a3721fb65a3"
+    },
+    {
+      "pr": "python-semver/python-semver#551",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 4,
+        "valid": 8
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 3,
+        "valid": 9
+      },
+      "key": "1034040eda585d258806bf623b08a7babd3a76ad1cbb4d306217a5c09ded22c0"
+    },
+    {
+      "pr": "python-semver/python-semver#550",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 4,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "1af3790a937e789a26bcbe45b2ba69e13ba4b8a80a01e0c7f34f2b27a6ab6939"
+    },
+    {
+      "pr": "theskumar/python-dotenv#553",
+      "reused": false,
+      "previous": {
+        "lines": 3,
+        "invalid": 9,
+        "valid": 3
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 7,
+        "valid": 5
+      },
+      "key": "2081fce1c00d0e143a412f811dadf364439215c6541ab9fb479a64ec95106b99"
+    },
+    {
+      "pr": "theskumar/python-dotenv#552",
+      "reused": false,
+      "previous": {
+        "lines": 6,
+        "invalid": 8,
+        "valid": 4
+      },
+      "current": {
+        "lines": 6,
+        "invalid": 7,
+        "valid": 5
+      },
+      "key": "2bc81c3fed30cca710264232dede7764f0354e62aa3745790e6755ea59daf0dd"
+    },
+    {
+      "pr": "theskumar/python-dotenv#527",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 1,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "3d14860c4ed0195d0e5647b796e69fa508e96b603fe55193ad6ce2f9a1ae1dbc"
+    },
+    {
+      "pr": "theskumar/python-dotenv#523",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 11,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "513bab67c8c68ed046826db4e0574527731c2789180c9fa4cda0e936717533a9"
+    },
+    {
+      "pr": "theskumar/python-dotenv#497",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 9,
+        "valid": 3
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 7,
+        "valid": 5
+      },
+      "key": "3dc55e2a509872a6780345b6c3564a9bd404610b1e218feff7c098ab75b0809f"
+    },
+    {
+      "pr": "theskumar/python-dotenv#468",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 11,
+        "valid": 1
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 5,
+        "valid": 1
+      },
+      "key": "13861abb07b283a0137d20074a1a4f63b8627b435bdde8259396d3eacc0b1de7"
+    },
+    {
+      "pr": "theskumar/python-dotenv#456",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 9,
+        "valid": 3
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 7,
+        "valid": 5
+      },
+      "key": "e19add2ba5ba11b9d499158780d490cd5b6bc4b84fbd7c61953a48a28334e3a8"
+    },
+    {
+      "pr": "theskumar/python-dotenv#446",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "b83b1586080fa5dfd7707fac206fb990f3c565ff8b013adb0be3233609b34c43"
+    },
+    {
+      "pr": "theskumar/python-dotenv#442",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 6,
+        "valid": 6
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 3,
+        "valid": 4
+      },
+      "key": "b331af8212727e938257f2a50b0cf77c2402707f6c20ba170b847b860d3932b9"
+    },
+    {
+      "pr": "theskumar/python-dotenv#441",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 11,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "13a5a9e0ea43ac93eeee2c5ba33b12085f8105684bea099ea42d78e50f3f187f"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1729",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "88daea6a963a6b0eb8dd7c03a84bce3957abc1c3bb0c7c6bc41fd2aa550c9550"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1728",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "649813c8108e2193a9748a56d45f1bce9561148bb0b5430f250e9c35d526201d"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1726",
+      "reused": true,
+      "previous": {
+        "lines": 2,
+        "invalid": 2,
+        "valid": 10
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 2,
+        "valid": 10
+      },
+      "key": "58b77875e5abf09542183f653fbdcbd8ce8f9fca34a778cde226127b91209fbd"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1721",
+      "reused": false,
+      "previous": {
+        "lines": 3,
+        "invalid": 5,
+        "valid": 5
+      },
+      "current": {
+        "lines": 3,
+        "invalid": 3,
+        "valid": 3
+      },
+      "key": "1fc188fe8c7ed25c6138a48fd05d8f46e139f55ebcbef83387118791afc5dddb"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1720",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 12,
+        "valid": 0
+      },
+      "key": "19610e82254973ebb94cac5cce9c3f2a749cbd2d2158889d552154a3fce09748"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1711",
+      "reused": false,
+      "previous": {
+        "lines": 1,
+        "invalid": 8,
+        "valid": 4
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 6,
+        "valid": 4
+      },
+      "key": "fb0e0ff03e6bb1c78f22c9ff54ab141dd1def57ae527145d50ce3dcd242e751d"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1709",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 5,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 3,
+        "valid": 0
+      },
+      "key": "da1a57f1dc3d670569025f6da51f47ba90baced333f53ba8f48f71b361c55a9c"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1707",
+      "reused": true,
+      "previous": {
+        "lines": 15,
+        "invalid": 0,
+        "valid": 1
+      },
+      "current": {
+        "lines": 15,
+        "invalid": 0,
+        "valid": 1
+      },
+      "key": "72ba9242dd13d657a4651e7656943cfaf76f1cf293e84ec9cef0940aca575886"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1704",
+      "reused": false,
+      "previous": {
+        "lines": 0,
+        "invalid": 5,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "f9a2b163e9d85ac10c2a726b73b51d9f35336903f49cf93465d3c14de421a362"
+    },
+    {
+      "pr": "Python-Markdown/markdown#1703",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 7,
+        "valid": 0
+      },
+      "key": "af03be6a1e2ec4e5e67a878ccfc6076274fb5ebcd85346a8b0912f46044c9c76"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#664",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "105ee6ab8e7c20d3072d11f3129ea2e8024c82f022c1a6c8bb95ed130e99cd8e"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#662",
+      "reused": false,
+      "previous": {
+        "lines": 3,
+        "invalid": 5,
+        "valid": 0
+      },
+      "current": {
+        "lines": 3,
+        "invalid": 3,
+        "valid": 0
+      },
+      "key": "4e8782bc719668de6cbef93b314cc3903bc1b5b5f0cfa60f2c0dcd193b6d31b3"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#653",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "ccb24820484034a319fc059339a5f86aed428c3aa4062d77ab1519ffcaccb7ba"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#647",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "a087251784b2c4e55937baceb9758bcbbbbf88646b8b6b996c0784e0234d796a"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#643",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "1dd4d24cab83d001d8e1b9288df0b68bd44f2b1ec3b703e31049108aec727bc7"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#642",
+      "reused": false,
+      "previous": {
+        "lines": 2,
+        "invalid": 5,
+        "valid": 0
+      },
+      "current": {
+        "lines": 2,
+        "invalid": 3,
+        "valid": 0
+      },
+      "key": "4eb47359da6b9c7a872db0810f4ea7cbf79ac172928c437521e4c12ebf4b9178"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#622",
+      "reused": false,
+      "previous": {
+        "lines": 9,
+        "invalid": 5,
+        "valid": 7
+      },
+      "current": {
+        "lines": 9,
+        "invalid": 5,
+        "valid": 7
+      },
+      "key": "f6d0f8fd8e1ff7e7a8a84b7838c39ebaffc97ce77b7a3fa52fe5dcadaf3e01e4"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#595",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "0f1c552d4bc7c73590373d16a21fc86ca543c23111bda105dac2ae4302c2feef"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#582",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "83f7b252420f8bb9283b26232acf8ef32019436f0817f5230684742ea9968132"
+    },
+    {
+      "pr": "andialbrecht/sqlparse#579",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "ed0403ca8d6db5ec39523f48a1a515315e048581a0832780e2989d35a6a11f9c"
+    },
+    {
+      "pr": "hukkin/tomli#322",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "5bdbf47929b82fb72cece5c162a6eda12d6f1fc94b76d648d0f5acc5be00c7b9"
+    },
+    {
+      "pr": "hukkin/tomli#321",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "76d5d47e26e7eec3170457ac184e6054912fd73b10bf6b485baf50f4bf4d79f9"
+    },
+    {
+      "pr": "hukkin/tomli#318",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "ee01eabefb29d19043264259f84817d697a8b8a54a7f21a5ab9b9de7cae140ee"
+    },
+    {
+      "pr": "hukkin/tomli#299",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "a114017e0a270a7affbb2c1b2f9871c67198e5da732bb8a1a4e188968afa8143"
+    },
+    {
+      "pr": "hukkin/tomli#297",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "9f53ed8e26c952ddfc379dfae90c77e2ab2f3242169e37f098aefe80fe342119"
+    },
+    {
+      "pr": "hukkin/tomli#295",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "439876608a439ebe9b44c5f2402d9a21243eee4f90a42f37205bb84209c6d5d6"
+    },
+    {
+      "pr": "hukkin/tomli#290",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "73726ab713514fce3ba702e049e9be1fe66d14bbbbde6b407e90c9a244e20e1a"
+    },
+    {
+      "pr": "hukkin/tomli#288",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "b3577591367d15897abb08f33129f212d4c0366974d48d49992c3b49fb231bcc"
+    },
+    {
+      "pr": "hukkin/tomli#286",
+      "reused": true,
+      "previous": {
+        "lines": 1,
+        "invalid": 12,
+        "valid": 0
+      },
+      "current": {
+        "lines": 1,
+        "invalid": 12,
+        "valid": 0
+      },
+      "key": "fffc41db709c2615acc4c8a88619e672d194d34dc00c2db7a7ccddbcdbf19adf"
+    },
+    {
+      "pr": "hukkin/tomli#280",
+      "reused": true,
+      "previous": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "current": {
+        "lines": 0,
+        "invalid": 0,
+        "valid": 0
+      },
+      "key": "a147ac45560d491cb345a634da149f1122e28e7774f544ebcccdef538ffda27b"
+    }
+  ]
+}

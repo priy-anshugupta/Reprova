@@ -158,9 +158,13 @@ def screen(
     if explore:
         if folder:
             route_tests = routes.test_sources(repo, base, paths, fixtures=True)
+        entries = set()
         probes, details = routes.discover_routes(
-            original, root, scopes[0], insertions, route_tests, checks
+            original, root, scopes[0], insertions, route_tests, checks, entry_points=entries
         )
+        contextual, helpers = scenarios.contextual(folder, entries)
+        checks.extend(contextual)
+        adapters.update(helpers)
         if probes:
             routes.attach(
                 (original, candidate), fixtures=any("fixtures" in r for r in details.values())

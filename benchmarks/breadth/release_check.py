@@ -11,6 +11,7 @@ from reprova.bootstrap import ensure
 from reprova.domain import canonical, digest
 from reprova.reach import changed_lines
 from reprova.routes import attach, discover_routes, test_sources
+from reprova.scenarios import contextual
 from reprova.scenarios import plan as scenarios
 from reprova.trees import hashes
 
@@ -28,7 +29,13 @@ def stage(item):
     hints = {}
     scope = changed_lines(repo, item["base"], item["head"], item["paths"], hints)
     tests = test_sources(repo, item["base"], item["paths"], fixtures=True)
-    probes, details = discover_routes(original, root, scope[0], hints, tests, initial + extra)
+    entries = set()
+    probes, details = discover_routes(
+        original, root, scope[0], hints, tests, initial + extra, entry_points=entries
+    )
+    other, workers = contextual(package, entries)
+    extra.extend(other)
+    adapters.update(workers)
     if probes:
         attach([adapters], fixtures=any("fixtures" in d for d in details.values()))
     checks = initial + extra + probes

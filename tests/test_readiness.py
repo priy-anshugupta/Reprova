@@ -1,5 +1,7 @@
 import ast
+import json
 import os
+from pathlib import Path
 
 import pytest
 
@@ -60,6 +62,34 @@ def test_scenarios_need_approval():
     assert all(c.id.startswith("req_") and type(c.expected) is bool for c in explicit)
     with pytest.raises(Blocked):
         scenarios.plan("src/packaging", paths, "copy_preserves_state")
+
+
+def test_contextual_operations_are_scoped():
+    for package, (entry, _, values, _) in scenarios.CONTEXT.items():
+        assert scenarios.contextual(package, {"other.call"}) == ([], {})
+        checks, helpers = scenarios.contextual(package, {entry})
+        assert [c.args[0] for c in checks] == values
+        assert all(c.expected is None and c.id.startswith("observe_") for c in checks)
+        compile(helpers["rv_context.py"], "rv_context.py", "exec")
+
+
+def test_readiness_measurements():
+    folder = Path(__file__).resolve().parents[1] / "benchmarks" / "readiness"
+    for name in ("initial", "coverage"):
+        report = json.loads((folder / (name + ".json")).read_bytes())
+        assert len({row["pr"] for row in report["records"]}) == 130
+        for arm, counts in report["totals"].items():
+            rows = [row[arm] for row in report["records"]]
+            assert counts["reached"] == sum(r.get("lines", 0) > 0 for r in rows)
+            for metric in ("valid", "invalid", "lines"):
+                assert counts[metric] == sum(r.get(metric, 0) for r in rows)
+    records = json.loads((folder / "reviewed.json").read_bytes())
+    for r in records:
+        if r["decision"] == "INCOMPLETE_FIX":
+            assert r["trials_per_revision"] == 2 and r["requirement"]["counterexamples"]
+            for key in r["requirement"]["counterexamples"]:
+                finding = next(x for x in r["rows"] if x["id"] == key)
+                assert finding["head"] == "FAIL" and finding["hits"]["head"]
 
 
 FILES = {
