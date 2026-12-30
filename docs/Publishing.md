@@ -29,7 +29,7 @@ git tag -a vVERSION origin/main -m "Reprova VERSION"
 git push origin refs/tags/vVERSION
 ```
 
-The workflow checks that the tagged commit belongs to the history of `main` and that the tag matches the distribution metadata. It runs the [full CI suite](../.github/workflows/test.yml), builds the wheel from the source distribution, checks both files with Twine and tests the installed CLI in Docker.
+The workflow checks that the tagged commit belongs to the history of `main` and that the tag matches the distribution metadata. It runs the [CI suite](../.github/workflows/test.yml), audits the Python lockfile and bundled Node runner, builds the wheel from the source distribution, checks both files with Twine and tests the installed CLI in Docker. High or critical npm findings block the build. Inspect lower-severity findings as part of the release review.
 
 Only the isolated upload job gets an OIDC token. The GitHub `pypi` environment allows matching version tags, with no branch deployments. PyPI trusts `priy-anshugupta/Reprova`, workflow `publish.yml`, environment `pypi`. Keep tag creation restricted to trusted maintainers. No PyPI API key is required.
 

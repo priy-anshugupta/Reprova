@@ -31,10 +31,11 @@ Expect `reprova-cli 1.0.0`. Run the comparisons separately if your shell stops o
 ## Upgrade and rollback
 
 1. Record the current package and Docker image IDs. Retain the original distributions and evidence. Use a separate environment for this build.
-2. Validate each case. Resolve ambiguous Python argument order, JS numeric limits and unsupported Java or Go values. Prefer a supplied framework test for unsupported types.
-3. Reverify important historical decisions with the corrected release. A different worker or generated-test digest requires the original environment for historical replay. Keep both records.
-4. Test a known good fix and a known regression in a disposable project. Compare the selected check IDs, inputs, findings and revision scope before changing any CI pin.
-5. To roll back, restore the previous environment, reviewed workflow revision and images. Leave existing evidence intact. See [release recovery](Publishing.md#recovery) for registry reconciliation.
+2. Refresh the shared JavaScript and TypeScript runner with `reprova setup --language javascript --rebuild`. The updated recipe pins the Node build image, refreshes Vitest and its dependencies, and disables npm install scripts. Rebuild dependent custom images separately. Existing local image tags are reused until you request a rebuild.
+3. Validate each case. Resolve ambiguous Python argument order, JS numeric limits and unsupported Java or Go values. Prefer a supplied framework test for unsupported types.
+4. Reverify important historical decisions with the corrected release. A different worker or generated-test digest requires the original environment for historical replay. Keep both records.
+5. Test a known good fix and a known regression in a disposable project. Compare the selected check IDs, inputs, findings and revision scope before changing any CI pin.
+6. To roll back, restore the previous environment, reviewed workflow revision and images. Leave existing evidence intact. See [release recovery](Publishing.md#recovery) for registry reconciliation.
 
 ## Qualification boundaries
 

@@ -51,6 +51,8 @@ jobs:
           python3 -m pip install --user uv==0.13.6
           export PATH="$HOME/.local/bin:$PATH"
           uv lock --check
+          uv audit --locked
+          (cd runner/node && npm audit --ignore-scripts --audit-level=high)
           uv build
           python3 -I scripts/check_distributions.py dist
           test -f "dist/reprova_cli-$VERSION-py3-none-any.whl"
