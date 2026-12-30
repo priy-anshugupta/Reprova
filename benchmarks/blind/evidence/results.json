@@ -1,0 +1,1143 @@
+{
+  "summary": {
+    "all": {
+      "total": 66,
+      "comparable": 66,
+      "incomplete": 22,
+      "transitions": 0,
+      "counts": {
+        "STABLE": 1210,
+        "PERSISTENT_MISMATCH": 22,
+        "INCONCLUSIVE": 88
+      },
+      "rule": 0,
+      "agent": 0,
+      "rule_only": 0,
+      "agent_only": 0,
+      "ties": 66,
+      "rule_invalid": 11,
+      "agent_invalid": 7,
+      "fallbacks": 0,
+      "seconds": 494.272,
+      "tokens": 14396
+    },
+    "fix_titles": {
+      "total": 28,
+      "comparable": 28,
+      "incomplete": 6,
+      "transitions": 0,
+      "counts": {
+        "STABLE": 528,
+        "PERSISTENT_MISMATCH": 8,
+        "INCONCLUSIVE": 24
+      },
+      "rule": 0,
+      "agent": 0,
+      "rule_only": 0,
+      "agent_only": 0,
+      "ties": 28,
+      "rule_invalid": 1,
+      "agent_invalid": 4,
+      "fallbacks": 0,
+      "seconds": 209.623,
+      "tokens": 6135
+    },
+    "projects": {
+      "Python-Markdown/markdown": {
+        "total": 22,
+        "comparable": 22,
+        "incomplete": 22,
+        "transitions": 0,
+        "counts": {
+          "STABLE": 352,
+          "INCONCLUSIVE": 88
+        },
+        "rule": 0,
+        "agent": 0,
+        "rule_only": 0,
+        "agent_only": 0,
+        "ties": 22,
+        "rule_invalid": 11,
+        "agent_invalid": 7,
+        "fallbacks": 0,
+        "seconds": 162.636,
+        "tokens": 4706
+      },
+      "andialbrecht/sqlparse": {
+        "total": 22,
+        "comparable": 22,
+        "incomplete": 0,
+        "transitions": 0,
+        "counts": {
+          "STABLE": 418,
+          "PERSISTENT_MISMATCH": 22
+        },
+        "rule": 0,
+        "agent": 0,
+        "rule_only": 0,
+        "agent_only": 0,
+        "ties": 22,
+        "rule_invalid": 0,
+        "agent_invalid": 0,
+        "fallbacks": 0,
+        "seconds": 170.512,
+        "tokens": 4941
+      },
+      "theskumar/python-dotenv": {
+        "total": 22,
+        "comparable": 22,
+        "incomplete": 0,
+        "transitions": 0,
+        "counts": {
+          "STABLE": 440
+        },
+        "rule": 0,
+        "agent": 0,
+        "rule_only": 0,
+        "agent_only": 0,
+        "ties": 22,
+        "rule_invalid": 0,
+        "agent_invalid": 0,
+        "fallbacks": 0,
+        "seconds": 161.124,
+        "tokens": 4749
+      }
+    }
+  },
+  "rows": [
+    {
+      "pr": "andialbrecht/sqlparse#937",
+      "fix_title": false,
+      "model_seconds": 16.375,
+      "fallback": false,
+      "tokens": 233,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#868",
+      "fix_title": false,
+      "model_seconds": 7.625,
+      "fallback": false,
+      "tokens": 227,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#867",
+      "fix_title": true,
+      "model_seconds": 7.359,
+      "fallback": false,
+      "tokens": 227,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#865",
+      "fix_title": true,
+      "model_seconds": 7.172,
+      "fallback": false,
+      "tokens": 229,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#860",
+      "fix_title": false,
+      "model_seconds": 7.265,
+      "fallback": false,
+      "tokens": 225,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#854",
+      "fix_title": false,
+      "model_seconds": 7.156,
+      "fallback": false,
+      "tokens": 226,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#848",
+      "fix_title": false,
+      "model_seconds": 7.078,
+      "fallback": false,
+      "tokens": 222,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#820",
+      "fix_title": false,
+      "model_seconds": 8.141,
+      "fallback": false,
+      "tokens": 225,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#818",
+      "fix_title": false,
+      "model_seconds": 6.937,
+      "fallback": false,
+      "tokens": 219,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#817",
+      "fix_title": false,
+      "model_seconds": 6.797,
+      "fallback": false,
+      "tokens": 219,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#808",
+      "fix_title": true,
+      "model_seconds": 7.297,
+      "fallback": false,
+      "tokens": 227,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#803",
+      "fix_title": true,
+      "model_seconds": 7.453,
+      "fallback": false,
+      "tokens": 228,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#799",
+      "fix_title": true,
+      "model_seconds": 6.859,
+      "fallback": false,
+      "tokens": 225,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#796",
+      "fix_title": false,
+      "model_seconds": 6.828,
+      "fallback": false,
+      "tokens": 221,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#792",
+      "fix_title": true,
+      "model_seconds": 8.25,
+      "fallback": false,
+      "tokens": 230,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#768",
+      "fix_title": true,
+      "model_seconds": 8.594,
+      "fallback": false,
+      "tokens": 231,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#766",
+      "fix_title": false,
+      "model_seconds": 7.219,
+      "fallback": false,
+      "tokens": 221,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#764",
+      "fix_title": false,
+      "model_seconds": 6.953,
+      "fallback": false,
+      "tokens": 221,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#749",
+      "fix_title": false,
+      "model_seconds": 7.312,
+      "fallback": false,
+      "tokens": 221,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#746",
+      "fix_title": true,
+      "model_seconds": 7.093,
+      "fallback": false,
+      "tokens": 227,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#699",
+      "fix_title": false,
+      "model_seconds": 7.359,
+      "fallback": false,
+      "tokens": 221,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "andialbrecht/sqlparse#693",
+      "fix_title": false,
+      "model_seconds": 7.39,
+      "fallback": false,
+      "tokens": 216,
+      "counts": {
+        "STABLE": 19,
+        "PERSISTENT_MISMATCH": 1
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1769",
+      "fix_title": false,
+      "model_seconds": 7.25,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1768",
+      "fix_title": true,
+      "model_seconds": 6.766,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 1
+    },
+    {
+      "pr": "Python-Markdown/markdown#1767",
+      "fix_title": false,
+      "model_seconds": 7.765,
+      "fallback": false,
+      "tokens": 209,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1766",
+      "fix_title": true,
+      "model_seconds": 6.875,
+      "fallback": false,
+      "tokens": 215,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1765",
+      "fix_title": false,
+      "model_seconds": 7.218,
+      "fallback": false,
+      "tokens": 213,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1764",
+      "fix_title": true,
+      "model_seconds": 6.859,
+      "fallback": false,
+      "tokens": 215,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 1
+    },
+    {
+      "pr": "Python-Markdown/markdown#1763",
+      "fix_title": false,
+      "model_seconds": 6.984,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 2,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1761",
+      "fix_title": false,
+      "model_seconds": 7.281,
+      "fallback": false,
+      "tokens": 215,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1758",
+      "fix_title": false,
+      "model_seconds": 7.719,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1757",
+      "fix_title": false,
+      "model_seconds": 7.625,
+      "fallback": false,
+      "tokens": 216,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1754",
+      "fix_title": false,
+      "model_seconds": 8.015,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1748",
+      "fix_title": false,
+      "model_seconds": 7.281,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1747",
+      "fix_title": false,
+      "model_seconds": 6.859,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 2
+    },
+    {
+      "pr": "Python-Markdown/markdown#1744",
+      "fix_title": false,
+      "model_seconds": 6.531,
+      "fallback": false,
+      "tokens": 218,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1743",
+      "fix_title": false,
+      "model_seconds": 8.703,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 1
+    },
+    {
+      "pr": "Python-Markdown/markdown#1742",
+      "fix_title": true,
+      "model_seconds": 8.531,
+      "fallback": false,
+      "tokens": 215,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 1
+    },
+    {
+      "pr": "Python-Markdown/markdown#1737",
+      "fix_title": false,
+      "model_seconds": 7.234,
+      "fallback": false,
+      "tokens": 216,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1736",
+      "fix_title": true,
+      "model_seconds": 7.625,
+      "fallback": false,
+      "tokens": 213,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 1
+    },
+    {
+      "pr": "Python-Markdown/markdown#1735",
+      "fix_title": true,
+      "model_seconds": 9.109,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1734",
+      "fix_title": false,
+      "model_seconds": 6.921,
+      "fallback": false,
+      "tokens": 213,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1733",
+      "fix_title": false,
+      "model_seconds": 7.0,
+      "fallback": false,
+      "tokens": 216,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "Python-Markdown/markdown#1732",
+      "fix_title": false,
+      "model_seconds": 6.485,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 16,
+        "INCONCLUSIVE": 4
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 1,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#805",
+      "fix_title": false,
+      "model_seconds": 6.766,
+      "fallback": false,
+      "tokens": 213,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#742",
+      "fix_title": false,
+      "model_seconds": 8.343,
+      "fallback": false,
+      "tokens": 217,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#714",
+      "fix_title": true,
+      "model_seconds": 8.984,
+      "fallback": false,
+      "tokens": 217,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#711",
+      "fix_title": true,
+      "model_seconds": 9.218,
+      "fallback": false,
+      "tokens": 219,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#700",
+      "fix_title": true,
+      "model_seconds": 7.344,
+      "fallback": false,
+      "tokens": 216,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#698",
+      "fix_title": true,
+      "model_seconds": 9.359,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#686",
+      "fix_title": true,
+      "model_seconds": 8.047,
+      "fallback": false,
+      "tokens": 218,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#680",
+      "fix_title": true,
+      "model_seconds": 6.829,
+      "fallback": false,
+      "tokens": 217,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#669",
+      "fix_title": false,
+      "model_seconds": 8.39,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#640",
+      "fix_title": true,
+      "model_seconds": 7.453,
+      "fallback": false,
+      "tokens": 216,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#638",
+      "fix_title": true,
+      "model_seconds": 7.937,
+      "fallback": false,
+      "tokens": 211,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#621",
+      "fix_title": true,
+      "model_seconds": 6.063,
+      "fallback": false,
+      "tokens": 213,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#615",
+      "fix_title": true,
+      "model_seconds": 6.766,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#614",
+      "fix_title": false,
+      "model_seconds": 7.109,
+      "fallback": false,
+      "tokens": 229,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#607",
+      "fix_title": false,
+      "model_seconds": 8.641,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#606",
+      "fix_title": true,
+      "model_seconds": 6.64,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#586",
+      "fix_title": false,
+      "model_seconds": 5.907,
+      "fallback": false,
+      "tokens": 213,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#569",
+      "fix_title": true,
+      "model_seconds": 6.11,
+      "fallback": false,
+      "tokens": 227,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#568",
+      "fix_title": false,
+      "model_seconds": 6.016,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#567",
+      "fix_title": false,
+      "model_seconds": 6.171,
+      "fallback": false,
+      "tokens": 212,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#566",
+      "fix_title": true,
+      "model_seconds": 6.0,
+      "fallback": false,
+      "tokens": 214,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    },
+    {
+      "pr": "theskumar/python-dotenv#563",
+      "fix_title": true,
+      "model_seconds": 7.031,
+      "fallback": false,
+      "tokens": 219,
+      "counts": {
+        "STABLE": 20
+      },
+      "changes": [],
+      "rule_hit": false,
+      "agent_hit": false,
+      "rule_invalid": 0,
+      "agent_invalid": 0
+    }
+  ]
+}

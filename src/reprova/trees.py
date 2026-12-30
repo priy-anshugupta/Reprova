@@ -27,7 +27,8 @@ def git(where: Path, *args, data=None):
         cwd=where,
         capture_output=True,
         env=env,
-        timeout=45,
+        # A first checkout of an unrelated public PR can require full history.
+        timeout=240 if args and args[0] == "fetch" else 45,
     )
     if proc.returncode:
         raise Blocked("Git: " + proc.stderr.decode(errors="replace")[:600].strip())

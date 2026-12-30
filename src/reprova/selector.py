@@ -43,6 +43,13 @@ def select(title, checks, model=None):
     start = time.monotonic()
     try:
         with httpx.Client(trust_env=False, timeout=90) as client:
+            models = (
+                client.get("http://127.0.0.1:11434/api/tags").raise_for_status().json()["models"]
+            )
+            if "cloud" in model.lower() or not any(
+                item.get("name") == model and not item.get("remote_host") for item in models
+            ):
+                raise ValueError("Use an installed local model")
             reply = (
                 client.post("http://127.0.0.1:11434/api/generate", json=payload)
                 .raise_for_status()

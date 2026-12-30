@@ -204,8 +204,20 @@ def verify(
     patch: Annotated[Path | None, typer.Option(exists=True, dir_okay=False)] = None,
     head: Annotated[str | None, typer.Option(help="Full local candidate commit SHA.")] = None,
     pr: Annotated[
-        str | None, typer.Option(help="Check GitHub owner/repo#number against --head.")
+        str | None, typer.Option(help="Open public PR number, owner/repo#number or URL.")
     ] = None,
+    base: Annotated[
+        str | None, typer.Option(help="Automatic comparison target for local commits.")
+    ] = None,
+    shortlist: Annotated[
+        bool, typer.Option(help="Screen just two probes (advisory only).")
+    ] = False,
+    model: Annotated[
+        str | None, typer.Option(help="Local Ollama selector for --shortlist.")
+    ] = None,
+    author_examples: Annotated[
+        bool, typer.Option(help="Separately compare supported examples from changed tests.")
+    ] = False,
     case: CasePath | None = None,
     run_id: Annotated[str | None, typer.Argument()] = None,
     repo: Repo | None = None,
@@ -213,9 +225,61 @@ def verify(
     trusted_local: Local = False,
     as_json: Json = False,
 ):
-    """Compare tracked edits against HEAD, or provide a patch or pinned commit."""
+    """Verify a PR, compare commits, or check tracked edits against HEAD."""
     from . import review as mixed
 
+    if base and (pr or case or patch or run_id):
+        raise ValueError("Use --base with an optional --head only.")
+    if model and not shortlist:
+        raise ValueError("Use --model with --shortlist. Default screening runs every check.")
+    if (
+        (base or pr)
+        and not (case or run_id or patch)
+        and not (pr and head and (repo or Path(".")).joinpath("reprova.json").is_file())
+    ):
+        from .automatic import verify as automatic_verify
+
+        if trusted_local or preservation_only:
+            raise Blocked(
+                "Automatic checks require Docker. Use an explicit case for preservation-only."
+            )
+        result = automatic_verify(
+            repo or Path("."), pr, base, head, model, shortlist, author_examples
+        )
+        if result.get("mode") != "advisory":
+            show(result, as_json)
+            return
+        if as_json:
+            print(json.dumps(result))
+        else:
+            console.print(f"Advisory screen · {len(result['rows'])} checks · {result['profile']}")
+            console.print(f"{result['base'][:12]} → {result['head'][:12]}")
+            if (result.get("selection") or {}).get("fallback"):
+                console.print("Local model unavailable. Used the rule-based pair.")
+            for row in result["rows"]:
+                if row["finding"] != "STABLE":
+                    console.print(
+                        row["finding"], row["call"], repr(row["args"]), repr(row["kwargs"])
+                    )
+                    if "after" in row:
+                        console.print("  before", repr(row["before"]), "after", repr(row["after"]))
+                    if "errors" in row:
+                        console.print("  errors", row["errors"])
+            if result["excluded_paths"]:
+                console.print(
+                    f"{len(result['excluded_paths'])} changed paths outside the snapshot. See --json."
+                )
+            console.print(result["decision"], result["limitation"])
+            if author_examples:
+                evidence = result.get("author_examples", [])
+                console.print("Separate author examples", len(evidence), "· excluded from verdict")
+                for item in evidence:
+                    console.print(item["source"], item["base"], "→", item["head"])
+                if "author_error" in result:
+                    console.print("Author examples inconclusive", result["author_error"])
+        raise typer.Exit(result["exit_code"])
+    if shortlist or author_examples:
+        raise ValueError("Use --shortlist or --author-examples with automatic --pr or --base.")
     if not case and not run_id:
         case = case_path(repo or Path("."))
         if not (patch or head or pr or preservation_only or trusted_local):

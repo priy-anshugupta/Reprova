@@ -1,5 +1,7 @@
 # Reprova release readiness
 
+**30 December 2026** — The [blind cohort](../benchmarks/blind/README.md) exposed a coverage gap in fixed probe sets. The [automatic screen](Automatic-review.md) remains advisory. The revised workflow includes its Docker tests locally. The previously linked hosted runs predate this work. No new branch push, external invitation or release was made during this evaluation.
+
 **Decision on 29 December 2026 — validate on a separate branch.** The CLI and Python API can be tested from an installed wheel. PyPI publication remains on hold. The main branch and release tags are unchanged.
 
 The [historical CI evaluation](../benchmarks/natural/README.md) uses two additional upstream pull requests. Earlier revisions passed the recorded PR workflows but failed a related example. Later revisions passed the identical checks. The [outside test](Independent-test.md) is ready for volunteers. No outside responses have been collected.

@@ -1,0 +1,178 @@
+{
+  "excluded": {
+    "dotenv": [
+      [
+        744,
+        "no package Python change"
+      ],
+      [
+        743,
+        "no package Python change"
+      ],
+      [
+        709,
+        "no package Python change"
+      ],
+      [
+        658,
+        "no package Python change"
+      ],
+      [
+        653,
+        "no package Python change"
+      ],
+      [
+        652,
+        "no package Python change"
+      ],
+      [
+        651,
+        "no package Python change"
+      ],
+      [
+        650,
+        "no package Python change"
+      ],
+      [
+        648,
+        "no package Python change"
+      ],
+      [
+        636,
+        "no package Python change"
+      ],
+      [
+        612,
+        "no package Python change"
+      ],
+      [
+        610,
+        "no package Python change"
+      ],
+      [
+        609,
+        "no package Python change"
+      ],
+      [
+        608,
+        "no package Python change"
+      ],
+      [
+        605,
+        "no package Python change"
+      ],
+      [
+        604,
+        "no package Python change"
+      ],
+      [
+        603,
+        "no package Python change"
+      ],
+      [
+        602,
+        "no package Python change"
+      ],
+      [
+        597,
+        "no package Python change"
+      ],
+      [
+        593,
+        "no package Python change"
+      ],
+      [
+        590,
+        "no package Python change"
+      ],
+      [
+        588,
+        "no package Python change"
+      ],
+      [
+        583,
+        "no package Python change"
+      ],
+      [
+        579,
+        "no package Python change"
+      ],
+      [
+        577,
+        "no package Python change"
+      ],
+      [
+        575,
+        "no package Python change"
+      ]
+    ],
+    "markdown": [
+      [
+        1759,
+        "no package Python change"
+      ],
+      [
+        1738,
+        "no package Python change"
+      ]
+    ],
+    "sqlparse": [
+      [
+        946,
+        "no package Python change"
+      ],
+      [
+        815,
+        "no package Python change"
+      ],
+      [
+        788,
+        "no package Python change"
+      ],
+      [
+        770,
+        "no package Python change"
+      ],
+      [
+        769,
+        "no package Python change"
+      ],
+      [
+        754,
+        "no package Python change"
+      ],
+      [
+        735,
+        "no package Python change"
+      ],
+      [
+        697,
+        "no package Python change"
+      ]
+    ]
+  },
+  "markdown_preflight": {
+    "1769": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1768": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1767": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1766": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1765": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1764": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1763": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1761": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1758": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1757": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1754": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1748": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1747": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1744": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1743": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1742": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1737": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1736": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1735": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1734": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1733": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets",
+    "1732": "1 validation error for Case\n  Value error, Tests and runtime configuration cannot be patch targets"
+  }
+}

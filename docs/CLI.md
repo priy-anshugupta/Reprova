@@ -2,6 +2,8 @@
 
 Start with the [quickstart](../README.md#quickstart). Run all commands from the repository root.
 
+To check a PR before writing a case, run `reprova verify --pr 123`. See [automatic review](Automatic-review.md) for supported Python layouts, interpretation, exit codes and the optional two-check selector.
+
 For the optional investigation agent, mixed commits, challenge rules, patch comparison and standalone tests, use the [review guide](Review.md).
 
 ## Start in your own project

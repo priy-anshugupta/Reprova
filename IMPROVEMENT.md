@@ -4,6 +4,10 @@
 
 ## Implementation status
 
+**30 December · [66-PR blind comparison](benchmarks/blind/README.md)** — No independent probe changed from pass to fail or fail to pass. The single local AI selector added 494 seconds and demonstrated no advantage over the rule. Leave selection optional. The follow-up extracted 27 author examples across seven PRs, including 19 that failed before and passed after. These are separate from independent verification.
+
+**[Zero-configuration PR screening](docs/Automatic-review.md)** — Run `reprova verify --pr 123`. Favor the tracked target contract. Otherwise report observed changes and insufficient evidence without approving the patch. The next priority is independent input generation grounded in issue examples and measured changed-line coverage. Do not enable automatic merge approval from the advisory result.
+
 **Validation branch** — [Hosted checks and release fixtures](docs/Readiness.md#hosted-checks-and-local-walkthrough) passed. The [568-file snapshot comparison](docs/Readiness.md#snapshot-measurement) recorded identical file contents with three Git calls instead of 1,136. In a separate [23-file review](benchmarks/natural/README.md#time-for-repeated-trials), three concurrent Docker trials reduced mean elapsed time by 29% on the test machine. Parallel trials are opt-in with `REPROVA_JOBS=3`.
 
 **Field validation update** — [Two retrospective PR comparisons](benchmarks/natural/README.md) reproduced gaps in real earlier revisions with successful CI. Local Docker trials can now run concurrently within each revision. `init --auto` and `challenge --auto` propose extra cases for human review. The distribution name is `reprova-cli` under the [MIT license](LICENSE). The [outside tester exercise](docs/Independent-test.md) is available. Human usability and blind discovery remain unmeasured.

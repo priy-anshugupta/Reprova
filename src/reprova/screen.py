@@ -1,5 +1,6 @@
 """Advisory comparison with immutable inputs. Never issues a verified verdict."""
 
+from .adapters import ADAPTERS
 from .batteries import DOTENV, battery
 from .domain import Blocked, Case, canonical, compile_checks, digest, safe
 from .runner import trial
@@ -14,8 +15,14 @@ def inventory(repo, revision, folder="."):
     return paths
 
 
+def production_path(path):
+    return not ADAPTERS["python"].is_test(path) and not any(
+        p in {"test", "tests", "__tests__", "conftest.py"} for p in path.lower().split("/")
+    )
+
+
 def package_tree(repo, revision, folder):
-    names = inventory(repo, revision, folder)
+    names = [p for p in inventory(repo, revision, folder) if production_path(p)]
     if not names:
         raise Blocked("Python package missing at this revision.")
     files = read_files(repo, revision, names)

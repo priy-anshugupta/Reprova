@@ -19,7 +19,12 @@ def one(item, backend):
     repo = ROOT / item["package"].split("/")[-1]
     result_path = ROOT / (digest(canonical([item, backend])) + ".result")
     if result_path.exists():
-        return json.loads(result_path.read_bytes())
+        saved = json.loads(result_path.read_bytes())
+        if "Tests and runtime configuration cannot be patch targets" not in saved.get("error", ""):
+            return saved
+        first = result_path.with_suffix(".preflight")
+        if not first.exists():
+            first.write_bytes(result_path.read_bytes())
     result = {}
     try:
 

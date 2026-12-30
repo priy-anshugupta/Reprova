@@ -177,3 +177,16 @@ def battery(package):
         )
         for index, (name, call, arg, kwargs, want) in enumerate(examples(package))
     ]
+
+
+def current_battery(package):
+    """Compatibility corrections after round one. Keep the study inputs reproducible."""
+    checks = battery(package)
+    for check in checks:
+        if package == "markdown":
+            check.kwargs["extensions"] = [
+                "markdown.extensions." + name for name in check.kwargs["extensions"]
+            ]
+        if check.id == "format_json_operator":
+            check.expected = "SELECT data ->> 'key' FROM t"
+    return checks

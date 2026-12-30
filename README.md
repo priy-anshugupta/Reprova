@@ -2,6 +2,8 @@
 
 **Reproduce a bug, compare a patch, and see exactly which behaviors changed.**
 
+In a Python checkout, try `reprova verify --pr 123` with an open GitHub PR number. Without a tracked case, Reprova performs an [advisory screen](docs/Automatic-review.md) and flags behavior changes. It needs an approved specification to verify a fix. Use `reprova verify --base main --head HEAD` to compare local commits.
+
 [![Checks](https://github.com/priy-anshugupta/Reprova/actions/workflows/test.yml/badge.svg)](https://github.com/priy-anshugupta/Reprova/actions/workflows/test.yml)
 [![Python 3.12](https://img.shields.io/badge/coordinator-Python%203.12-3776AB)](pyproject.toml)
 [![Local preview](https://img.shields.io/badge/status-local%20preview-08786c)](docs/Validation.md)
