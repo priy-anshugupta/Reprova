@@ -1,0 +1,6 @@
+--- a/signup.py
++++ b/signup.py
+@@ -1,2 +1,2 @@
+ def signup(age):
+-    return "allowed" if age >= 16 else "blocked"
++    return "allowed" if age >= 17 else "blocked"

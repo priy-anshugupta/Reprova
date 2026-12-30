@@ -9,35 +9,41 @@ Reprova is a command-line tool that checks whether a patch fixes a reported bug,
 
 [Quickstart](#quickstart) · [Verification](#verify-a-fix) · [Supported languages](#supported-languages) · [Benchmarks](#benchmarks) · [CLI reference](docs/CLI.md)
 
-## See a partial fix
+## One passing test can miss a bug
 
-Both patches pass the reported case. Only the second adds the fee for a different amount. Watch the `companion` row change from `PARTIAL_FIX` to a pass.
+An app requires users to be **18 or older**. Someone reports that a 16-year-old signed up.
+
+A developer changes `age >= 16` to `age >= 17`. The test for age 16 now passes. Reprova also tests age 17 and finds that **a 17-year-old can still register**.
+
+Changing the rule to `age >= 18` blocks both underage signups and lets an 18-year-old in.
 
 <picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/partial.png">
-  <img src="docs/images/verify.gif" alt="Two Reprova runs. The partial patch returns 6 instead of 9. The corrected patch passes all three checks." width="100%">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/signup-summary.png">
+  <img src="docs/images/signup.gif" alt="The first fix blocks age 16 but allows age 17. The second blocks both and still allows age 18." width="100%">
 </picture>
 
 <details>
-<summary>View both terminal captures and reproduce the comparison</summary>
+<summary>See the CLI output and try both fixes</summary>
 
-From a [source checkout](docs/examples/keyword/) with the CLI installed and Docker running, run these commands from the repository root. The first verification deliberately exits with code 1.
+The [original function](docs/examples/signup/signup.py) allows anyone aged 16 or older. The [case file](docs/examples/signup/case.json) defines the expected results for ages 16, 17 and 18. Reprova runs those same three checks against the original code and each patch.
+
+With [Reprova installed](#quickstart) and Docker running, run these commands from the root of a Reprova checkout.
 
 ```sh
-cd docs/examples/keyword
+cd docs/examples/signup
 reprova verify --case case.json --patch partial.diff
 reprova verify --case case.json --patch correct.diff
 ```
 
-**[Partial patch](docs/examples/keyword/partial.diff)** · The patch handles only the reported amount. The companion check still fails.
+**[First fix](docs/examples/signup/partial.diff) · `age >= 17`** — The row `block_age_17` fails. Reprova reports `PARTIAL_FIX` and exits with code 1.
 
-![Partial patch with CHANGES_REQUIRED and expected 9, got 6](docs/images/partial.png)
+![First fix allows a 17-year-old to register, so Reprova requests changes](docs/images/signup-partial.png)
 
-**[Corrected patch](docs/examples/keyword/correct.diff)** · The same three checks pass on the candidate.
+**[Second fix](docs/examples/signup/correct.diff) · `age >= 18`** — All three rows pass. Reprova reports `VERIFIED_FOR_SCOPE` and exits with code 0.
 
-![Corrected patch with VERIFIED_FOR_SCOPE](docs/images/correct.png)
+![Corrected fix passes the checks at ages 16, 17 and 18](docs/images/signup-correct.png)
 
-Captured with Reprova CLI 0.1.0a1 in Docker. The terminal replay adds color, shortens waits and omits local report paths.
+The animation summarizes two Docker runs with Reprova CLI 0.1.0a1. The terminal captures highlight age 17 and omit local report paths.
 
 </details>
 

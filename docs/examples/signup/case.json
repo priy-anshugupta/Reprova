@@ -1,0 +1,34 @@
+{
+  "id": "signup",
+  "issue": "Only users aged 18 or older can sign up. A 16-year-old was able to register.",
+  "repo_path": ".",
+  "files": ["signup.py"],
+  "source": ["signup.py"],
+  "checks": [
+    {
+      "id": "block_age_16",
+      "role": "primary",
+      "rule": "Block signup at age 16",
+      "call": "signup.signup",
+      "args": [16],
+      "observed": "allowed",
+      "expected": "blocked"
+    },
+    {
+      "id": "block_age_17",
+      "role": "companion",
+      "rule": "Signup at age 17",
+      "call": "signup.signup",
+      "args": [17],
+      "expected": "blocked"
+    },
+    {
+      "id": "allow_age_18",
+      "role": "control",
+      "rule": "Allow signup at age 18",
+      "call": "signup.signup",
+      "args": [18],
+      "expected": "allowed"
+    }
+  ]
+}
