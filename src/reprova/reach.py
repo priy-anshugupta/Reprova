@@ -8,7 +8,7 @@ from .trees import git
 HUNK = re.compile(rb"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 
 
-def changed_lines(repo, base, head, paths):
+def changed_lines(repo, base, head, paths, insertions=None):
     """Match Git's zero-context hunk coordinates, including additions and deletions."""
     raw = git(
         repo,
@@ -25,10 +25,10 @@ def changed_lines(repo, base, head, paths):
         head,
         "--",
     )
-    return coordinates(raw, paths)
+    return coordinates(raw, paths, insertions)
 
 
-def coordinates(raw, paths):
+def coordinates(raw, paths, insertions=None):
     scope = {p.encode("utf8"): p for p in paths}
     targets = ({}, {})
     names = [None, None]
@@ -54,6 +54,9 @@ def coordinates(raw, paths):
                     raise Blocked("Too many changed lines for an automatic screen")
                 if length:
                     targets[i].setdefault(name, []).extend(range(start, start + length))
+                elif i == 0 and insertions is not None and start:
+                    # The preceding base line can locate a function. It never counts as a hit.
+                    insertions.setdefault(name, []).append(start)
     return targets
 
 

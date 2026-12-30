@@ -68,13 +68,16 @@ def location(project):
     return ROOT / project.replace("/", "-")
 
 
-def draw(project):
+def draw(project, *, exclude=(), limit=10, cache_name="selection.json"):
     folder = location(project)
     folder.mkdir(exist_ok=True, parents=True)
-    final = folder / "selection.json"
+    final = folder / cache_name
     if final.exists():
         return json.loads(final.read_bytes())
     ids, heads = prior()
+    for item in exclude:
+        ids.add((item["project"], item["number"]))
+        heads.add(item["head"])
     pkg = PROJECTS[project]
     owner, name = project.split("/")
     url = f"https://github.com/{project}.git"
@@ -169,10 +172,10 @@ def draw(project):
                 continue
             heads.add(row["head"])
             rows.append(dict(project=project, package=pkg, base=base, **row))
-            if len(rows) == 10:
+            if len(rows) == limit:
                 break
         cursor = data["pageInfo"]["endCursor"]
-        if len(rows) == 10 or not data["pageInfo"]["hasNextPage"]:
+        if len(rows) == limit or not data["pageInfo"]["hasNextPage"]:
             break
     print(project, len(rows), flush=True)
     final.write_bytes(canonical(rows))

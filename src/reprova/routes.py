@@ -1,0 +1,323 @@
+"""Find runnable public entry points without importing the repository or trusting test code."""
+
+import ast
+import itertools
+from collections import defaultdict
+from pathlib import Path
+
+from .call_graph import Graph, dotted, imports
+from .discover import boundaries, is_test, literal, neighbors, parse
+from .domain import Blocked, Check, canonical, digest, safe
+from .trees import git, read_files
+
+ADAPTER = "rv_discovered.py"
+EMPTY = ([], {})
+BAD = (ValueError, TypeError, OverflowError, RecursionError, SyntaxError)
+
+
+def test_sources(repo, base, paths):
+    """Read a bounded sample of base test blobs. A large file cannot crowd out the others."""
+    raw = git(repo, "ls-tree", "-rlz", base, "--", ".")
+    stems = {Path(p).stem for p in paths}
+    candidates = []
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        meta, _, name = record.partition(b"\t")
+        if not name.endswith(b".py") or not meta.startswith((b"100644 blob ", b"100755 blob ")):
+            continue
+        try:
+            path = safe(name.decode())
+        except ValueError:
+            continue
+        if is_test(path):
+            size = int(meta.split()[-1])
+            if size <= 250000:
+                stem = Path(path).stem.removeprefix("test_").removesuffix("_test")
+                candidates.append((stem not in stems, path, size))
+    names = []
+    left = 4000000
+    for _, path, size in sorted(candidates):
+        if size <= left:
+            names.append(path)
+            left -= size
+        if len(names) == 80:
+            break
+    return read_files(repo, base, names, tree_limit=4000000) if names else {}
+
+
+def arguments(call, values):
+    def value(node):
+        if isinstance(node, ast.Name) and node.id in values:
+            return values[node.id]
+        return literal(node)
+
+    if len(call.args) + len(call.keywords) > 10 or any(not k.arg for k in call.keywords):
+        raise ValueError("Unbounded arguments")
+    return [value(n) for n in call.args], {k.arg: value(k.value) for k in call.keywords}
+
+
+def parameters(fn):
+    for deco in fn.decorator_list:
+        if (
+            isinstance(deco, ast.Call)
+            and dotted(deco.func).endswith(".parametrize")
+            and len(deco.args) >= 2
+        ):
+            try:
+                keys = literal(deco.args[0])
+                if isinstance(keys, str):
+                    keys = [k.strip() for k in keys.split(",")]
+                if not isinstance(keys, list) or not all(isinstance(k, str) for k in keys):
+                    continue
+                for row in (
+                    deco.args[1].elts[:8] if isinstance(deco.args[1], (ast.List, ast.Tuple)) else []
+                ):
+                    nodes = (
+                        row.elts
+                        if len(keys) > 1 and isinstance(row, (ast.Tuple, ast.List))
+                        else [row]
+                    )
+                    if len(nodes) == len(keys):
+                        yield {key: literal(node) for key, node in zip(keys, nodes, strict=True)}
+            except BAD:
+                continue
+
+
+def mine(graph, tests, routes):
+    found = defaultdict(list)
+    constructors = defaultdict(list)
+
+    def resolve(expr, names):
+        first, _, rest = dotted(expr).partition(".")
+        if first not in names:
+            return ""
+        raw = names[first] + ("." + rest if rest else "")
+        return graph.resolve(raw) or graph.resolve("src." + raw)
+
+    for path, raw in tests.items():
+        tree = parse(raw)
+        if tree is None:
+            continue
+        aliases = imports(tree)
+        for fn in ast.walk(tree):
+            if not isinstance(fn, ast.FunctionDef) or not fn.name.startswith("test"):
+                continue
+            names = {**aliases, **imports(fn)}
+            for values in list(parameters(fn)) or [{}]:
+                objects = {}
+                for stmt in fn.body:
+                    for call in ast.walk(stmt):
+                        if not isinstance(call, ast.Call):
+                            continue
+                        try:
+                            args = arguments(call, values)
+                            target = resolve(call.func, names)
+                            ctor = EMPTY
+                            if isinstance(call.func, ast.Attribute):
+                                obj = call.func.value
+                                instance = objects.get(dotted(obj))
+                                if isinstance(obj, ast.Call):
+                                    instance = (resolve(obj.func, names), arguments(obj, values))
+                                if instance:
+                                    cls, ctor = instance
+                                    target = cls + "." + call.func.attr
+                            if target in graph.defs and graph.defs[target].kind == "constructor":
+                                if len(constructors[target]) < 12:
+                                    constructors[target].append(args)
+                            if target in routes and len(found[target]) < 24:
+                                found[target].append((ctor, args, path))
+                        except BAD:
+                            continue
+                    if (
+                        isinstance(stmt, ast.Assign)
+                        and len(stmt.targets) == 1
+                        and isinstance(stmt.targets[0], ast.Name)
+                    ):
+                        key = stmt.targets[0].id
+                        objects.pop(key, None)
+                        values.pop(key, None)
+                        try:
+                            if isinstance(stmt.value, ast.Call):
+                                cls = resolve(stmt.value.func, names)
+                                if cls in graph.defs and graph.defs[cls].kind == "constructor":
+                                    objects[key] = (cls, arguments(stmt.value, values))
+                            else:
+                                values[key] = literal(stmt.value)
+                        except BAD:
+                            pass
+    return found, constructors
+
+
+def samples(fn, param):
+    label = param.arg.lower()
+    annotation = dotted(param.annotation).split(".")[-1]
+    if annotation == "bool":
+        return [False, True]
+    if annotation == "str" or label in {
+        "s",
+        "text",
+        "name",
+        "value_str",
+        "string",
+        "sep",
+        "filename",
+        "key",
+        "version",
+        "pattern",
+    }:
+        return ["a", "", " abc ", "1.2.3", "hello world"]
+    if annotation in {"list", "Iterable", "Sequence"} or label in {
+        "seq",
+        "data",
+        "iterable",
+        "items",
+        "values",
+        "numbers",
+        "args",
+        "collection",
+    }:
+        return [[1, 2, 3], [], [1, 1, 2], "abc"]
+    cutoffs = [n for n in itertools.islice(boundaries(fn, param.arg), 6) if abs(n) <= 1000]
+    if (
+        cutoffs
+        or annotation in {"int", "float"}
+        or label
+        in {
+            "n",
+            "x",
+            "y",
+            "i",
+            "limit",
+            "size",
+            "length",
+            "index",
+            "count",
+            "offset",
+            "start",
+            "end",
+            "k",
+            "width",
+            "major",
+            "minor",
+            "patch",
+        }
+    ):
+        return [*cutoffs, 2, 1, 0, -1]
+    return ["abc", 1, [1, 2, 3], 0, ""]
+
+
+def synthetic(fn, skip=False):
+    if not fn:
+        yield EMPTY
+        return
+    args = [*fn.args.posonlyargs, *fn.args.args][int(skip) :]
+    required = args[: len(args) - len(fn.args.defaults)]
+    keywords = [
+        a for a, b in zip(fn.args.kwonlyargs, fn.args.kw_defaults, strict=True) if b is None
+    ]
+    if len(required) + len(keywords) > 5:
+        return
+    if not required and not keywords:
+        yield EMPTY
+        if args:
+            required = args[:1]
+        else:
+            return
+    options = [samples(fn, p) for p in required + keywords]
+    for i in range(6):
+        row = [v[i % len(v)] for v in options]
+        yield (
+            row[: len(required)],
+            {p.arg: v for p, v in zip(keywords, row[len(required) :], strict=True)},
+        )
+
+
+def inputs(graph, name, found, constructors):
+    d = graph.defs[name]
+    yield from found[name]
+    owner = d.module + "." + d.owner
+    init = graph.defs.get((name if d.kind == "constructor" else owner) + ".__init__")
+    if d.kind in {"instance", "property"}:
+        ctors = constructors[owner] or list(synthetic(init.node if init else None, True))
+    else:
+        ctors = [EMPTY]
+    if d.kind == "constructor":
+        calls = synthetic(init.node if init else None, True)
+    elif d.kind == "property":
+        calls = [EMPTY]
+    else:
+        calls = synthetic(
+            d.node,
+            d.kind == "instance" or any(dotted(a) == "classmethod" for a in d.node.decorator_list),
+        )
+    for i, args in enumerate(calls):
+        if ctors:
+            yield ctors[i % len(ctors)], args, "signature"
+    for ctor, (args, kwargs), _ in found[name][:4]:
+        for i, arg in enumerate(args):
+            for v in neighbors(arg):
+                yield ctor, ([*args[:i], v, *args[i + 1 :]], kwargs), "neighbor"
+
+
+def discover_routes(files, root, scope, insertions, tests, existing=(), budget=12):
+    if not 1 <= budget <= 16:
+        raise ValueError("Choose a discovery budget of 1–16")
+    graph = Graph(files, root)
+    routes = graph.routes(scope, insertions)
+    if not routes:
+        return [], {}
+    found, ctors = mine(graph, tests, routes)
+
+    def rank(name):
+        d = graph.defs[name]
+        return (not bool(found[name]), len(routes[name]), d.kind == "constructor", name)
+
+    streams = {name: inputs(graph, name, found, ctors) for name in sorted(routes, key=rank)[:48]}
+    seen = {canonical([c.call, c.args, c.kwargs]) for c in existing}
+    probes = []
+    details = {}
+    while streams and len(probes) < budget:
+        for name, stream in list(streams.items()):
+            d = graph.defs[name]
+            for ctor, args, source in stream:
+                key = canonical([name, ctor, args])
+                if key in seen or len(key) > 1900:
+                    continue
+                if d.kind == "function" and canonical([name, *args]) in seen:
+                    continue
+                seen.add(key)
+                ident = "observe_route_" + digest(key)[:14]
+                probes.append(
+                    Check(
+                        id=ident,
+                        call="rv_discovered.probe",
+                        role="preserve",
+                        args=[
+                            d.module,
+                            d.path,
+                            d.owner,
+                            d.node.name,
+                            d.kind,
+                            list(ctor),
+                            list(args),
+                        ],
+                        expected=None,
+                        rule=("Explore " + " -> ".join(routes[name]))[:490],
+                    )
+                )
+                details[ident] = dict(chain=list(routes[name]), source=source, kind=d.kind)
+                break
+            else:
+                del streams[name]
+            if len(probes) == budget:
+                break
+    return probes, details
+
+
+def attach(trees):
+    if any(ADAPTER in tree for tree in trees):
+        raise Blocked("Reserved discovery adapter path")
+    adapter = Path(__file__).with_name("_route_worker.py").read_bytes()
+    for tree in trees:
+        tree[ADAPTER] = adapter
