@@ -1,61 +1,130 @@
 name: Publish Reprova CLI
 on:
   push:
-    tags: ["v0.1.0a1"]
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
 permissions:
   contents: read
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  build:
+  validate:
+    if: >-
+      github.repository == 'priy-anshugupta/Reprova' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced))
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    outputs:
+      version: ${{ steps.metadata.outputs.version }}
+      kind: ${{ steps.metadata.outputs.kind }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a commit on main and matching package metadata
+        id: metadata
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          python3 scripts/release_metadata.py
+
+  checks:
+    needs: validate
+    uses: ./.github/workflows/test.yml
+
+  build:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Require matching version and license
-        run: |
-          python3 - <<'PY'
-          import os, pathlib, tomllib
-          project = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["project"]
-          assert project["name"] == "reprova-cli"
-          if os.environ["GITHUB_REF_TYPE"] == "tag":
-              assert os.environ["GITHUB_REF_NAME"] == "v" + project["version"]
-          assert project["license"] == "MIT" and pathlib.Path("LICENSE").read_text().strip()
-          PY
-      - name: Build and test the distribution
+      - name: Build and exercise the actual release wheel
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+          KIND: ${{ needs.validate.outputs.kind }}
         run: |
           python3 -m pip install --user uv==0.13.6
           export PATH="$HOME/.local/bin:$PATH"
-          uv sync --locked
-          uv run --locked ruff check src tests scripts benchmarks
-          uv run --locked ruff format --check src tests scripts benchmarks
-          uv run --locked pytest -q
-          docker build -t reprova-runner:local runner
-          REPROVA_TEST_DOCKER=1 uv run --locked pytest -q tests/test_package.py
+          uv lock --check
           uv build
+          test -f "dist/reprova_cli-$VERSION-py3-none-any.whl"
+          test -f "dist/reprova_cli-$VERSION.tar.gz"
+          test "$(find dist -type f ! -name .gitignore | wc -l)" -eq 2
           uvx --from twine==7.0.0 twine check --strict dist/*.whl dist/*.tar.gz
           uv venv --python 3.12 "$RUNNER_TEMP/check"
           uv pip install --python "$RUNNER_TEMP/check/bin/python" dist/*.whl
+          uv pip check --python "$RUNNER_TEMP/check/bin/python"
+          docker build -t reprova-runner:local runner
           "$RUNNER_TEMP/check/bin/python" -I scripts/check_package.py
-          sha256sum dist/*.whl dist/*.tar.gz
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+          echo "### Reprova $VERSION ($KIND)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            echo "Rehearsal only. Both publishing jobs are disabled." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          sha256sum dist/*.whl dist/*.tar.gz | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: checked-distributions
           path: |
             dist/*.whl
             dist/*.tar.gz
           if-no-files-found: error
+
   publish:
-    if: github.repository == 'priy-anshugupta/Reprova' && github.ref == 'refs/tags/v0.1.0a1'
-    needs: build
+    needs: [validate, checks, build]
+    if: github.event_name == 'push' && github.ref_type == 'tag' && github.ref_name == format('v{0}', needs.validate.outputs.version)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: pypi
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: checked-distributions
           path: dist
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
+
+  release:
+    needs: [validate, publish]
+    if: github.event_name == 'push' && github.ref_type == 'tag' && needs.publish.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.validate.outputs.version }}
+      KIND: ${{ needs.validate.outputs.kind }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: checked-distributions
+          path: dist
+      - name: Confirm both published SHA-256 digests
+        run: |
+          for attempt in {1..24}; do
+            if curl -fsS --max-time 10 "https://pypi.org/pypi/reprova-cli/$VERSION/json" -o metadata.json &&
+               jq -e --arg v "$VERSION" '.info.version == $v and (.urls | length == 2)' metadata.json >/dev/null; then
+              break
+            fi
+            sleep 10
+          done
+          for file in dist/*.whl dist/*.tar.gz; do
+            hash=$(sha256sum "$file" | cut -d' ' -f1)
+            jq -e --arg name "${file##*/}" --arg hash "$hash" \
+              '.urls[] | select(.filename == $name and .digests.sha256 == $hash and .yanked == false)' metadata.json >/dev/null
+          done
+      - name: Create the GitHub release with the checked distributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=()
+          if [ "$KIND" != Stable ]; then flags+=(--prerelease --latest=false); fi
+          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --title "Reprova $VERSION — $KIND" \
+            --notes "Install [reprova-cli $VERSION](https://pypi.org/project/reprova-cli/$VERSION/) with \`python -m pip install reprova-cli==$VERSION\`." \
+            --generate-notes "${flags[@]}"

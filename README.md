@@ -9,6 +9,38 @@ Reprova is a command-line tool that checks whether a patch fixes a reported bug,
 
 [Quickstart](#quickstart) · [Verification](#verify-a-fix) · [Supported languages](#supported-languages) · [Benchmarks](#benchmarks) · [CLI reference](docs/CLI.md)
 
+## See a partial fix
+
+Both patches pass the reported case. Only the second adds the fee for a different amount. Watch the `companion` row change from `PARTIAL_FIX` to a pass.
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/partial.png">
+  <img src="docs/images/verify.gif" alt="Two Reprova runs. The partial patch returns 6 instead of 9. The corrected patch passes all three checks." width="100%">
+</picture>
+
+<details>
+<summary>View both terminal captures and reproduce the comparison</summary>
+
+From a [source checkout](docs/examples/keyword/) with the CLI installed and Docker running, run these commands from the repository root. The first verification deliberately exits with code 1.
+
+```sh
+cd docs/examples/keyword
+reprova verify --case case.json --patch partial.diff
+reprova verify --case case.json --patch correct.diff
+```
+
+**[Partial patch](docs/examples/keyword/partial.diff)** · The patch handles only the reported amount. The companion check still fails.
+
+![Partial patch with CHANGES_REQUIRED and expected 9, got 6](docs/images/partial.png)
+
+**[Corrected patch](docs/examples/keyword/correct.diff)** · The same three checks pass on the candidate.
+
+![Corrected patch with VERIFIED_FOR_SCOPE](docs/images/correct.png)
+
+Captured with Reprova CLI 0.1.0a1 in Docker. The terminal replay adds color, shortens waits and omits local report paths.
+
+</details>
+
 ## Quickstart
 
 You need Python 3.12+, Git and Docker running Linux containers. Install the [alpha](https://github.com/priy-anshugupta/Reprova/releases/tag/v0.1.0a1) in a fresh virtual environment.
@@ -124,4 +156,4 @@ uv run pytest -q
 uv build
 ```
 
-[Integration tests](docs/Validation.md#installation-checks) · [Architecture and trust boundaries](docs/Architecture-review.md) · [Local API and MCP](docs/Local-API.md) · [Report an issue](https://github.com/priy-anshugupta/Reprova/issues) · [MIT license](LICENSE)
+[Integration tests](docs/Validation.md#installation-checks) · [Release process](docs/Publishing.md) · [Architecture and trust boundaries](docs/Architecture-review.md) · [Local API and MCP](docs/Local-API.md) · [Report an issue](https://github.com/priy-anshugupta/Reprova/issues) · [MIT license](LICENSE)
