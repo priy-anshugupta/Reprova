@@ -4,16 +4,17 @@ Distribution `reprova-cli` · Command `reprova` · MIT · Copyright 2026 Priyans
 
 Test a bug fix against the original symptom, a working example and additional behaviors you want to protect. Reprova compares both versions and saves an HTML report with the exact inputs and outputs.
 
-## Install the alpha
+## Install Reprova 1.0
 
 Use Python 3.12 or newer, Git and Docker running Linux containers. Install in isolation with [uv](https://docs.astral.sh/uv/) because the PyPI package named `reprova` is a different project.
 
 ```sh
-uv tool install "reprova-cli==0.1.0a1"
+uv tool install "reprova-cli==1.0.0"
+reprova --version
 reprova --help
 ```
 
-With pip, activate a fresh virtual environment and run `python -m pip install "reprova-cli==0.1.0a1"`. This is an experimental release. Commands and report formats may change. Use the results alongside your existing tests and review.
+With pip, activate a fresh virtual environment and run `python -m pip install "reprova-cli==1.0.0"`. The supported 1.x interfaces include the reviewed-case CLI, case v1, comparison JSON, and the Python SDK in [the compatibility guide](https://github.com/priy-anshugupta/Reprova/blob/v1.0.0/docs/Compatibility.md). Keep the project’s own tests in CI.
 
 ## Try it
 
@@ -43,8 +44,12 @@ reprova review --base main --head HEAD
 
 For a public GitHub PR, use `reprova review --pr 123` with a GitHub origin and both commits available. Add `--fetch` to request missing commit objects from GitHub. No comments or changes are posted.
 
+## Keep a regression test
+
+Use `reprova export-test RUN_ID --check CHECK_ID --out test_saved.py` for a confirmed Python call. Preview the checks for future changes with `reprova preserve VERIFIED_RUN` in the fixed tree. Use `reprova suite suite.json --json` for a collection of explicit cases and patches.
+
 ## Limits
 
-A passing comparison covers the declared examples and selected files only. Keep normal CI. Use trusted code and runner images. The reviewer executes selected code in offline containers, which do not guarantee protection from hostile code. Keep local evidence under `.reprova/` private. The optional investigator uses local Ollama. Additional language profiles require separate runner builds.
+A passing comparison covers the declared examples and selected files only. Keep normal CI. Use trusted code and runner images. The reviewer executes selected code in offline containers, which do not guarantee protection from hostile code. Keep local evidence under `.reprova/` private. Automatic discovery is advisory. AI tools, the local API, MCP and GitHub check submission remain previews. Additional language profiles require separate runner builds.
 
-[CLI guide](https://github.com/priy-anshugupta/Reprova/blob/v0.1.0a1/docs/CLI.md) · [Source for this alpha](https://github.com/priy-anshugupta/Reprova/tree/v0.1.0a1) · [Report an issue](https://github.com/priy-anshugupta/Reprova/issues)
+[CLI guide](https://github.com/priy-anshugupta/Reprova/blob/v1.0.0/docs/CLI.md) · [Source for 1.0.0](https://github.com/priy-anshugupta/Reprova/tree/v1.0.0) · [Report an issue](https://github.com/priy-anshugupta/Reprova/issues)

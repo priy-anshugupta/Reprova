@@ -2,6 +2,8 @@
 
 Start with the [quickstart](../README.md#quickstart). Run all commands from the repository root.
 
+The [1.x compatibility guide](Compatibility.md) covers supported interfaces, suite verification and CI receipts. The [review walkthrough](Beta1.md) covers exporting a failing example and protecting the fix in later reviews.
+
 To check a PR before writing a case, run `reprova verify --pr 123`. See [automatic review](Automatic-review.md) for supported Python layouts, interpretation, exit codes and the optional two-check selector.
 
 For the optional investigation agent, mixed commits, challenge rules, patch comparison and standalone tests, use the [review guide](Review.md).
@@ -46,7 +48,7 @@ Use `REPROVA_JOBS=3 reprova verify` on POSIX, or set `$env:REPROVA_JOBS = "3"` i
 
 Run `reprova workflow` to write a manual advisory workflow in a consumer repository. It refuses to overwrite an existing file. Set the repository variable `REPROVA_REVISION` to a **reviewed 40-character commit** containing this installer in `priy-anshugupta/Reprova`. This requires making that source revision accessible to the runner first. Commit the reviewed workflow and `reprova.json` to the consumer's default branch. From Actions, select **Reprova review** and enter an open PR number targeting that branch. No API write permission is used. The workflow reads the case from the trusted target, runs the production diff in Docker and checks both commits again before displaying a summary. The action supports the default Python image. It does not execute an entire upstream suite.
 
-### Python SDK preview
+### Python SDK
 
 Install the project into the calling application's isolated environment with `python -m pip install /path/to/Reprova`. Run `reprova setup` once. The SDK uses Docker and returns the same serializable result as the CLI. A rejection is a result. A blocked prerequisite raises `sdk.Blocked`.
 
@@ -59,7 +61,7 @@ if baseline["reproduction"] == "REPRODUCED":
     print(result["decision"], result["run_id"])
 ~~~
 
-Use a clean original tree for this example. The SDK interface is experimental.
+Use a clean original tree for this example. The [supported SDK functions](Compatibility.md#python-sdk) also include `validate`, `inspect_run`, `verify_suite` and `replay`. The SDK uses installed runners and keeps setup explicit.
 
 ## Compare several patches
 
@@ -74,6 +76,8 @@ uv run reprova history --name coupons
 ~~~
 
 Each execution creates a new run in `.reprova/`. Set `REPROVA_HOME` to use another location. Use `--json` on reproduce, verify, demo, history, inspect, doctor, export and replay to get machine-readable output. The reporting commands inspect the SQLite journal and verify file checksums.
+
+Use a private directory that you control. Choose a regular directory for the evidence store, with no links for the journal, bundle or its members. When replaying a scoped commit review, keep both commits available even if you also supply the original patch. Reprova rechecks the original scope and exclusions.
 
 You can verify another change against a previously sealed run. Replace RUN_ID with the identifier from reproduce. Replace REVIEW_ID with the identifier from verify.
 
@@ -130,6 +134,24 @@ expected = 850
 
 For an existing pytest, replace call, args, expected and observed with `node = "test_existing.py::test_single"` and a specific assertion message substring in `failure`. Include the test file in files, outside source. A control node does not need a failure string. For regression checks without a bug report, supply a control and a preserve check, omit the primary and use `verify --preservation-only`.
 
+### Input order and numeric values
+
+Starting with 0.1.0a2, a Python call whose supplied dictionary or keyword order would change during sorting requires an explicit `input_order` on that check. Use `"preserve"` for insertion order or `"canonical"` for sorted keys throughout nested arguments. For example, this check passes the keys in the order z, a.
+
+```json
+{
+  "id": "first_key",
+  "role": "companion",
+  "rule": "Return the first key",
+  "call": "sample.first_key",
+  "input_order": "preserve",
+  "args": [{"z": 1, "a": 2}],
+  "expected": "z"
+}
+```
+
+Python comparisons distinguish numeric types and the sign of floating-point zero. In JavaScript and TypeScript, the Number values `1` and `1.0` are identical. Use supplied framework tests for unsafe integers, negative zero or outputs that JSON cannot represent faithfully. See [alpha 2 compatibility notes](Alpha2.md).
+
 ### What verification means
 
 Reprova compiles explicit expected values into framework assertions and hashes the test bytes, source inventory, case and environment. The first comparison reads the candidate after running the base. Each tree runs three times in fresh workers. Python checks share a pytest process per repeat. Reprova records pytest phases and normalizes other frameworks into the same outcome format and refuses a passing verdict for inconsistent, skipped or unrelated required checks. The report covers only the declared checks. A bundle cannot show whether a human author already knew the solution.
@@ -141,7 +163,11 @@ Reprova compiles explicit expected values into framework assertions and hashes t
 | 2 | Invalid input or CLI usage |
 | 3 | Blocked, inconclusive, unconfirmed or inconsistent evidence |
 
+For commands supporting `--json`, invalid arguments produce one error object on stdout with `error` and `exit_code`. Keep stderr separate from the JSON stream.
+
 ## Git and GitHub
+
+With `verify --pr 123 --head SHA`, the head pin checks that GitHub still reports that revision. The target branch selects the tracked contract even if the current directory contains a different case. Use `--case` or a sealed run ID to select your own checks explicitly.
 
 ~~~sh
 uv run reprova import-issue PrefectHQ/fastmcp 6183 --out issue.md

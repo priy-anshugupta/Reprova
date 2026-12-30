@@ -277,12 +277,14 @@ def author_tests(case, repo, files, patch, review, nodes, backend):
     return rows
 
 
-def run(case, repo, head, target=None, pr=None, author=(), files=None):
+def run(case, repo, head, target=None, pr=None, author=(), files=None, *, target_case=None):
     files = snapshot(case, repo) if files is None else files
     review = {}
 
     def change():
         review.update(plan(case, repo, head), target=target or case.base_sha, pr=pr)
+        if target_case:
+            review["target_case"] = target_case
         patch = scoped(case, repo, files, review)
         if author:
             try:

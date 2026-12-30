@@ -75,7 +75,19 @@ Base images target self-contained modules. To use packages, [prepare a dependenc
 
 ## Generate checks and inspect impact
 
-Reviewed JSON calls support positional arguments for all four new languages. Use a dotted path to a named JS or TS export, a root Go package function, or a Java static method. Go and Java examples use scalar values and one return value. Prefer supplied tests for classes, complex objects, exceptions and external dependencies.
+Reviewed JSON calls support positional arguments in each native language. Use a dotted path to a named JS or TS export, a root Go package function, or a Java static method.
+
+Since 1.0, every generated native call records its actual return value in a per-check file. The coordinator requires the recorded comparison and framework outcome to agree. Missing, malformed or oversized observations block the comparison. The limit is 65,536 bytes per encoded value. The runner and tested code share a process, so use trusted code and disposable runners.
+
+| Profile | Generated values |
+| --- | --- |
+| JS and TS | JSON values with safe integer identity. Unsupported results include undefined, NaN, infinities, negative zero, sparse arrays and objects that lose information when encoded. |
+| Go | The Linux profile uses 64-bit `int`, `float64`, UTF-8 strings and booleans. Floating-point observations retain their type and sign of zero. |
+| Java | Integer literals must fit the signed 32-bit range. Results support `Integer`, finite `Double`, `String` and `Boolean`, including corresponding primitives. Java method invocation conversions still apply. |
+
+Use supplied tests for narrower numeric parameters, overload-sensitive calls, structured Go or Java types, exceptions and external dependencies. Preserve the original package and runner for pre-1.0 native evidence. New worker and generated test digests can prevent cross-version replay.
+
+To exercise all five profiles in one run, see the [suite example](Compatibility.md#multi-language-suites).
 
 ~~~sh
 uv run reprova draft --language typescript --framework vitest --repo docs/examples/languages/typescript --file billing.ts --issue issue.md --model qwen3:1.7b --out proposal.json

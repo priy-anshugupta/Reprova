@@ -13,15 +13,7 @@ from . import engine
 from .domain import Blocked, Case, canonical, digest
 from .jobs import Journal
 from .runner import cancellation
-from .trees import snapshot
-
-
-def read_patch(path):
-    with path.open("rb") as stream:
-        raw = stream.read(2_000_001)
-    if not 0 < len(raw) <= 2_000_000:
-        raise Blocked("Patch outside size limit")
-    return raw
+from .trees import read_patch, snapshot
 
 
 def register(case_path, patches, out):

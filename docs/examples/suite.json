@@ -1,0 +1,30 @@
+{
+  "format": "reprova.suite.v1",
+  "entries": [
+    {
+      "id": "signup",
+      "case": "signup/case.json",
+      "patch": "signup/correct.diff"
+    },
+    {
+      "id": "javascript",
+      "case": "languages/javascript/case.json",
+      "patch": "languages/javascript/correct.diff"
+    },
+    {
+      "id": "typescript",
+      "case": "languages/typescript/case.json",
+      "patch": "languages/typescript/correct.diff"
+    },
+    {
+      "id": "go",
+      "case": "languages/go/case.json",
+      "patch": "languages/go/correct.diff"
+    },
+    {
+      "id": "java",
+      "case": "languages/java/case.json",
+      "patch": "languages/java/correct.diff"
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "$defs": {
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-z][a-z0-9_]{0,59}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "companion",
+            "control",
+            "preserve"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "rule": {
+          "maxLength": 500,
+          "minLength": 3,
+          "title": "Rule",
+          "type": "string"
+        },
+        "property_id": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Property Id"
+        },
+        "node": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Node"
+        },
+        "failure": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Failure"
+        },
+        "call": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z_]\\w*(\\.[a-zA-Z_]\\w*)+$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Call"
+        },
+        "args": {
+          "items": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Args",
+          "type": "array"
+        },
+        "kwargs": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "title": "Kwargs",
+          "type": "object"
+        },
+        "input_order": {
+          "anyOf": [
+            {
+              "enum": [
+                "canonical",
+                "preserve"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Order"
+        },
+        "expected": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null
+        },
+        "observed": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "rule"
+      ],
+      "title": "Check",
+      "type": "object",
+      "oneOf": [
+        {
+          "required": [
+            "node"
+          ],
+          "properties": {
+            "node": {
+              "type": "string"
+            },
+            "call": {
+              "type": "null"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "args"
+                ]
+              },
+              {
+                "required": [
+                  "kwargs"
+                ]
+              },
+              {
+                "required": [
+                  "expected"
+                ]
+              },
+              {
+                "required": [
+                  "observed"
+                ]
+              },
+              {
+                "required": [
+                  "input_order"
+                ]
+              }
+            ]
+          },
+          "if": {
+            "properties": {
+              "role": {
+                "not": {
+                  "const": "control"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "failure"
+            ],
+            "properties": {
+              "failure": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "required": [
+            "call",
+            "expected"
+          ],
+          "properties": {
+            "call": {
+              "type": "string"
+            },
+            "node": {
+              "type": "null"
+            },
+            "failure": {
+              "type": "null"
+            }
+          },
+          "if": {
+            "properties": {
+              "role": {
+                "const": "primary"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "observed"
+            ]
+          }
+        }
+      ]
+    },
+    "JsonValue": {}
+  },
+  "additionalProperties": false,
+  "properties": {
+    "language": {
+      "default": "python",
+      "enum": [
+        "python",
+        "typescript",
+        "javascript",
+        "go",
+        "java"
+      ],
+      "title": "Language",
+      "type": "string"
+    },
+    "framework": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Framework"
+    },
+    "typescript_strict": {
+      "default": false,
+      "title": "Typescript Strict",
+      "type": "boolean"
+    },
+    "id": {
+      "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "issue": {
+      "maxLength": 16000,
+      "minLength": 5,
+      "title": "Issue",
+      "type": "string"
+    },
+    "repo_path": {
+      "default": ".",
+      "title": "Repo Path",
+      "type": "string"
+    },
+    "proposal": {
+      "anyOf": [
+        {
+          "pattern": "^[a-f0-9]{64}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Proposal"
+    },
+    "proposal_kind": {
+      "default": "model",
+      "enum": [
+        "model",
+        "rule",
+        "history"
+      ],
+      "title": "Proposal Kind",
+      "type": "string"
+    },
+    "approved": {
+      "default": false,
+      "title": "Approved",
+      "type": "boolean"
+    },
+    "base_sha": {
+      "default": "snapshot",
+      "pattern": "^(snapshot|[a-f0-9]{40})$",
+      "title": "Base Sha",
+      "type": "string"
+    },
+    "files": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5000,
+      "minItems": 1,
+      "title": "Files",
+      "type": "array"
+    },
+    "source": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 5000,
+      "minItems": 1,
+      "title": "Source",
+      "type": "array"
+    },
+    "import_root": {
+      "default": ".",
+      "title": "Import Root",
+      "type": "string"
+    },
+    "checks": {
+      "items": {
+        "$ref": "#/$defs/Check"
+      },
+      "maxItems": 200,
+      "minItems": 2,
+      "title": "Checks",
+      "type": "array"
+    },
+    "timeout": {
+      "default": 45,
+      "maximum": 180,
+      "minimum": 3,
+      "title": "Timeout",
+      "type": "integer"
+    },
+    "image": {
+      "pattern": "^[a-z0-9][a-z0-9./:@_-]{0,240}$",
+      "title": "Image",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "issue",
+    "files",
+    "source",
+    "checks"
+  ],
+  "title": "Case",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:reprova:case:v1"
+}

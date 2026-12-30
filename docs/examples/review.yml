@@ -16,8 +16,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   review:
-    if: github.ref_name == github.event.repository.default_branch
+    if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
+    outputs:
+      decision: ${{ steps.fresh.outputs.decision }}
+      exit_code: ${{ steps.fresh.outputs.exit_code }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -30,9 +33,12 @@ jobs:
           PR: ${{ inputs.pr }}
         run: |
           [[ "$PR" =~ ^[1-9][0-9]*$ ]]
-          read -r target head < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '[.base.sha,.head.sha] | @tsv')
+          read -r state branch target head < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '[.state,.base.ref,.base.sha,.head.sha] | @tsv')
+          test "$state" = open
+          test "$branch" = "$GITHUB_REF_NAME"
+          [[ "$head" =~ ^[a-f0-9]{40}$ ]]
           test "$target" = "$GITHUB_SHA"
-          git -c 'credential.helper=!gh auth git-credential' fetch --no-tags origin "refs/pull/$PR/head"
+          git -c 'credential.helper=!gh auth git-credential' fetch --no-tags --no-recurse-submodules origin "refs/pull/$PR/head"
           test "$(git rev-parse FETCH_HEAD)" = "$head"
           echo "HEAD_SHA=$head" >> "$GITHUB_ENV"
       - name: Build reviewed tools
@@ -43,17 +49,40 @@ jobs:
       - name: Compare in offline containers
         id: comparison
         run: |
+          status=0
           uv run --locked --project tools/reprova reprova ci --case reprova/case.json \
-            --target "$GITHUB_SHA" --head "$HEAD_SHA" --summary "$RUNNER_TEMP/reprova.md"
+            --target "$GITHUB_SHA" --head "$HEAD_SHA" --summary "$RUNNER_TEMP/reprova.md" --json > "$RUNNER_TEMP/reprova.json" || status=$?
+          echo "$status" > "$RUNNER_TEMP/reprova.exit"
+          exit "$status"
       - name: Check for stale results before displaying
+        id: fresh
         if: always() && env.HEAD_SHA != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ inputs.pr }}
         run: |
-          read -r target head < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '[.base.sha,.head.sha] | @tsv')
-          if [[ "$target" != "$GITHUB_SHA" || "$head" != "$HEAD_SHA" ]]; then
+          read -r state branch target head < <(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '[.state,.base.ref,.base.sha,.head.sha] | @tsv')
+          if [[ "$state" != open || "$branch" != "$GITHUB_REF_NAME" || "$target" != "$GITHUB_SHA" || "$head" != "$HEAD_SHA" ]]; then
             echo 'Superseded. Run again against the new revisions.' >> "$GITHUB_STEP_SUMMARY"
             exit 1
           fi
+          if [[ ! -s "$RUNNER_TEMP/reprova.md" || ! -s "$RUNNER_TEMP/reprova.json" ]]; then
+            echo 'Comparison unavailable. Check the runner and setup logs.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          jq -es --arg head "$HEAD_SHA" --arg target "$GITHUB_SHA" --arg code "$(cat "$RUNNER_TEMP/reprova.exit")" '
+            length == 1 and (.[0] |
+              .schema == "reprova.ci.v1" and .mode == "ci" and
+              (.exit_code | tostring) == $code and
+              (if .decision == "BLOCKED" then
+                 .exit_code == 3 and
+                 ((has("head") or has("target") | not) or (.head == $head and .target == $target))
+               else
+                 .head == $head and .target == $target and
+                 (((.decision == "VERIFIED_FOR_SCOPE" or .decision == "NO_REGRESSION_OBSERVED") and .exit_code == 0) or
+                  (.decision == "CHANGES_REQUIRED" and .exit_code == 1) or
+                  (.decision == "REVIEW_REQUIRED" and .exit_code == 3))
+               end))
+          ' "$RUNNER_TEMP/reprova.json" > /dev/null
+          jq -r '"decision=\(.decision)", "exit_code=\(.exit_code)"' "$RUNNER_TEMP/reprova.json" >> "$GITHUB_OUTPUT"
           cat "$RUNNER_TEMP/reprova.md" >> "$GITHUB_STEP_SUMMARY"

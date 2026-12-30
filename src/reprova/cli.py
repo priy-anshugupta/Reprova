@@ -8,24 +8,27 @@ import sys
 from pathlib import Path
 from typing import Annotated
 
-import httpx
 import typer
 from rich.console import Console
 from rich.table import Table
+
+try:
+    from typer._click.exceptions import UsageError
+except ImportError:  # Typer versions using standalone Click
+    from click.exceptions import UsageError
 
 from . import engine
 from .bootstrap import auto_setup
 from .demo import fixture
 from .domain import Blocked, Case, canonical, digest, safe
-from .draft import context, propose
-from .onboarding import case_path
 from .runner import runtime
-from .trees import revision_diff, snapshot
+from .trees import read_patch, revision_diff, snapshot
 
 app = typer.Typer(
     no_args_is_help=True,
     pretty_exceptions_enable=False,
-    help="Reproduce bugs and review patches using the same frozen tests.",
+    help="Verify reviewed cases with the same frozen tests. Automatic discovery is advisory. "
+    "AI tools, the local API, MCP and GitHub check submission are previews.",
 )
 console = Console(highlight=False, markup=False)
 Local = Annotated[
@@ -37,7 +40,28 @@ Local = Annotated[
 ]
 Json = Annotated[bool, typer.Option("--json", help="Write a single machine-readable JSON object.")]
 CasePath = Annotated[Path, typer.Option("--case", exists=True, dir_okay=False)]
+OptionalCasePath = Annotated[Path | None, typer.Option("--case", exists=True, dir_okay=False)]
 Repo = Annotated[Path, typer.Option("--repo", exists=True, file_okay=False)]
+
+
+def _version(value: bool):
+    if value:
+        from importlib.metadata import version
+
+        typer.echo(f"reprova-cli {version('reprova-cli')}")
+        raise typer.Exit()
+
+
+@app.callback()
+def options(
+    version: Annotated[
+        bool,
+        typer.Option(
+            "--version", callback=_version, is_eager=True, help="Print the installed version."
+        ),
+    ] = False,
+):
+    pass
 
 
 def show(result, as_json, exit_status=True):
@@ -45,8 +69,24 @@ def show(result, as_json, exit_status=True):
     if as_json:
         print(json.dumps({**result, "report": str(report)}))
     else:
+        first = next((row for row in result["rows"] if row["finding"]), None)
+        if first:
+            console.print(first["finding"], first["id"], first["rule"], style="bold yellow")
+            console.print("Input", json.dumps(first["input"]))
+            for name, key in (
+                ("Original", "before"),
+                ("Proposed", "actual"),
+                ("Expected", "expected"),
+            ):
+                console.print(name, json.dumps(first[key]))
+        if result.get("next_action"):
+            console.print(result["next_action"])
+        if result.get("suggested_command"):
+            console.print(result["suggested_command"], soft_wrap=True)
         if scope := result.get("review"):
             console.print("Scoped production comparison only", style="bold")
+            if scope.get("target_case"):
+                console.print("Contract", result["origin"])
             for item in scope["paths"]:
                 console.print(item["role"], item["path"])
             for row in scope.get("author", []):
@@ -67,11 +107,12 @@ def show(result, as_json, exit_status=True):
         for note in result.get("limitations", []):
             console.print(note, style="yellow")
         for row in result["rows"]:
-            if row["finding"]:
+            if row["finding"] and row is not first:
                 console.print(
                     f"{row['rule']} · expected {row['expected']!r}, got {row['actual']!r}"
                 )
-        console.print(f"{result['backend']['kind']} · three runs per revision\n{report}")
+        console.print(f"{result['backend']['kind']} · three runs per revision")
+        print(report)
     if exit_status and result["exit_code"]:
         raise typer.Exit(result["exit_code"])
 
@@ -143,7 +184,7 @@ def prepare(case: CasePath, build: bool = False, out: Path | None = None):
 
 
 @app.command()
-def doctor(trusted_local: Local = False, as_json: Json = False, case: CasePath | None = None):
+def doctor(trusted_local: Local = False, as_json: Json = False, case: OptionalCasePath = None):
     """Check a case's runner and Git without executing repository code."""
     c = Case.load(case) if case else fixture("coupons")[0]
     config = runtime(c, trusted_local)
@@ -186,12 +227,14 @@ def demo(
 
 @app.command()
 def reproduce(
-    case: CasePath | None = None,
+    case: OptionalCasePath = None,
     repo: Repo | None = None,
     trusted_local: Local = False,
     as_json: Json = False,
 ):
     """Confirm a reported symptom on the approved base in three fresh runs."""
+    from .onboarding import case_path
+
     c, f = resolve(case or case_path(repo or Path(".")), repo)
     if c.preservation:
         raise ValueError("Reproduction needs a primary symptom")
@@ -291,7 +334,7 @@ def verify(
             exists=True, dir_okay=False, help="Original issue report for independent probes."
         ),
     ] = None,
-    case: CasePath | None = None,
+    case: OptionalCasePath = None,
     run_id: Annotated[str | None, typer.Argument()] = None,
     repo: Repo | None = None,
     preservation_only: bool = False,
@@ -300,16 +343,13 @@ def verify(
 ):
     """Verify a PR, compare commits, or check tracked edits against HEAD."""
     from . import review as mixed
+    from .onboarding import case_path
 
     if base and (pr or case or patch or run_id):
         raise ValueError("Use --base with an optional --head only.")
     if model and not shortlist:
         raise ValueError("Use --model with --shortlist. Default screening runs every check.")
-    if (
-        (base or pr)
-        and not (case or run_id or patch)
-        and not (pr and head and (repo or Path(".")).joinpath("reprova.json").is_file())
-    ):
+    if (base or pr) and not (case or run_id or patch):
         from .automatic import verify as automatic_verify
 
         if trusted_local or preservation_only:
@@ -336,7 +376,16 @@ def verify(
             show(result, as_json)
             return
         if as_json:
-            print(json.dumps(result))
+            print(
+                json.dumps(
+                    dict(
+                        result,
+                        schema="reprova.advisory.v1",
+                        reason_code=result.get("decision"),
+                        next_action=result.get("next_step"),
+                    )
+                )
+            )
         else:
             console.print(f"Advisory screen · {len(result['rows'])} checks · {result['profile']}")
             console.print(f"{result['base'][:12]} → {result['head'][:12]}")
@@ -457,7 +506,7 @@ def verify(
 
     def read_change():
         if patch:
-            return patch.read_bytes()
+            return read_patch(patch)
         return revision_diff(c, project, head)
 
     label = patch.name if patch else f"{pr or 'commit'} @ {head}"
@@ -522,9 +571,20 @@ def replay(
 ):
     """Rerun an exported case and compare evidence. Matching rejection exits 0."""
     engine.verify_manifest(bundle, manifest)
-    result = engine.rerun(bundle, repo, patch.read_bytes() if patch else None, trusted_local)
+    result = engine.rerun(bundle, repo, read_patch(patch) if patch else None, trusted_local)
     if as_json:
-        print(json.dumps(dict(replayed=True, result=result)))
+        print(
+            json.dumps(
+                dict(
+                    schema="reprova.replay.v1",
+                    mode="replay",
+                    exit_code=0,
+                    reason_code="MATCHED",
+                    replayed=True,
+                    result=result,
+                )
+            )
+        )
     else:
         show(result, False, False)
         console.print("Replay matched", style="green")
@@ -535,6 +595,8 @@ def search(
     case: CasePath, strategy: str = "lexical", fallback: bool = False, adaptive: bool = False
 ):
     """Inspect a bounded context packet. CodeAtlas is opt-in."""
+    from .draft import context
+
     c, f = resolve(case, None)
     print(json.dumps(context(f, c.issue, strategy, fallback, adaptive), indent=2))
 
@@ -556,6 +618,7 @@ def draft(
 ):
     """Ask local Ollama for a reviewable case. Probe imports for Python only."""
     from .adapters import ADAPTERS
+    from .draft import propose
     from .intake import clarify, probe, question
 
     adapter = ADAPTERS.get(language)
@@ -607,6 +670,8 @@ def import_issue(repository: str, number: int, out: Annotated[Path, typer.Option
     """Save a public GitHub issue locally without downloading or executing code."""
     import re
 
+    import httpx
+
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repository) or number < 1 or ".." in repository:
         raise ValueError("Expected owner/repository and positive issue number")
     response = httpx.get(f"https://api.github.com/repos/{repository}/issues/{number}", timeout=20)
@@ -654,7 +719,7 @@ def followup(
     from .followup import followup as compare_more
 
     show(
-        compare_more(run_id, repo, patch.read_bytes(), domain, strategy, fallback, trusted_local),
+        compare_more(run_id, repo, read_patch(patch), domain, strategy, fallback, trusted_local),
         as_json,
     )
 
@@ -670,7 +735,7 @@ def impact(
     """Rank nearby test files after a verification. This never changes a verdict."""
     from .impact import plan
 
-    print(json.dumps(plan(run_id, repo, patch.read_bytes(), strategy, fallback), indent=2))
+    print(json.dumps(plan(run_id, repo, read_patch(patch), strategy, fallback), indent=2))
 
 
 @app.command()
@@ -712,7 +777,7 @@ def strength(
             screen(
                 c,
                 f,
-                patch.read_bytes() if patch else None,
+                read_patch(patch) if patch else None,
                 trusted_local,
                 limit,
                 json.loads(equivalent.read_bytes()) if equivalent else None,
@@ -769,11 +834,14 @@ def ci(
     summary: Annotated[Path, typer.Option()],
     repo: Repo = Path("."),
     mixed: bool = False,
+    as_json: Json = False,
 ):
-    """Review a complete local commit diff in Docker and write a Markdown job summary."""
-    from .ci import review
+    """Compare pinned revisions and emit a value-free CI summary and optional JSON receipt."""
+    from .ci import receipt, review
     from .ci import summary as render_summary
 
+    if summary.exists():
+        raise ValueError("Choose a new CI summary path")
     try:
         result = review(repo, case, target, head, mixed=mixed)
     except (
@@ -789,10 +857,26 @@ def ci(
             stream.write(
                 "## Reprova review blocked\nCheck commits, declared files, patch scope and runner locally.\n"
             )
+        if as_json:
+            print(
+                json.dumps(
+                    dict(
+                        schema="reprova.ci.v1",
+                        mode="ci",
+                        decision="BLOCKED",
+                        exit_code=3,
+                        reason_code="COMPARISON_UNAVAILABLE",
+                        next_action="Check commits, case, scope and runner locally.",
+                    )
+                )
+            )
         raise typer.Exit(3) from None
     with summary.open("x", encoding="utf8") as stream:
         stream.write(render_summary(result, target, head))
-    print(result["run_id"], result["decision"])
+    if as_json:
+        print(json.dumps(receipt(result, target, head)))
+    else:
+        print(result["run_id"], result["decision"])
     raise typer.Exit(result["exit_code"])
 
 
@@ -877,7 +961,7 @@ def save_proposal(c, case, out, kind):
 
 @app.command()
 def challenge(
-    case: CasePath | None = None,
+    case: OptionalCasePath = None,
     policy: str | None = None,
     seed: str | None = None,
     budget: int = 3,
@@ -887,6 +971,7 @@ def challenge(
     """Preview suggested inputs or save a rule expansion for review."""
     from .challenge import challenge as derive
     from .challenge import suggest
+    from .onboarding import case_path
 
     case = case or case_path(Path("."))
     c = Case.load(case)
@@ -933,7 +1018,7 @@ def challenge(
 
 @app.command()
 def review(
-    case: CasePath | None = None,
+    case: OptionalCasePath = None,
     repo: Repo | None = None,
     base: str | None = None,
     head: str | None = None,
@@ -953,6 +1038,7 @@ def review(
     from .agent import investigate as investigate_issue
     from .challenge import challenge as derive
     from .challenge import suggest
+    from .onboarding import case_path
 
     if interactive and (as_json or plan):
         raise ValueError("Interactive review cannot run with --json or --plan")
@@ -980,7 +1066,9 @@ def review(
     else:
         if not case or any((file, model, out)):
             raise ValueError("Supply --case, or use the interactive --issue workflow")
-        c = Case.load(case)
+        with case.open("rb") as stream:
+            contract = stream.read(512001)
+        c = Case.decode(contract, toml=case.suffix == ".toml")
         root = repo or case.parent / c.repo_path
         if not base and not pr and c.base_sha == "snapshot":
             raise ValueError("Specify --base or --pr for an unpinned case")
@@ -1002,6 +1090,16 @@ def review(
             raise Blocked("No comparison run. Check the planned scope.")
     if plan:
         info = mixed.plan(c, root, commit)
+        info.update(
+            schema="reprova.plan.v1",
+            mode="plan",
+            target=target,
+            runner=c.runner_image,
+            case_path=str(case),
+            case_sha256=digest(contract),
+            checks=[check.id for check in c.checks],
+            exit_code=0 if info["ready"] else 3,
+        )
         print(json.dumps(info, indent=None if as_json else 2))
         if not info["ready"]:
             raise typer.Exit(3)
@@ -1022,6 +1120,107 @@ def export_test(
 
 
 @app.command()
+def schema():
+    """Print the versioned JSON Schema for case files. Use validate for semantic checks."""
+    definition = Case.model_json_schema()
+    check = definition["$defs"]["Check"]
+    check["oneOf"] = [
+        {
+            "required": ["node"],
+            "properties": {"node": {"type": "string"}, "call": {"type": "null"}},
+            "not": {
+                "anyOf": [
+                    {"required": [key]}
+                    for key in ("args", "kwargs", "expected", "observed", "input_order")
+                ]
+            },
+            "if": {"properties": {"role": {"not": {"const": "control"}}}},
+            "then": {
+                "required": ["failure"],
+                "properties": {"failure": {"type": "string", "minLength": 1}},
+            },
+        },
+        {
+            "required": ["call", "expected"],
+            "properties": {
+                "call": {"type": "string"},
+                "node": {"type": "null"},
+                "failure": {"type": "null"},
+            },
+            "if": {"properties": {"role": {"const": "primary"}}},
+            "then": {"required": ["observed"]},
+        },
+    ]
+    definition.update(
+        {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "$id": "urn:reprova:case:v1",
+        }
+    )
+    print(json.dumps(definition, indent=2))
+
+
+@app.command()
+def validate(case: CasePath, as_json: Json = False):
+    """Check case structure and generated assertions without running project code."""
+    from . import sdk
+
+    summary = sdk.validate(case)
+    if as_json:
+        print(json.dumps(summary))
+    else:
+        console.print(
+            "Valid case",
+            summary["case"],
+            "·",
+            len(summary["checks"]),
+            "checks ·",
+            summary["runner"],
+        )
+        if summary["approval_required"]:
+            console.print("Review and approve the proposal before execution.")
+
+
+@app.command()
+def preserve(
+    run_id: str,
+    repo: Repo = Path("."),
+    approve: bool = False,
+    out: Path | None = None,
+    as_json: Json = False,
+):
+    """Preview a verified fix as a preservation case. Save with --approve --out FILE."""
+    from .evidence import preservation_case
+
+    if approve != bool(out):
+        raise ValueError("Preview without flags, then use --approve together with --out.")
+    if out and (out.suffix != ".json" or out.parent.resolve() != repo.resolve() or out.exists()):
+        raise ValueError("Choose a new JSON file in the fixed repository root.")
+    case = preservation_case(run_id, repo)
+    data = case.model_dump(exclude_unset=True)
+    encoded = (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode()
+    Case.decode(encoded)
+    if out:
+        with out.open("xb") as stream:
+            stream.write(encoded)
+    result = dict(
+        schema="reprova.preservation.v1",
+        mode="preservation",
+        exit_code=0,
+        origin=run_id,
+        case=data,
+        saved=str(out) if out else None,
+    )
+    if as_json:
+        print(json.dumps(result))
+    elif out:
+        console.print("Saved", str(out), "· use review --case with the next base and head.")
+    else:
+        print(json.dumps(data, indent=2))
+        console.print("Review every expectation. To save this case, add --approve --out next.json.")
+
+
+@app.command()
 def remember(
     run_id: str,
     check: Annotated[str, typer.Option()],
@@ -1032,6 +1231,38 @@ def remember(
     from .evidence import recall
 
     save_proposal(recall(Case.load(case), run_id, check), case, out, "history")
+
+
+@app.command()
+def suite(
+    manifest: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    plan: bool = False,
+    as_json: Json = False,
+):
+    """Verify a set of reviewed cases and patches. Use --plan before running in Docker."""
+    from .sdk import verify_suite
+
+    result = verify_suite(manifest, plan=plan)
+    if as_json:
+        print(json.dumps(result))
+    else:
+        table = Table(title="Suite plan" if plan else "Suite results")
+        for name in ("Case", "Language", "Framework", "Checks", "Decision", "Run"):
+            table.add_column(name)
+        for row in result["entries"]:
+            table.add_row(
+                row["id"],
+                row["language"],
+                row["framework"],
+                str(row["checks"]),
+                row.get("decision", "PLANNED"),
+                row.get("run_id", "-"),
+            )
+        console.print(table)
+        for row in result["entries"]:
+            if row.get("next_action"):
+                console.print(row["id"], row["reason_code"], row["next_action"])
+    raise typer.Exit(result["exit_code"])
 
 
 @app.command()
@@ -1086,24 +1317,55 @@ def compare(
 
 def main():
     try:
+        if "--json" in sys.argv:
+            # Let parser errors reach the JSON boundary. In this mode Typer
+            # returns explicit exit codes instead of raising SystemExit.
+            sys.exit(app(standalone_mode=False))
         app()
     except typer.Exit as exc:
         sys.exit(exc.exit_code)
-    except (
-        OSError,
-        subprocess.SubprocessError,
-        httpx.HTTPError,
-        Blocked,
-        ValueError,
-        SyntaxError,
-        KeyError,
-        TypeError,
-        typer.BadParameter,
-    ) as exc:
-        code = 2 if isinstance(exc, (ValueError, typer.BadParameter)) else 3
-        message = str(exc)
+    except Exception as exc:
+        known = (
+            OSError,
+            subprocess.SubprocessError,
+            Blocked,
+            ValueError,
+            SyntaxError,
+            KeyError,
+            TypeError,
+            UsageError,
+        )
+        if not isinstance(exc, known):
+            import httpx
+
+            if not isinstance(exc, httpx.HTTPError):
+                raise
+        code = 2 if isinstance(exc, (ValueError, UsageError)) else 3
+        message = exc.format_message() if isinstance(exc, UsageError) else str(exc)
         if "--json" in sys.argv:
-            print(json.dumps({"error": message, "exit_code": code}))
+            from .runner import MissingRunner
+
+            reason, action = "BLOCKED", "Resolve the reported prerequisite and retry."
+            if code == 2:
+                reason, action = "INVALID_INPUT", "Check the arguments or validate the case."
+            elif isinstance(exc, MissingRunner):
+                reason, action = "MISSING_RUNNER", "Prepare the selected runner and retry."
+            elif isinstance(exc, subprocess.TimeoutExpired) or isinstance(
+                exc.__cause__, subprocess.TimeoutExpired
+            ):
+                reason, action = "TIMEOUT", "Check the runner and operation time limit."
+            print(
+                json.dumps(
+                    dict(
+                        schema="reprova.error.v1",
+                        mode="error",
+                        error=message,
+                        exit_code=code,
+                        reason_code=reason,
+                        next_action=action,
+                    )
+                )
+            )
         else:
             typer.echo(message, err=True)
         sys.exit(code)

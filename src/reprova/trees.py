@@ -39,6 +39,17 @@ FILE_LIMIT = 2_000_000
 TREE_LIMIT = 32_000_000
 
 
+def read_patch(path: Path) -> bytes:
+    """Bound disk reads before loading a patch into the comparison engine."""
+    if not path.is_file():
+        raise Blocked("Expected a regular patch file")
+    with path.open("rb") as stream:
+        raw = stream.read(FILE_LIMIT + 1)
+    if not raw or len(raw) > FILE_LIMIT or b"\0" in raw:
+        raise Blocked("Expected a non-empty text patch under 2 MB")
+    return raw
+
+
 def _path_batches(names):
     # Keep even Windows command lines below the OS limit.
     batch = []
@@ -157,7 +168,7 @@ def hashes(files):
 
 
 def apply(files, patch: bytes, allowed: list[str]):
-    if len(patch) > 2_000_000 or b"\0" in patch or not patch:
+    if len(patch) > FILE_LIMIT or b"\0" in patch or not patch:
         raise Blocked("Expected a non-empty text patch under 2 MB")
     # Inspect the same parser's path inventory before applying the patch.
     with tempfile.TemporaryDirectory(prefix="reprova-patch-") as tmp:
@@ -168,11 +179,21 @@ def apply(files, patch: bytes, allowed: list[str]):
         if not paths or not set(paths) <= set(allowed):
             raise Blocked("Patch must touch registered production paths only")
         git(d, "apply", "--whitespace=nowarn", "-", data=patch)
-        actual = {
-            p.relative_to(d).as_posix(): p.read_bytes()
-            for p in d.rglob("*")
-            if p.is_file() and not p.is_symlink()
-        }
+        actual = {}
+        total = 0
+        for path in d.rglob("*"):
+            if path.is_symlink() or path.is_junction():
+                raise Blocked("Unsupported link in patched files")
+            if path.is_dir():
+                continue
+            name = path.relative_to(d).as_posix()
+            if not path.is_file() or name not in files:
+                raise Blocked("Unsupported add, removal, rename, or non-source edit")
+            size = path.stat().st_size
+            total += size
+            if size > FILE_LIMIT or total > TREE_LIMIT:
+                raise Blocked("Patched case exceeds the file budget")
+            actual[name] = path.read_bytes()
         changed = {name for name in files if files[name] != actual.get(name)}
         if set(files) != set(actual) or not changed or not changed <= set(allowed):
             raise Blocked("Unsupported add, removal, rename, or non-source edit")

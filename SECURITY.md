@@ -17,7 +17,7 @@ For an incorrect verdict on ordinary inputs, use the [verification issue form](h
 
 ## Versions
 
-Reprova is in alpha. Please identify the affected release from [GitHub](https://github.com/priy-anshugupta/Reprova/releases) or [PyPI](https://pypi.org/project/reprova-cli/). The current alpha and `main` are the focus of security fixes. There is no long-term support or backport commitment. GitHub's **Latest** label identifies the featured download. The current alpha remains experimental.
+Include the output of `reprova --version` and identify the affected release from [GitHub](https://github.com/priy-anshugupta/Reprova/releases) or [PyPI](https://pypi.org/project/reprova-cli/). For unpublished builds include the source revision. See the [1.x support policy](docs/Compatibility.md).
 
 ## Run comparisons safely
 
@@ -25,5 +25,6 @@ Reprova is in alpha. Please identify the affected release from [GitHub](https://
 - Use `--trusted-local` only for code you trust with your own account permissions.
 - Keep `.reprova/`, report files and API tokens private. Reports can contain source, inputs, outputs and local paths. Share a short, redacted excerpt when reporting a public issue.
 - Keep credentials out of jobs that run PR code. Review the base case, selected files and workflow before enabling a CI integration.
+- Set `REPROVA_HOME` to a private directory outside unfamiliar checkouts. Use trusted, immutable copies of exported bundles and obtain the manifest digest independently. Keep your own project tests and code review in place. In-process instrumentation cannot establish that hostile code reported its behavior honestly.
 
 See [architecture and trust boundaries](docs/Architecture-review.md) and the [local API guide](docs/Local-API.md) for implementation details.

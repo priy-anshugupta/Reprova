@@ -228,7 +228,8 @@ def screen(
                     "INCONCLUSIVE: Observations changed on the repeat. Inspect order and state."
                 )
     for c, row in zip(checks, rows, strict=True):
-        row.update(call=c.call, args=c.args, kwargs=c.kwargs)
+        inputs = c.arguments("python")
+        row.update(call=c.call, **inputs)
         row["origin"] = "issue" if "_issue_" in c.id else "baseline"
         if c.id.startswith("req_"):
             row["origin"] = "requirement"
@@ -242,11 +243,11 @@ def screen(
                 origin="discovery",
                 route=route,
                 call=route["chain"][0],
-                args=c.args[6][0],
-                kwargs=c.args[6][1],
+                args=inputs["args"][6][0],
+                kwargs=inputs["args"][6][1],
             )
             if route["kind"] in {"instance", "property"}:
-                row["constructor"] = dict(args=c.args[5][0], kwargs=c.args[5][1])
+                row["constructor"] = dict(args=inputs["args"][5][0], kwargs=inputs["args"][5][1])
         row["covered"] = row["finding"] != "INCONCLUSIVE" and any(row["hits"].values())
         if not c.id.startswith("observe_"):
             row["expected"] = c.expected
@@ -390,7 +391,7 @@ def verify(
         if case.runner_image != f"reprova-{case.adapter.image}:local":
             raise Blocked("Review the custom runner and use reprova review --case explicitly.")
         ensure(case.language)
-        return review.run(case, repo, candidate, target, pr)
+        return review.run(case, repo, candidate, target, pr, target_case="reprova.json")
     if library and issue:
         raise ValueError("Library profiles use fixed inputs. Omit --issue.")
     if rule and not issue and rule not in scenarios.REVIEWED:

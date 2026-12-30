@@ -16,6 +16,31 @@ def load(run_id):
     return Case.model_validate(seal["case"]), result
 
 
+def preservation_case(run_id, repo):
+    """Rebase passing expectations on the exact fixed files, without executing code."""
+    from .trees import hashes, snapshot
+
+    original, result = load(run_id)
+    if result["decision"] != "VERIFIED_FOR_SCOPE" or not all(
+        row["candidate"] == "PASS" for row in result["rows"]
+    ):
+        raise Blocked("Choose a verified repair with all candidate checks passing.")
+    if not result.get("candidate_files"):
+        raise Blocked("This run predates candidate file tracking. Verify the repair again.")
+    data = original.model_dump(exclude_unset=True)
+    for field in ("proposal", "proposal_kind", "approved"):
+        data.pop(field, None)
+    data.update(base_sha="snapshot", repo_path=".")
+    for check in data["checks"]:
+        if check["role"] != "control":
+            check["role"] = "preserve"
+        check.pop("observed", None)
+    case = Case.model_validate(data)
+    if hashes(snapshot(case, repo)) != result["candidate_files"]:
+        raise Blocked("Registered files differ from the verified repair. Check out the fixed tree.")
+    return case
+
+
 def finding(run_id, key):
     case, result = load(run_id)
     if not any(r["id"] == key and r["finding"] for r in result["rows"]):

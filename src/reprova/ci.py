@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from . import engine
-from .domain import Blocked, Case, safe
+from .domain import Blocked, Case, digest, safe
 from .trees import git, revision_diff, snapshot
 
 
@@ -19,6 +19,9 @@ def inputs(repo, path, target, head):
     bases = git(repo, "merge-base", "--all", target, head).decode().splitlines()
     if len(bases) != 1 or bases[0] == head:
         raise Blocked("Need one merge base distinct from the head")
+    entry = git(repo, "ls-tree", "-z", target, "--", path)
+    if not entry.startswith((b"100644 blob ", b"100755 blob ")):
+        raise Blocked("The target contract must be a tracked regular file")
     ref = f"{target}:{path}"
     if int(git(repo, "cat-file", "-s", ref)) > 512000:
         raise Blocked("Contract exceeds 512 KB")
@@ -27,6 +30,31 @@ def inputs(repo, path, target, head):
         raise Blocked("Contract must use repository-root paths and match the merge base")
     case.base_sha = bases[0]
     return case
+
+
+def receipt(result, target, head):
+    """Allowlist fields suitable for a shared CI log. Keep values and diagnostics local."""
+    return dict(
+        schema="reprova.ci.v1",
+        mode="ci",
+        target=target,
+        head=head,
+        base=result["base"],
+        case=result["case"],
+        case_sha256=result["case_sha256"],
+        language=result["language"],
+        framework=result["framework"],
+        image=result["backend"]["image"],
+        run_id=result["run_id"],
+        seal=result["seal"],
+        patch=result["patch"],
+        scoped=bool(result.get("review")),
+        decision=result["decision"],
+        exit_code=result["exit_code"],
+        checks=[
+            {key: r[key] for key in ("id", "base", "candidate", "finding")} for r in result["rows"]
+        ],
+    )
 
 
 def summary(result, target, head):
@@ -44,6 +72,11 @@ def summary(result, target, head):
         "| Check | Base | Head | Finding |",
         "| --- | --- | --- | --- |",
     ]
+    if result.get("case_sha256"):
+        lines[8:8] = [
+            f"- Target case SHA-256 `{result['case_sha256']}`",
+            f"- Runner `{result['language']}/{result['framework']}` · `{result['backend']['image']}`",
+        ]
     if result.get("review"):
         from collections import Counter
 
@@ -65,10 +98,17 @@ def review(repo: Path, path: str, target: str, head: str, mixed=False):
     if mixed:
         from .review import run
 
-        return run(case, repo, head, target)
-    return engine.run(
-        case,
-        snapshot(case, repo),
-        patch=lambda: revision_diff(case, repo, head),
-        label=f"target {target} / head {head}",
+        result = run(case, repo, head, target, target_case=path)
+    else:
+        result = engine.run(
+            case,
+            snapshot(case, repo),
+            patch=lambda: revision_diff(case, repo, head),
+            label=f"target {target} / head {head}",
+        )
+    return dict(
+        result,
+        case_sha256=digest(git(repo, "cat-file", "blob", f"{target}:{path}")),
+        language=case.language,
+        framework=case.test_framework,
     )

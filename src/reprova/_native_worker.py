@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path("/tmp/project")
+OBSERVATIONS = Path("/tmp/reprova-observations")
 REQUEST = json.loads(Path("/case/request.json").read_bytes())
 FRAMEWORK = REQUEST["framework"]
 NODES = set(REQUEST["nodes"])
@@ -275,6 +276,8 @@ def node():
 
 def run():
     ROOT.mkdir()
+    OBSERVATIONS.mkdir()
+    os.environ["REPROVA_OBSERVATIONS"] = str(OBSERVATIONS)
     for path in FILES:
         dst = ROOT / path
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -293,11 +296,14 @@ def run():
             event.update(
                 outcome="failed", exception="AssertionError", test_file=path, error=failure[:2000]
             )
-            if path == REQUEST["generated"]:
-                marker = "reprova: expected output "
-                values = failure.split(marker, 1)[1]
-                (actual, expected), _ = json.JSONDecoder().raw_decode(values)
-                event.update(actual=actual, expected=expected, error=marker.strip())
+        if name in REQUEST["expected"]:
+            # Never recover values from a framework's formatted assertion string.
+            record = OBSERVATIONS / name.split("::")[1]
+            if record.is_symlink() or not record.is_file() or record.stat().st_size > 65536:
+                raise ValueError("Missing or oversized observation for " + name)
+            event.update(actual=json.loads(record.read_bytes()), expected=REQUEST["expected"][name])
+            if failure is not None:
+                event["error"] = "reprova: expected output"
         events.append(event)
         events.append(dict(node=name, phase="teardown", outcome="passed"))
     return dict(exit=code, events=events, errors=[])

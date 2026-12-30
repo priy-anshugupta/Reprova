@@ -12,8 +12,6 @@ from concurrent.futures import CancelledError
 from contextvars import ContextVar
 from pathlib import Path
 
-import pytest
-
 from .domain import GENERATED, Blocked, Case, canonical, digest, parse_json
 from .trees import hashes, materialize
 
@@ -37,6 +35,8 @@ def runtime(case: Case, local: bool):
     if local and case.language != "python":
         raise Blocked("Native language adapters require Docker")
     if local:
+        import pytest
+
         return dict(
             kind="trusted-local", python=sys.version, pytest=pytest.__version__, worker=worker
         )
@@ -256,6 +256,7 @@ def trial(case, files, nodes, backend, *, targets=None):
             request["targets"] = targets
         if case.language != "python":
             request.update(
+                expected={nodes[c.id]: c.expected for c in case.checks if c.call},
                 language=case.language,
                 framework=case.test_framework,
                 typescript_strict=case.typescript_strict,
@@ -268,6 +269,11 @@ def trial(case, files, nodes, backend, *, targets=None):
         if hashes({k: (d / k).read_bytes() for k in files}) != hashes(files):
             raise Blocked("Worker modified the snapshot")
     records = result["events"]
+    if result["errors"] and case.adapter.image == "node":
+        details = str(result["errors"])
+        for reason in ("unsafe integer result", "result cannot round-trip through JSON"):
+            if "Reprova: " + reason in details:
+                raise Blocked(f"JavaScript {reason}. Use a supplied test for this value.")
     if result["errors"] or result["exit"] not in (0, 1):
         raise Blocked("Collection or import failure: " + str(result["errors"])[:700])
     if set(nodes.values()) != {r["node"] for r in records}:
@@ -285,6 +291,14 @@ def trial(case, files, nodes, backend, *, targets=None):
     for c in case.checks:
         phases = by_node[nodes[c.id]]
         for item in phases:
+            if case.language != "python" and c.call and item["phase"] == "call":
+                if "actual" not in item or "expected" not in item:
+                    raise Blocked("Missing native call evidence")
+                if canonical(item["expected"]) != canonical(c.expected):
+                    raise Blocked("Worker expectation differs from the reviewed case")
+                same = canonical(item["actual"]) == canonical(c.expected)
+                if same != (item["outcome"] == "passed"):
+                    raise Blocked("Native assertion and recorded value disagree")
             if "error" in item:
                 item["error"] = item["error"].replace(tmp, "<case>")
         row[c.id] = dict(status=classify(c, phases, case.adapter.generated), phases=phases)

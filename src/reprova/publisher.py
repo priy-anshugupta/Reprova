@@ -13,9 +13,11 @@ from .trees import hashes, revision_diff, snapshot
 
 
 def payload(result, target, head):
-    conclusion = {"VERIFIED_FOR_SCOPE": "success", "CHANGES_REQUIRED": "failure"}.get(
-        result["decision"], "neutral"
-    )
+    conclusion = {
+        "VERIFIED_FOR_SCOPE": "success",
+        "NO_REGRESSION_OBSERVED": "success",
+        "CHANGES_REQUIRED": "failure",
+    }.get(result["decision"], "neutral")
     key = digest(canonical([target, head, result["seal"], result["patch"], result["decision"]]))
     return dict(
         name="Reprova",

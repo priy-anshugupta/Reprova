@@ -41,3 +41,7 @@ secrets.toml
 /cart-lab/
 /evidence/
 /typescript-evidence/
+
+# Local release records can include machine paths and evidence.
+/results/*
+!/results/README.md

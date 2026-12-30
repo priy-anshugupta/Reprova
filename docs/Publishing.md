@@ -37,6 +37,15 @@ After upload, a separate job checks both file digests against PyPI and attaches 
 
 ## Recovery
 
+Run `python scripts/check_distributions.py dist` on the reviewed build. The checker compares the release inventory, package name, version, classifiers and packaged source bytes. For a local version-specific directory, substitute `dist/1.0.0`. To compare a saved response from the registry's version JSON endpoint, add `--registry-json PATH`. Use the exact original build artifacts. The checker has no upload capability.
+
+| Result | Next step |
+| --- | --- |
+| `MATCH` | Both digests match. If the GitHub release is missing, recover that job separately. |
+| `PARTIAL` | Inspect the one uploaded file and keep the original archive pair. Resolve the missing artifact with the release maintainer. |
+| `NO_FILES` | Confirm the project, version and registry state before considering an upload. |
+| `CONFLICT` or `WRONG_RELEASE` | Stop. Reconcile the version, file inventory and checksums. Never overwrite a published artifact. |
+
 - If validation fails, inspect the tag, version, lockfile, links and test logs. Correct the source on `main` and choose a fresh version for corrected builds.
 - If an upload fails, inspect PyPI before retrying. Published filenames cannot be overwritten. Never substitute a rebuilt artifact for an uploaded file.
 - If PyPI succeeded and the GitHub release failed, check for an existing draft or release. If none exists, rerun only the failed job with the original artifacts. If a draft exists, reconcile its downloads with the verified PyPI files before completing it. Do not republish to PyPI.

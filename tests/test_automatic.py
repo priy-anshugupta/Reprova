@@ -253,7 +253,7 @@ def test_tracked_contract_precedes_automatic_probes(monkeypatch):
     )
     monkeypatch.setattr(automatic.ci, "inputs", lambda *args: case)
     monkeypatch.setattr(automatic, "ensure", lambda language: None)
-    monkeypatch.setattr(review, "run", lambda *args: dict(case=args[0].id, head=args[2]))
+    monkeypatch.setattr(review, "run", lambda *args, **kw: dict(case=args[0].id, head=args[2]))
     assert automatic.verify(Path("."), base="main") == dict(case=case.id, head=head)
     with pytest.raises(ValueError, match="takes priority"):
         automatic.verify(Path("."), base="main", shortlist=True)

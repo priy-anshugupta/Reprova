@@ -37,8 +37,11 @@ def parse_json(data):
             result[key] = value
         return result
 
-    value = json.loads(data, object_pairs_hook=unique)
-    canonical(value)  # Also rejects infinities, including overflow from 1e999.
+    try:
+        value = json.loads(data, object_pairs_hook=unique)
+        canonical(value)  # Also rejects infinities, including overflow from 1e999.
+    except RecursionError as exc:
+        raise ValueError("JSON nesting exceeds the supported depth") from exc
     return value
 
 
@@ -69,6 +72,11 @@ class Check(Strict):
     call: str | None = Field(default=None, pattern=r"^[a-zA-Z_]\w*(\.[a-zA-Z_]\w*)+$")
     args: list[JsonValue] = Field(default_factory=list)
     kwargs: dict[str, JsonValue] = Field(default_factory=dict)
+    # Absent in the frozen alpha-1 check schema. Keep the original identity
+    # when no explicit order policy is supplied.
+    input_order: Literal["canonical", "preserve"] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     expected: JsonValue = None
     observed: JsonValue = None
 
@@ -82,7 +90,7 @@ class Check(Strict):
                 raise ValueError("Supply an exact test ID")
             if self.role != "control" and not (self.failure or "").strip():
                 raise ValueError("Specify an assertion failure substring for supplied nodes")
-            if self.model_fields_set & {"expected", "observed", "args", "kwargs"}:
+            if self.model_fields_set & {"expected", "observed", "args", "kwargs", "input_order"}:
                 raise ValueError("A test node defines its own inputs and assertions")
         else:
             if self.failure is not None or "expected" not in self.model_fields_set:
@@ -93,6 +101,12 @@ class Check(Strict):
             ):
                 raise ValueError("NEEDS_INFO: what different result was actually observed?")
         return self
+
+    def arguments(self, language):
+        values = dict(args=self.args, kwargs=self.kwargs)
+        if language == "python" and self.input_order != "preserve":
+            return json.loads(canonical(values))
+        return values
 
 
 class Case(Strict):
@@ -136,6 +150,23 @@ class Case(Strict):
         for path in self.files:
             safe(path)
         self.adapter.validate(self)
+        for i, check in enumerate(self.checks):
+            if check.input_order and self.language != "python":
+                raise ValueError("input_order is only for Python calls")
+            if self.adapter.image == "node" and check.call:
+                from .native_checks import js_value
+
+                fields = {
+                    key: js_value(getattr(check, key), f"{check.id}.{key}")
+                    for key in ("args", "expected", "observed")
+                    if key in check.model_fields_set
+                }
+                updated = check.model_copy(update=fields)
+                if updated.role == "primary" and canonical(updated.observed) == canonical(
+                    updated.expected
+                ):
+                    raise ValueError("JavaScript observed and expected values must differ")
+                self.checks[i] = updated
         if self.typescript_strict and self.language != "typescript":
             raise ValueError("typescript_strict requires a TypeScript case")
         if self.import_root != ".":
@@ -156,6 +187,20 @@ class Case(Strict):
         if not any(c.role in ("primary", "preserve") for c in self.checks):
             raise ValueError("NEEDS_INFO: declare a primary symptom or a preservation rule")
         return self
+
+    def validate_order(self):
+        if self.language == "python":
+            for c in self.checks:
+                if (
+                    c.call
+                    and not c.input_order
+                    and json.dumps(c.arguments("python"))
+                    != json.dumps(dict(args=c.args, kwargs=c.kwargs))
+                ):
+                    raise ValueError(
+                        f"{c.id}: Python would reorder your input keys. Set input_order to "
+                        "'preserve' for supplied order or 'canonical' for sorted keys."
+                    )
 
     @property
     def preservation(self):
@@ -189,9 +234,21 @@ _EQUALITY = """def _reprova_equal(actual, expected):
         return actual.keys() == expected.keys() and all(
             _reprova_equal(actual[key], value) for key, value in expected.items()
         )
-    return actual == expected
+{float_check}    return actual == expected
 
 """
+
+_FLOAT_CHECK = """    if isinstance(expected, float):
+        return actual.hex() == expected.hex()
+"""
+
+
+def _has_float(value):
+    if isinstance(value, dict):
+        value = list(value.values())
+    if isinstance(value, list):
+        return any(_has_float(v) for v in value)
+    return type(value) is float
 
 
 def compile_checks(case: Case) -> tuple[bytes, dict[str, str]]:
@@ -201,7 +258,10 @@ def compile_checks(case: Case) -> tuple[bytes, dict[str, str]]:
 
         return generate(case)
     nodes = {}
-    body = [_EQUALITY] if any(c.call for c in case.checks) else []
+    # Keep generated bytes stable for older non-float checks. Signed zeros
+    # must compare the same way as in the recorded symptom and seal.
+    float_check = _FLOAT_CHECK if any(_has_float(c.expected) for c in case.checks) else ""
+    body = [_EQUALITY.format(float_check=float_check)] if any(c.call for c in case.checks) else []
     for check in case.checks:
         if check.node:
             nodes[check.id] = check.node
@@ -209,7 +269,9 @@ def compile_checks(case: Case) -> tuple[bytes, dict[str, str]]:
         module, fn = check.call.rsplit(".", 1)
         if any(not t.isidentifier() or t.startswith("__") for t in check.call.split(".")):
             raise ValueError("Invalid public target")
-        args, kwargs, expected = json.loads(canonical([check.args, check.kwargs, check.expected]))
+        inputs = check.arguments("python")
+        args, kwargs = inputs["args"], inputs["kwargs"]
+        expected = json.loads(canonical(check.expected))
         body.extend(
             [
                 f"def test_{check.id}():",

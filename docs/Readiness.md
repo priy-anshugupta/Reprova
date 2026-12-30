@@ -1,5 +1,11 @@
 # Reprova release readiness
 
+See the [results directory](../results/README.md) for the versioned test records, release comparisons and historical benchmarks.
+
+**[Reprova CLI 1.0.0](https://pypi.org/project/reprova-cli/1.0.0/)** · [Scope and qualification](Release-1.0.md) · [1.x public interfaces](Compatibility.md) · [Hosted checks](https://github.com/priy-anshugupta/Reprova/actions/workflows/test.yml). The records below describe earlier revisions. Independent user trials and external security review are still pending.
+
+## Historical records
+
 **[Alpha 0.1.0a1](https://pypi.org/project/reprova-cli/0.1.0a1/)** is available for early feedback on trusted repositories. All four [checks on the release tag](https://github.com/priy-anshugupta/Reprova/actions/runs/52734648617) passed. The [publishing workflow](https://github.com/priy-anshugupta/Reprova/actions/runs/52734648638) uploaded the wheel and source archive through PyPI Trusted Publishing. Both downloads matched the tested artifacts byte for byte. No outside developer feedback or independent security assessment has been received.
 
 [Current validation records](../benchmarks/readiness/README.md) cover argument filtering, stateful calls, reviewed policies for historical fixes, agent calibration and a narrow diff timing measurement. The locked dependency audit reported no known advisories in 56 packages.

@@ -22,6 +22,15 @@ def inspect_project(root: Path, tag: str | None) -> tuple[str, str]:
     kind = release_kind(version, f"v{version}" if tag is None else tag)
     if project["name"] != "reprova-cli" or project["license"] != "MIT":
         raise ValueError("Unexpected distribution name or license")
+    status = {
+        "Alpha": "3 - Alpha",
+        "Beta": "4 - Beta",
+        "Release candidate": "4 - Beta",
+        "Stable": "5 - Production/Stable",
+    }[kind]
+    classifiers = [c for c in project["classifiers"] if c.startswith("Development Status :: ")]
+    if classifiers != [f"Development Status :: {status}"]:
+        raise ValueError(f"Check the development status classifier for {kind}")
     if not (root / "LICENSE").read_text(encoding="utf-8").strip():
         raise ValueError("Empty license")
     if f"/blob/v{version}/" not in project["urls"]["Documentation"]:

@@ -2,7 +2,7 @@
 
 Reprova is a command-line tool that checks whether a patch fixes a reported bug, misses related cases, or breaks behavior that used to work. It runs the same checks on the original and patched code and shows the exact inputs and outputs behind each finding.
 
-[![PyPI](https://img.shields.io/badge/PyPI-0.1.0a1%20%C2%B7%20alpha-0073b7)](https://pypi.org/project/reprova-cli/0.1.0a1/)
+[![PyPI](https://img.shields.io/pypi/v/reprova-cli?color=0073b7)](https://pypi.org/project/reprova-cli/)
 [![Checks](https://github.com/priy-anshugupta/Reprova/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/priy-anshugupta/Reprova/actions/workflows/test.yml?query=branch%3Amain)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776ab)](pyproject.toml)
 [![License](https://img.shields.io/badge/License-MIT-08786c)](LICENSE)
@@ -49,14 +49,17 @@ The animation summarizes two Docker runs with Reprova CLI 0.1.0a1. The terminal 
 
 ## Quickstart
 
-You need Python 3.12+, Git and Docker running Linux containers. Install the [alpha](https://github.com/priy-anshugupta/Reprova/releases/tag/v0.1.0a1) in a fresh virtual environment.
+**Reprova CLI 1.0.0** · [1.x interfaces and support](docs/Compatibility.md) · [Release notes](docs/Release-1.0.md)
+
+Use Python 3.12+, Git and Docker with Linux containers. Install in a fresh virtual environment.
 
 ```sh
-python -m pip install "reprova-cli==0.1.0a1"
+python -m pip install "reprova-cli==1.0.0"
+reprova --version
 reprova --help
 ```
 
-For an isolated command available across projects, use `uv tool install "reprova-cli==0.1.0a1"` instead. The distribution is **`reprova-cli`**. The command is **`reprova`**. A different project owns the PyPI name `reprova`.
+To install from a checkout, use `python -m pip install .`. For development, run `uv sync --locked` followed by `uv run reprova --version`. The distribution is **`reprova-cli`** and the executable is **`reprova`**. A different project owns the PyPI name `reprova`.
 
 ### Review a pull request
 
@@ -124,7 +127,7 @@ See the [GitHub Actions template](docs/examples/review.yml), [case format](docs/
 
 ## Supported languages
 
-Automatic discovery targets Python. Explicit cases support the following runners.
+Automatic discovery targets Python and remains advisory. Reviewed cases support the following runners. Use [multi-language suites](docs/Compatibility.md#multi-language-suites) to check several repairs with one command.
 
 | Language | Test framework | Runner |
 | --- | --- | --- |
@@ -148,7 +151,7 @@ How often did automatic discovery reach at least one changed line in the candida
 
 Most PRs still had no hit on a changed candidate line. These figures measure **reach**. They do not measure the percentage of bugs detected or the fraction of changed lines covered.
 
-[Method and raw results](benchmarks/routes/README.md) · [Comparison with pytest and Hypothesis](benchmarks/breadth/README.md) · [Incomplete fixes after green CI](benchmarks/natural/README.md) · [Alpha limitations](docs/Readiness.md)
+[Method and raw results](benchmarks/routes/README.md) · [Comparison with pytest and Hypothesis](benchmarks/breadth/README.md) · [Incomplete fixes after green CI](benchmarks/natural/README.md) · [Release readiness](docs/Readiness.md)
 
 ## Get help and contribute
 

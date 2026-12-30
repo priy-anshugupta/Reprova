@@ -38,3 +38,51 @@ def test_rehearsal_and_exact_tag_agree():
     for tag in ["", version, f"v{version}9", "refs/heads/main"]:
         with pytest.raises(ValueError):
             inspect(root, tag)
+
+
+def test_wrong_development_status(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    contents = (root / "pyproject.toml").read_text(encoding="utf8")
+    (tmp_path / "pyproject.toml").write_text(
+        contents.replace("Development Status :: ", "Invalid Status :: "), encoding="utf8"
+    )
+    with pytest.raises(ValueError, match="classifier"):
+        metadata["inspect_project"](tmp_path, None)
+
+
+@pytest.mark.parametrize(
+    ("scenario", "expected"),
+    [
+        ("both", "MATCH"),
+        ("wrong-version", "WRONG_RELEASE"),
+        ("missing", "NO_FILES"),
+        ("one", "PARTIAL"),
+        ("different", "CONFLICT"),
+        ("duplicate", "CONFLICT"),
+        ("yanked", "CONFLICT"),
+        ("extra", "CONFLICT"),
+    ],
+)
+def test_registry_recovery(scenario, expected):
+    module = run_path(str(Path(__file__).parents[1] / "scripts/check_distributions.py"))
+    local = dict(project="reprova-cli", version="1.0.0", files={"wheel": "abc", "archive": "def"})
+    rows = [
+        dict(filename=key, yanked=False, digests=dict(sha256=value))
+        for key, value in local["files"].items()
+    ]
+    remote = dict(info=dict(name=local["project"], version=local["version"]), urls=rows)
+    if scenario == "wrong-version":
+        remote["info"]["version"] = "0.1.0a1"
+    if scenario == "missing":
+        rows.clear()
+    if scenario == "one":
+        rows.pop()
+    if scenario == "different":
+        rows[0]["digests"]["sha256"] = "changed"
+    if scenario == "duplicate":
+        rows.append(rows[0])
+    if scenario == "yanked":
+        rows[0]["yanked"] = True
+    if scenario == "extra":
+        rows.append(dict(filename="unexpected"))
+    assert module["reconcile"](local, remote) == expected

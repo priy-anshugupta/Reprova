@@ -314,7 +314,16 @@ def test_mixed_docker(tmp_path, branch, monkeypatch):
     r = review.run(case, tmp_path, head, author=["test_existing.py::test_duplicate"])
     assert r["decision"] == "VERIFIED_FOR_SCOPE"
     assert r["review"]["author"][0]["outcome"] == "ASSERTION_NOW_PASSES"
-    assert engine.rerun(engine.stored(r["run_id"]), tmp_path, None, False)["rows"] == r["rows"]
+    replay = engine.rerun(engine.stored(r["run_id"]), tmp_path, None, False)
+    assert replay["rows"] == r["rows"]
+    assert replay["review"]["paths"] == r["review"]["paths"]
+    assert "author" not in replay["review"]
+    # A caller providing the exact production patch must retain the same exclusions.
+    patch = review.scoped(case, tmp_path, snapshot(case, tmp_path), r["review"])
+    explicit = engine.rerun(engine.stored(r["run_id"]), tmp_path, patch, False)
+    assert explicit["review"] == replay["review"]
+    with pytest.raises(Blocked, match="exact original patch"):
+        engine.rerun(engine.stored(r["run_id"]), tmp_path, b"unrelated", False)
 
 
 def test_challenge_tournament_and_export(tmp_path, monkeypatch):
