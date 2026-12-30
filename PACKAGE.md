@@ -4,7 +4,16 @@ Distribution `reprova-cli` · Command `reprova` · MIT · Copyright 2026 Priyans
 
 Test a bug fix against the original symptom, a working example and additional behaviors you want to protect. Reprova compares both versions and saves an HTML report with the exact inputs and outputs.
 
-This preview requires Python 3.12 or newer, Git and Docker running Linux containers. Install from a reviewed source checkout with `uv tool install .`. The PyPI package named `reprova` is a different project. Use an isolated environment.
+## Install the alpha
+
+Use Python 3.12 or newer, Git and Docker running Linux containers. Install in isolation with [uv](https://docs.astral.sh/uv/) because the PyPI package named `reprova` is a different project.
+
+```sh
+uv tool install "reprova-cli==0.1.0a1"
+reprova --help
+```
+
+With pip, activate a fresh virtual environment and run `python -m pip install "reprova-cli==0.1.0a1"`. This is an experimental release. Commands and report formats may change. Use the results alongside your existing tests and review.
 
 ## Try it
 
@@ -38,4 +47,4 @@ For a public GitHub PR, use `reprova review --pr 123` with a GitHub origin and b
 
 A passing comparison covers the declared examples and selected files only. Keep normal CI. Use trusted code and runner images. The reviewer executes selected code in offline containers, which do not guarantee protection from hostile code. Keep local evidence under `.reprova/` private. The optional investigator uses local Ollama. Additional language profiles require separate runner builds.
 
-[Project and complete CLI documentation](https://github.com/priy-anshugupta/Reprova)
+[CLI guide](https://github.com/priy-anshugupta/Reprova/blob/v0.1.0a1/docs/CLI.md) · [Source for this alpha](https://github.com/priy-anshugupta/Reprova/tree/v0.1.0a1) · [Report an issue](https://github.com/priy-anshugupta/Reprova/issues)

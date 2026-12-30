@@ -12,7 +12,7 @@ In a Python checkout, try `reprova verify --pr 123` with an open GitHub PR numbe
 
 [![Checks](https://github.com/priy-anshugupta/Reprova/actions/workflows/test.yml/badge.svg)](https://github.com/priy-anshugupta/Reprova/actions/workflows/test.yml)
 [![Python 3.12](https://img.shields.io/badge/coordinator-Python%203.12-3776AB)](pyproject.toml)
-[![Local preview](https://img.shields.io/badge/status-local%20preview-08786c)](docs/Validation.md)
+[![Alpha](https://img.shields.io/badge/status-alpha-08786c)](docs/Readiness.md)
 
 [Quickstart](#quickstart) · [Supported languages](#supported-languages) · [CLI guide](docs/CLI.md) · [Historical issues](benchmarks/phase2/README.md) · [Validation](docs/Validation.md)
 
@@ -38,7 +38,7 @@ Reprova returns `CHANGES_REQUIRED` for the first patch. The report shows the new
 
 ## Quickstart
 
-Install [uv](https://docs.astral.sh/uv/), Git and Docker with Linux containers. From this checkout, install the CLI with **`uv tool install .`**. Python 3.12 is the tested version. This is a local preview. The PyPI distribution called `reprova` is a different project.
+Install [uv](https://docs.astral.sh/uv/), Git and Docker with Linux containers. Python 3.12 is the tested version. For the alpha release use `uv tool install "reprova-cli==0.1.0a1"`. The PyPI distribution called `reprova` is a different project. To try a reviewed source checkout, run the following from its root.
 
 ```sh
 uv tool install .

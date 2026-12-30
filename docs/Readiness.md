@@ -1,10 +1,14 @@
 # Reprova release readiness
 
-[Current validation records](../benchmarks/readiness/README.md) cover argument filtering, stateful calls, reviewed policies for historical fixes, agent calibration and a narrow diff timing measurement. The locked dependency audit reported no known advisories in 56 packages. No outside developer feedback or independent security assessment has been received. Distribution is on hold.
+**Alpha 0.1.0a1** is intended for early feedback on trusted repositories. [Hosted checks on the pre-release code](https://github.com/priy-anshugupta/Reprova/actions/runs/52729564593) passed all four jobs. No outside developer feedback or independent security assessment has been received.
+
+[Current validation records](../benchmarks/readiness/README.md) cover argument filtering, stateful calls, reviewed policies for historical fixes, agent calibration and a narrow diff timing measurement. The locked dependency audit reported no known advisories in 56 packages.
 
 The [entry point study](../benchmarks/routes/README.md) adds 26 held-out PRs and replays the original 130 with unchanged baseline observations. The results support using discovery for review. A change may still be untested, and a reached line does not establish correct behavior.
 
-**Local validation only.** See the [130-PR evaluation](../benchmarks/breadth/README.md) and [architecture and trust review](Architecture-review.md). External participants, a fresh hosted run for this revision and independently labeled real-world correctness remain outstanding. Keep publication on hold.
+## Earlier validation history
+
+See the [130-PR evaluation](../benchmarks/breadth/README.md) and [architecture and trust review](Architecture-review.md). Independent labels for real-world correctness remain outstanding.
 
 **Issue-driven screening, 30 December** — The [new 54-PR study](../benchmarks/targeted/README.md) measured 21 repeatable differences with changed-line evidence against zero for the fixed probes. These are advisory signals. They have no independent correctness labels. The installed CLI also identified an earlier linked issue on Markdown #1688. There has been no distribution or remote workflow execution of this revision.
 
@@ -71,6 +75,6 @@ From the installed SDK in Docker, a candidate that returned `{"flags":[1]}` rece
 ## Decisions before public distribution
 
 - **License**. The owner approved the [MIT license](../LICENSE) with copyright 2026 Priyanshu Gupta.
-- **Identity**. The [existing reprova distribution](https://pypi.org/project/reprova/) is another project. The approved distribution name is `reprova-cli`. The command and Python import remain `reprova`. Install in isolation. The name has not been reserved at PyPI.
-- **Publication**. The [PyPI example](examples/publish.yml) is deliberately outside GitHub's workflow directory. It builds a source archive and wheel, checks version and license, and separates the upload from the build. Activation would require owner approval, a protected release environment, an authorized [PyPI Trusted Publisher](https://docs.pypi.org/trusted-publishers/using-a-publisher/) and an intentional release tag. The active workflows contain no package upload step to PyPI.
+- **Identity**. The [existing reprova distribution](https://pypi.org/project/reprova/) is another project. The approved distribution name is `reprova-cli`. The command and Python import remain `reprova`. Install in isolation.
+- **Publication**. The [release workflow](../.github/workflows/publish.yml) validates a source archive and wheel. Only the matching `v0.1.0a1` tag can start the upload job. It uses the GitHub `pypi` environment and [PyPI Trusted Publishing](https://docs.pypi.org/trusted-publishers/using-a-publisher/). For a later release, review the version, documentation links, workflow and allowed environment tag together.
 - **Validation**. Before broad adoption, have maintainers judge unfamiliar fixes without seeing benchmark answers. Record missed issues, false rejections, setup time, and whether reviewers keep the exported tests. The small [selection experiment](../benchmarks/pr_pilot/results.md) supports keeping one optional investigation agent. It cannot establish universal correctness or demand.
